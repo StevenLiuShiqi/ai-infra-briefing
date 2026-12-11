@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 工业情报局 · 工程与前沿论文简报</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-subtle: #faf9f5;
+      --surface-pill: #eeece5;
+      --border: #e7e4dc;
+      --border-soft: #efede6;
+      --border-hover: #d5d0c4;
+      --rail: #e3dfd6;
+
+      --ink: #1c1b18;
+      --ink-secondary: #4c4a43;
+      --ink-muted: #8b877d;
+
+      --terra: #b85a3a;
+      --terra-soft: #f6ebe5;
+      --terra-border: #ead2c6;
+
+      --sage: #3f6a56;
+      --sage-soft: #eaf1ec;
+
+      --amber: #96662a;
+      --amber-soft: #f7f0e2;
+
+      --slate: #3b5d78;
+      --slate-soft: #edf2f6;
+
+      --shadow-xs: 0 1px 2px rgba(28, 27, 24, 0.03);
+      --radius-card: 14px;
+      --radius-inner: 10px;
+      --radius-pill: 999px;
+
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Inter", "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 14.5px;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--slate);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--terra);
+      outline-offset: 2px;
+    }
+
+    /* ---------- Top Bar (Brand + Date Picker Only) ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .date-select {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 28px 7px 13px;
+      border-radius: var(--radius-pill);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238b877d' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: right 10px center;
+      background-repeat: no-repeat;
+      transition: border-color 150ms ease;
+    }
+
+    .date-select:hover {
+      border-color: var(--border-hover);
+    }
+
+    /* ---------- Main Container ---------- */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 24px 72px;
+    }
+
+    /* ---------- Category Filter Bar ---------- */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-pill);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .toggle-pill:hover {
+      border-color: var(--border-hover);
+      color: var(--ink);
+    }
+
+    .toggle-pill.active {
+      background: var(--terra-soft);
+      border-color: var(--terra-border);
+      color: var(--terra);
+      font-weight: 600;
+    }
+
+    .toggle-circle {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-muted);
+    }
+
+    .toggle-pill.active .toggle-circle {
+      border-color: var(--terra);
+      background: var(--terra);
+    }
+
+    /* ---------- Compact Top 3 Card ---------- */
+    .hotspot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .hotspot-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 20px 10px;
+      background: linear-gradient(180deg, #faf5f0 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hotspot-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hotspot-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--terra);
+    }
+
+    .hotspot-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hotspot-list {
+      padding: 4px 20px 8px;
+    }
+
+    .hotspot-row {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      align-items: baseline;
+      gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .hotspot-row:last-child {
+      border-bottom: none;
+    }
+
+    .hotspot-rank {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--terra);
+    }
+
+    .hotspot-lead {
+      font-weight: 600;
+      color: var(--ink);
+      margin-right: 8px;
+    }
+
+    /* ---------- Date Divider Header ---------- */
+    .day-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .day-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .day-date-text {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .day-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* ---------- Timeline Feed ---------- */
+    .timeline-feed {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .feed-row {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 12px;
+      position: relative;
+      padding-bottom: 16px;
+    }
+
+    .feed-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .rail-col {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-top: 22px;
+      padding-right: 12px;
+    }
+
+    .rail-col::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 3px;
+      width: 1px;
+      background: var(--rail);
+    }
+
+    .feed-row:first-child .rail-col::after {
+      top: 26px;
+    }
+
+    .feed-row:last-child .rail-col::after {
+      bottom: auto;
+      height: 26px;
+    }
+
+    .rail-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .rail-dot {
+      position: relative;
+      z-index: 2;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      box-shadow: 0 0 0 3px var(--bg);
+      margin-top: 2px;
+    }
+
+    .feed-row.is-important .rail-dot {
+      background: var(--terra);
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 22px 16px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 160ms ease;
+    }
+
+    .news-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .meta-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+    }
+
+    .chip-score-imp {
+      background: var(--terra-soft);
+      color: var(--terra);
+      font-variant-numeric: tabular-nums;
+      gap: 4px;
+    }
+
+    .chip-score-std {
+      background: var(--surface-pill);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-num {
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+
+    .chip-new {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .chip-update {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .chip-pick {
+      background: var(--slate-soft);
+      color: var(--slate);
+    }
+
+    .meta-dept {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-left: 2px;
+    }
+
+    .meta-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--slate);
+      font-size: 12px;
+      font-weight: 500;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+
+    .source-pill:hover {
+      text-decoration: none;
+      border-color: var(--slate);
+      background: var(--slate-soft);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .update-banner {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .card-summary {
+      margin: 0 0 12px;
+      font-size: 14.2px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .facts-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-inner);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .facts-list {
+      margin: 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .facts-list li {
+      font-size: 13.6px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .facts-list li::marker {
+      color: var(--ink-muted);
+    }
+
+    .paper-panel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 16px;
+      background: #f9f6f0;
+      border: 1px solid #ece7dc;
+      border-radius: var(--radius-inner);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+
+    .paper-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--terra);
+      margin-bottom: 3px;
+    }
+
+    .paper-val {
+      font-size: 13.2px;
+      line-height: 1.56;
+      color: var(--ink-secondary);
+    }
+
+    /* Bottom Takeaway Line: subtle dot prefix */
+    .verdict-row {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.3px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .verdict-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--terra);
+      opacity: 0.72;
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    /* ---------- Collapsed Backup Drawer ---------- */
+    .p2-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    details.p2-drawer summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background 150ms ease;
+    }
+
+    details.p2-drawer summary:hover {
+      background: var(--surface-subtle);
+    }
+
+    details.p2-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .p2-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .p2-list {
+      border-top: 1px solid var(--border-soft);
+      padding: 6px 22px 12px;
+    }
+
+    .p2-item {
+      display: grid;
+      grid-template-columns: 44px 72px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 13.2px;
+    }
+
+    .p2-item:last-child {
+      border-bottom: none;
+    }
+
+    .p2-score {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .p2-dept {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .p2-link {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .p2-link:hover {
+      color: var(--slate);
+    }
+
+    .p2-desc {
+      color: var(--ink-muted);
+    }
+
+    .p2-date {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .proposals-card {
+      margin-top: 20px;
+      background: var(--amber-soft);
+      border: 1px solid #eadcc2;
+      border-radius: var(--radius-card);
+      padding: 16px 22px;
+    }
+
+    .empty-card {
+      background: var(--surface);
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .container {
+        padding: 18px 14px 56px;
+      }
+      .feed-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .rail-col {
+        display: none;
+      }
+      .paper-panel {
+        grid-template-columns: 1fr;
+      }
+      .p2-item {
+        grid-template-columns: 38px 1fr;
+        gap: 6px;
+      }
+      .p2-dept, .p2-date {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 class="brand-title">AI 工业情报局</h1>
+      </div>
+      <select id="dateSelect" class="date-select" aria-label="切换简报日期"></select>
+    </div>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <script src="./data/bundle.js"></script>
+  <script>
+    (function () {
+      const DATA = window.INTEL_DATA || {
+        editions: [], events_by_id: {}, org: { departments: [] }
+      };
+      const deptMap = {};
+      (DATA.org.departments || []).forEach(d => { deptMap[d.id] = d; });
+
+      const IMPORTANT_THRESHOLD = Number((DATA.org.policies && DATA.org.policies.important_threshold) || 8.5);
+      const MAIN_MIN_SCORE = Number((DATA.org.policies && DATA.org.policies.main_edition_min_score) || 7.0);
+
+      const state = {
+        editionDate: (window.INTEL_INITIAL_DATE && DATA.editions.some(e => e.edition_date === window.INTEL_INITIAL_DATE))
+          ? window.INTEL_INITIAL_DATE
+          : (DATA.editions[0] ? DATA.editions[0].edition_date : null),
+        deptFilter: 'ALL',
+        onlyImportant: true,
+      };
+
+      const dateSelect = document.getElementById('dateSelect');
+      if (DATA.editions.length) {
+        DATA.editions.forEach(ed => {
+          const opt = document.createElement('option');
+          opt.value = ed.edition_date;
+          opt.textContent = `${ed.edition_date} (${(ed.main_event_ids || []).length}条)`;
+          dateSelect.appendChild(opt);
+        });
+        dateSelect.value = state.editionDate;
+      } else {
+        dateSelect.innerHTML = '<option>暂无期号</option>';
+      }
+
+      dateSelect.addEventListener('change', () => {
+        state.editionDate = dateSelect.value;
+        render();
+      });
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function shortDate(iso) {
+        return iso ? String(iso).slice(0, 10) : '';
+      }
+
+      function formatDayHeader(dateStr) {
+        if (!dateStr) return { label: '', weekday: '' };
+        const parts = dateStr.split('-').map(Number);
+        if (parts.length !== 3) return { label: dateStr, weekday: '' };
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        const days = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        return { label: `${parts[1]}月${parts[2]}日`, weekday: days[d.getDay()] || '' };
+      }
+
+      function hostOf(url) {
+        try {
+          return new URL(url).hostname.replace(/^www\./, '');
+        } catch {
+          return 'source';
+        }
+      }
+
+      function parseTop3(raw) {
+        const s = String(raw || '').trim();
+        for (const sep of ['｜', '|', '：', ': ']) {
+          const idx = s.indexOf(sep);
+          if (idx > 0 && idx <= 20) {
+            return { lead: s.slice(0, idx).trim(), body: s.slice(idx + sep.length).trim() };
+          }
+        }
+        return { lead: '', body: s };
+      }
+
+      function scoreOf(ev) {
+        const n = Number(ev && ev.score);
+        return Number.isFinite(n) ? n : 7.5;
+      }
+
+      function fmtScore(n) {
+        return Number(n).toFixed(1);
+      }
+
+      function renderFeedRow(ev, idx) {
+        const dept = deptMap[ev.primary_l1] || { short_name: ev.primary_l1 };
+        const sc = scoreOf(ev);
+        const isImportant = sc >= IMPORTANT_THRESHOLD;
+        const badgeClass = ev.latest_badge === 'UPDATE' ? 'chip-update' : (ev.latest_badge === 'PICK' ? 'chip-pick' : 'chip-new');
+        const deep = ev.paper_deep_dive;
+        const hasDeep = deep && Object.values(deep).some(v => v && String(v).trim());
+        const timeline = ev.timeline || [];
+        const latestTl = timeline[timeline.length - 1];
+        const showUpdate = ev.latest_badge === 'UPDATE' && latestTl && latestTl.summary;
+
+        return `
+          <div class="feed-row ${isImportant ? 'is-important' : ''}">
+            <div class="rail-col">
+              <span class="rail-label">${pad2(idx)}</span>
+              <span class="rail-dot" aria-hidden="true"></span>
+            </div>
+
+            <article class="news-card">
+              <div class="card-meta">
+                <div class="meta-left">
+                  <span class="chip ${isImportant ? 'chip-score-imp' : 'chip-score-std'}" title="满分 10 分，≥${IMPORTANT_THRESHOLD} 分为重要">
+                    <span class="score-num">${fmtScore(sc)}</span>${isImportant ? '<span>重要</span>' : ''}
+                  </span>
+                  <span class="chip ${badgeClass}">${esc(ev.latest_badge)}</span>
+                  <span class="meta-dept">${esc(dept.short_name)}</span>
+                </div>
+                <div class="meta-right">
+                  ${(ev.source_urls || []).map(u => `<a class="source-pill" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(hostOf(u))} ↗</a>`).join('')}
+                </div>
+              </div>
+
+              <h2 class="card-title">${esc(ev.canonical_title)}</h2>
+
+              ${showUpdate ? `<div class="update-banner">后续进展：${esc(latestTl.summary)}</div>` : ''}
+
+              <p class="card-summary">${esc(ev.summary)}</p>
+
+              ${(ev.key_facts && ev.key_facts.length) ? `
+                <div class="facts-box">
+                  <ul class="facts-list">
+                    ${ev.key_facts.map(f => `<li>${esc(f)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+
+              ${hasDeep ? `
+                <div class="paper-panel">
+                  ${deep.pain_point ? `<div><div class="paper-label">痛点与问题</div><div class="paper-val">${esc(deep.pain_point)}</div></div>` : ''}
+                  ${deep.core_method ? `<div><div class="paper-label">核心方法</div><div class="paper-val">${esc(deep.core_method)}</div></div>` : ''}
+                  ${deep.key_metrics ? `<div><div class="paper-label">实测指标</div><div class="paper-val">${esc(deep.key_metrics)}</div></div>` : ''}
+                  ${deep.open_source ? `<div><div class="paper-label">开源状态</div><div class="paper-val">${esc(deep.open_source)}</div></div>` : ''}
+                </div>
+              ` : ''}
+
+              ${ev.l1_verdict ? `
+                <div class="verdict-row">
+                  <span class="verdict-dot" aria-hidden="true"></span>
+                  <span>${esc(ev.l1_verdict)}</span>
+                </div>
+              ` : ''}
+            </article>
+          </div>
+        `;
+      }
+
+      function render() {
+        const root = document.getElementById('app');
+        const ed = DATA.editions.find(x => x.edition_date === state.editionDate);
+        if (!ed) {
+          root.innerHTML = '<div class="empty-card">暂无已发布简报。在对话中输入 <code>情报局出今日简报</code> 即可生成首期。</div>';
+          return;
+        }
+
+        const allMain = (ed.main_event_ids || [])
+          .map(id => DATA.events_by_id[id])
+          .filter(Boolean)
+          .sort((a, b) => scoreOf(b) - scoreOf(a));
+
+        const basePool = state.onlyImportant
+          ? allMain.filter(ev => scoreOf(ev) >= IMPORTANT_THRESHOLD)
+          : allMain;
+
+        const filtered = basePool.filter(ev => {
+          if (state.deptFilter !== 'ALL' && ev.primary_l1 !== state.deptFilter) return false;
+          return true;
+        });
+
+        const p2All = [...(ed.p2_items || [])].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0));
+        const stats = ed.stats || {};
+        const impCount = allMain.filter(e => scoreOf(e) >= IMPORTANT_THRESHOLD).length;
+        const dayInfo = formatDayHeader(ed.edition_date);
+        const proposals = ed.proposals || [];
+
+        const emptyMsg = state.onlyImportant && allMain.length > 0
+          ? `当前条件下暂无 ≥${IMPORTANT_THRESHOLD} 分重要条目，可关闭右侧「仅看重要」查看全部 ${allMain.length} 条精选。`
+          : '当前筛选条件下暂无条目。';
+
+        root.innerHTML = `
+          <div class="filter-bar">
+            <div class="segmented" id="deptFilters">
+              <button class="seg-btn ${state.deptFilter === 'ALL' ? 'active' : ''}" data-dept="ALL">全部 ${basePool.length}</button>
+              ${(DATA.org.departments || []).map(d => {
+                const cnt = basePool.filter(e => e.primary_l1 === d.id).length;
+                return `<button class="seg-btn ${state.deptFilter === d.id ? 'active' : ''}" data-dept="${esc(d.id)}">${esc(d.short_name)} ${cnt}</button>`;
+              }).join('')}
+            </div>
+
+            <button class="toggle-pill ${state.onlyImportant ? 'active' : ''}" id="impToggle">
+              <span class="toggle-circle" aria-hidden="true"></span>
+              <span>仅看重要 (≥${IMPORTANT_THRESHOLD} · ${impCount})</span>
+            </button>
+          </div>
+
+          <section class="hotspot-card" aria-label="今日 30 秒必看">
+            <div class="hotspot-head">
+              <div class="hotspot-title">
+                <span class="hotspot-dot" aria-hidden="true"></span>
+                <span>今日 30 秒必看</span>
+              </div>
+              <div class="hotspot-meta">重要 ${impCount} 条 · 全部精选 ${allMain.length} 条 · 扫描一手源 ${stats.raw_fetched_count || 0}</div>
+            </div>
+            <div class="hotspot-list">
+              ${(ed.top3_takeaways || []).map((raw, i) => {
+                const p = parseTop3(raw);
+                return `
+                  <div class="hotspot-row">
+                    <span class="hotspot-rank">${i + 1}</span>
+                    <div>${p.lead ? `<span class="hotspot-lead">${esc(p.lead)}</span>` : ''}${esc(p.body)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <div class="day-header">
+            <div class="day-header-left">
+              <span class="day-date-text">${esc(dayInfo.label)}</span>
+              <span class="day-sub">${esc(dayInfo.weekday)} · 显示 ${filtered.length} 条 · 按评分降序</span>
+            </div>
+          </div>
+
+          <section class="timeline-feed">
+            ${filtered.length
+              ? filtered.map((ev, i) => renderFeedRow(ev, i + 1)).join('')
+              : `<div class="empty-card">${esc(emptyMsg)}</div>`}
+          </section>
+
+          <section class="p2-card">
+            <details class="p2-drawer">
+              <summary>
+                <span>今日其余备查（&lt; ${MAIN_MIN_SCORE} 分 · 共 ${p2All.length} 条）</span>
+                <span class="p2-hint">点击展开 / 收起</span>
+              </summary>
+              <div class="p2-list">
+                ${p2All.length ? p2All.map(p => {
+                  const d = deptMap[p.primary_l1];
+                  const scStr = Number.isFinite(Number(p.score)) ? fmtScore(p.score) : '—';
+                  return `
+                    <div class="p2-item">
+                      <span class="p2-score">${esc(scStr)}</span>
+                      <span class="p2-dept">${esc(d ? d.short_name : (p.primary_l1 || ''))}</span>
+                      <div>
+                        <a class="p2-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ↗</a>
+                        <span class="p2-desc">${esc(p.one_liner)}</span>
+                      </div>
+                      <span class="p2-date">${esc(shortDate(p.published_at))}</span>
+                    </div>
+                  `;
+                }).join('') : '<div style="padding:10px 0;color:var(--ink-muted);font-size:13px;">本期无备查条目。</div>'}
+              </div>
+            </details>
+          </section>
+
+          ${proposals.length ? `
+            <section class="proposals-card">
+              <div style="font-size:13.5px;font-weight:700;color:var(--amber);margin-bottom:8px;">待审批提案（加源 / 扩编）</div>
+              ${proposals.map(p => `
+                <div style="font-size:13.5px;margin-top:6px;">
+                  <strong>[${esc(p.proposal_type)}] ${esc(p.title)}</strong>
+                  <div style="color:var(--ink-secondary);">${esc(p.rationale)}</div>
+                </div>
+              `).join('')}
+            </section>
+          ` : ''}
+        `;
+
+        root.querySelectorAll('#deptFilters .seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => { state.deptFilter = btn.dataset.dept; render(); });
+        });
+        document.getElementById('impToggle').addEventListener('click', () => {
+          state.onlyImportant = !state.onlyImportant;
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
