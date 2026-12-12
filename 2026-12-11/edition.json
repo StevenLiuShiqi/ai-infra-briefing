@@ -527,35 +527,37 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.340–v2.1.345：工作流断点续跑、企业 SSO/OTel 管控与并发 MCP 修复",
+      "canonical_title": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
-      "priority": "SELECTED",
-      "score": 7.7,
+      "priority": "IMPORTANT",
+      "score": 8.5,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-11",
-      "summary": "Claude Code 连续更新，补齐企业规模化落地的关键能力：支持 /workflows 断点续跑、接入云厂商 SSO 与 OpenTelemetry 成本指标，并修复远程 MCP 并发鉴权及大图上下文压缩异常。",
+      "last_active_date": "2026-12-12",
+      "summary": "Claude Code v2.1.346 强化企业可观测性与 macOS 沙箱控制，在 OpenTelemetry Span 中补齐错误类型、工具名与入口归因字段，并修复删除后台 Agent 会话时连带误删共享 Git Worktree 未提交代码的高危缺陷。",
       "key_facts": [
-        "工作流与可观测性：/workflows 支持恢复中断任务并跳过已完成节点；OTel 补齐跨提供商标准化模型名、单次请求成本与上下文窗口事件。",
-        "企业鉴权与策略：/login 接入 Vertex AI 与 Microsoft Entra ID，支持短期网关令牌注入钩子与强制托管配置校验。",
-        "稳定性修复：根治多会话并发访问远程 MCP 反复触发登录的问题，以及含大量大图时上下文自动压缩失败与循环震荡异常。"
+        "OTel Span 新增 error.type、工具名与错误状态标记（需复核现有监控告警口径），并支持开关系统提示词日志。",
+        "macOS 新增沙箱内新建/克隆仓库策略配置，网关请求注入入口归因标识以便多接入方审计。",
+        "修复后台会话删除误删共享 Git Worktree 未提交修改、CLAUDE.md 变更致上下文超限及 /rewind 截断问题。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "企业级 Coding Agent 落地的核心管控拼图（联邦登录、网关令牌、标准化 OTel 成本、MCP 并发稳定）已基本齐备，值得自研 Agent 平台对标。",
+      "l1_verdict": "高危数据安全修复叠加 OTel 字段升级，多后台 Agent 并行与接入企业网关的团队应尽快升级并同步校准告警规则。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
         "MCP",
         "OpenTelemetry",
-        "Enterprise Auth"
+        "Enterprise Auth",
+        "Sandbox"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
       ],
       "timeline": [
         {
@@ -568,10 +570,19 @@
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
           ]
+        },
+        {
+          "date": "2026-12-12",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
+          "summary": "继昨日 v2.1.340–v2.1.345 后跟进至 v2.1.346：修复后台会话误删共享 Worktree 未提交代码的高危缺陷，并扩展 OTel 错误/工具字段与 macOS 沙箱策略。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-12T14:04:31.901175+00:00"
     }
   ],
   "backup_items": [
