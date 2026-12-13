@@ -1,0 +1,694 @@
+{
+  "edition_date": "2026-12-13",
+  "created_at": "2026-12-13T05:02:26.362705+00:00",
+  "top3_takeaways": [
+    "Agent RL 树状训练｜MiniMax Tree-MSA 兼容 CP/稀疏注意力，省 25%–83% token。",
+    "Vera Rubin 预训练｜TorchTitan 实测 MoE 预训练达初期 GB300 的 4 倍，优化已合入上游。",
+    "BraidKV 分级缓存｜按带宽预算切分 HBM/DRAM/SSD，GPU Stall 最高降 90.7%。"
+  ],
+  "stats": {
+    "window_hours": 72,
+    "raw_fetched_count": 80,
+    "deep_read_prefetched": 8,
+    "fetch_error_count": 0,
+    "counts_by_l2": {
+      "A1": 4,
+      "A2": 12,
+      "A3": 12,
+      "B1": 28,
+      "B2": 5,
+      "C1": 2,
+      "C2": 17
+    },
+    "main_count": 12,
+    "p2_count": 11,
+    "archived_today_count": 0
+  },
+  "main_events": [
+    {
+      "event_id": "evt-20261213-c2-52b388ff",
+      "canonical_title": "Tree-MSA：MiniMax 前缀树稀疏注意力训练系统，削减 Agent RL 25%–83% 重复 token",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 9.0,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "MiniMax 针对多轮 Agent RL 中的前缀分叉冗余，提出兼容 Context Parallelism（CP）与块稀疏注意力的前缀树训练系统 Tree-MSA，可减少 25%–83% 训练 token 并加速 192K 上下文 RL 训练。",
+      "key_facts": [
+        "将块对齐前缀树打包为定容输入，单次前向反向即可精确还原各轮次 loss 与等价梯度。",
+        "预推导分支可见性掩码，跨 GPU 均衡稀疏注意力 Indexer 的 TopK 块扫描负载，并将跨节点历史交换与稀疏块选择通信重叠。",
+        "消除重分词、上下文裁剪及失败重试导致的重复前缀计算，典型 Agent RL 负载训练 token 降低 25%–83%。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "设计块对齐前缀树打包格式与分支可见性掩码预计算机制；在执行层跨卡均衡稀疏注意力 Indexer 的 TopK KV 块扫描，采用跨节点分层共享历史交换并与稀疏块选择通信重叠，同时预编译可复用 Tile Mask 以无缝对接现有块稀疏注意力 Kernel。",
+        "key_metrics": "典型 Agent RL 负载减少 25%–83% 训练 token；在 192K 上下文 Agent RL 训练阶段实现端到端加速（具体加速比在摘要节选中未完整披露）。",
+        "open_source": "关联仓库：https://github.com/MiniMax-AI/MiniMax-M4",
+        "pain_point": "多轮 Agent RL 中因文本 API 重分词、上下文压缩裁剪及失败重试导致轨迹在共享前缀后分叉，常规全前缀合并失效，25%–83% 训练 token 属重复前缀；而直接将前缀树压平会破坏 Context Parallelism（CP）与块稀疏注意力 Kernel 依赖的连续因果结构。"
+      },
+      "l1_verdict": "直击多轮 Agent RL 因上下文裁剪、重分词与重试分叉导致的算力浪费，可与 Context Parallelism 及块稀疏注意力协同落地，建议 Agent RL 训练底座团队优先精读并评估开源仓库。",
+      "tech_tags": [
+        "Agent RL",
+        "Sparse Attention",
+        "Context Parallelism",
+        "Prefix Sharing",
+        "Long Context"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.16864",
+        "https://github.com/MiniMax-AI/MiniMax-M4"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "Tree-MSA：MiniMax 前缀树稀疏注意力训练系统，削减 Agent RL 25%–83% 重复 token",
+          "summary": "MiniMax 针对多轮 Agent RL 中的前缀分叉冗余，提出兼容 Context Parallelism（CP）与块稀疏注意力的前缀树训练系统 Tree-MSA，可减少 25%–83% 训练 token 并加速 192K 上下文 RL 训练。",
+          "urls": [
+            "https://arxiv.org/abs/2612.16864",
+            "https://github.com/MiniMax-AI/MiniMax-M4"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-b1-1fca04a7",
+      "canonical_title": "Meta 与 NVIDIA 基于 TorchTitan 在 Vera Rubin NVL72 实现 Muse Spark Open 预训练 4 倍加速",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "Meta 与 NVIDIA 联合优化 TorchTitan，在早期 Vera Rubin NVL72 机架系统上将 Muse Spark Open MoE 预训练性能提升至初期 GB300 NVL72 基线的 4 倍，相关优化已合入 PyTorch 与 TorchTitan 上游。",
+      "key_facts": [
+        "实测在早期 Vera Rubin NVL72 上跑出初期 GB300 NVL72 基线 4 倍预训练性能，面向大规模 MoE 机架级软硬件协同设计。",
+        "Muse Spark Open 模型权重与训练代码均已开源，对应 PyTorch 及 TorchTitan 系统优化已贡献回上游主线。",
+        "官方披露后续将在 TorchTitan 仓库补充本次基准测试的完整训练配方，便于社区复现与二次扩展。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "原生 PyTorch 训练栈 TorchTitan 已在机架级 Vera Rubin NVL72 跑通大规模 MoE 协同优化并合入上游，但当前 4 倍为早期 GB300 NVL72 基线对比且完整训练配方尚待补充。",
+      "tech_tags": [
+        "TorchTitan",
+        "MoE",
+        "Vera Rubin NVL72",
+        "分布式预训练",
+        "软硬件协同"
+      ],
+      "source_urls": [
+        "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "Meta 与 NVIDIA 基于 TorchTitan 在 Vera Rubin NVL72 实现 Muse Spark Open 预训练 4 倍加速",
+          "summary": "Meta 与 NVIDIA 联合优化 TorchTitan，在早期 Vera Rubin NVL72 机架系统上将 Muse Spark Open MoE 预训练性能提升至初期 GB300 NVL72 基线的 4 倍，相关优化已合入 PyTorch 与 TorchTitan 上游。",
+          "urls": [
+            "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-c2-230546b5",
+      "canonical_title": "BraidKV：按带宽预算分层的 Agentic KV Cache 调度，GPU Stall 最高降 90.7%",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "针对 Agent 长上下文多轮推理的 HBM/DRAM/SSD 分级缓存，提出按带宽需求而非复用概率放置 KV 的 BraidKV 系统，在逐层 Prefill 重叠下最高降低 90.7% GPU Stall 并提升 TTFT 1.1–5.9 倍。",
+      "key_facts": [
+        "基于工具调用类型预测单请求加载时间预算，将 KV 块拆分至 HBM/DRAM/SSD 使并发加载速度匹配逐层 Prefill 计算。",
+        "以最小快存占用完成带宽匹配放置，淘汰高竞争下带来最小 GPU Stall 增量的 KV 块。",
+        "将 KV 淘汰与加载流水线重叠实现无副本分层存储；在 2 类 Agent 负载与 3 个模型上平均 TTFT 加速 1.1–5.9x。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "依据工具调用类型预测各请求的 KV 加载时间预算，按带宽需求将 KV 块切分分布于 HBM、DRAM 与 SSD，确保多层并发加载速率跟上逐层 Prefill 算力；配合基于竞争停顿增量的淘汰策略，并将淘汰与加载重叠以消除多级冗余副本。",
+        "key_metrics": "在 2 类 Agent 负载及 3 个模型评测中，GPU Stall 时间最高减少 90.7%，平均 TTFT 相比 SOTA 基线提升 1.1–5.9 倍。",
+        "open_source": "未在摘要中披露开源代码链接",
+        "pain_point": "现有分级 KV Cache 策略按复用概率决定存储层级，但在逐层 Prefill 计算与 KV 加载重叠的机制下，只有加载慢于计算才会引发 GPU Stall；盲目将高频前缀全驻留 HBM 会浪费快存容量并诱发额外停顿。"
+      },
+      "l1_verdict": "将多级 KV Cache 调度从“猜复用率”重构为“按带宽时间预算防 GPU Stall”，在逐层 Prefill-Loading 重叠架构下 TTFT 收益显著，适合长上下文多轮 Agent 推理底座借鉴。",
+      "tech_tags": [
+        "KV Cache",
+        "LLM Serving",
+        "Agentic Serving",
+        "Tiered Storage",
+        "TTFT"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.16196"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "BraidKV：按带宽预算分层的 Agentic KV Cache 调度，GPU Stall 最高降 90.7%",
+          "summary": "针对 Agent 长上下文多轮推理的 HBM/DRAM/SSD 分级缓存，提出按带宽需求而非复用概率放置 KV 的 BraidKV 系统，在逐层 Prefill 重叠下最高降低 90.7% GPU Stall 并提升 TTFT 1.1–5.9 倍。",
+          "urls": [
+            "https://arxiv.org/abs/2612.16196"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-c2-8921d6cf",
+      "canonical_title": "CoRE + APP：多 DP 实例全局 KV 去重与改写感知淘汰，vLLM + Mooncake 降 TTFT 最高 52%",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 8.5,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "面向多 DP 实例 Agent 推理的共享 KV Cache 系统（CoRE + APP），在 vLLM 与 Mooncake 上实现跨实例去重与前缀感知淘汰，平均 TTFT 最高分别降低 38%（带 Host 层）和 52%（无 Host 层）。",
+      "key_facts": [
+        "全局协调驻留引擎（CoRE）将 KV 块管理为跨 DP 实例全局可达的逻辑对象，优先回收冗余副本释放前缀容量。",
+        "自适应前缀淘汰策略（APP）优先清理被上下文改写失效的后缀，并结合交错请求回访间隔与在线返回时间模型优化逐出。",
+        "基于 vLLM + Mooncake 在 4 个 Agentic Coding 负载实测，APP 单独降 TTFT 达 34%，连续前缀命中率超 LRU 6.4 个百分点。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "提出全局协调驻留引擎 CoRE，消除跨 DP 实例冗余副本并打通实例间 KV 可达性；配合自适应前缀淘汰策略 APP，优先清理不可复用后缀并基于交错请求步长与在线切换的返回时间模型优化逐出决策。",
+        "key_metrics": "在 vLLM + Mooncake 的 4 个 Agentic Coding 负载下，CoRE 使平均 TTFT 在有/无 Host 内存层时分别最高降 38% 与 52%；APP 单独降 TTFT 达 34%，仿真中连续前缀命中率比 LRU 高 6.4 个百分点。",
+        "open_source": "未在摘要中披露开源代码链接",
+        "pain_point": "多 DP 实例与共享 Host 内存池部署 Agent 推理时，各实例无法感知彼此缓存且存在大量冗余 KV 副本；同时传统 LRU 忽视上下文改写导致的后缀失效与交错请求特征，限制了 Prefill 前缀复用率。"
+      },
+      "l1_verdict": "直接在 vLLM + Mooncake 生产技术栈验证了多 DP 实例全局 KV 去重与上下文改写感知淘汰，对多机部署 Coding Agent 推理集群具备很强的直接改造参考价值。",
+      "tech_tags": [
+        "KV Cache",
+        "vLLM",
+        "Mooncake",
+        "Prefix Caching",
+        "Agentic Serving"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.16206"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "CoRE + APP：多 DP 实例全局 KV 去重与改写感知淘汰，vLLM + Mooncake 降 TTFT 最高 52%",
+          "summary": "面向多 DP 实例 Agent 推理的共享 KV Cache 系统（CoRE + APP），在 vLLM 与 Mooncake 上实现跨实例去重与前缀感知淘汰，平均 TTFT 最高分别降低 38%（带 Host 层）和 52%（无 Host 层）。",
+          "urls": [
+            "https://arxiv.org/abs/2612.16206"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-b2-48363ff3",
+      "canonical_title": "vllm-ascend 为 MiniMax-M3.1-Flash 上线 Indexer CP，TP4 下 KV Cache 容量提升 28.48%",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "vllm-ascend 为 MiniMax-M3.1-Flash 新增 Indexer CP，跨 TP 切分历史 Index K 分页并经 CANN 算子打分，TP4 下 KV Cache 容量提升 28.48%，输出吞吐提升 15.55%。",
+      "key_facts": [
+        "分片机制：主 KV Cache 全量保留，Index K 按 TP 切分，各卡本地打分后通过 AllGather 归并全局 TopK 块。",
+        "性能与 PD 分离：TP4 实测 KV Cache 容量增 28.48%、高并发吞吐增 15.55%，支持 PD 分离双侧不同分片宽度。",
+        "默认行为：Indexer CP 默认关闭，需在 Decode 侧通过 --attention-config 显式启用。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "昇腾 CANN 主线面向稀疏注意力长上下文的扎实显存优化，已在 PD 分离架构下实测兑现近三成 KV Cache 扩容与 15.55% 吞吐增益，Decode 侧可按需通过 --attention-config 灰度开启。",
+      "tech_tags": [
+        "vllm-ascend",
+        "CANN",
+        "Indexer CP",
+        "KV Cache",
+        "PD 分离",
+        "MiniMax-M3.1-Flash"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/24194"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "NEW",
+          "headline": "vllm-ascend 为 MiniMax-M3.1-Flash 上线 Indexer CP，TP4 下 KV Cache 容量提升 28.48%",
+          "summary": "vllm-ascend 为 MiniMax-M3.1-Flash 新增 Indexer CP，跨 TP 切分历史 Index K 分页并经 CANN 算子打分，TP4 下 KV Cache 容量提升 28.48%，输出吞吐提升 15.55%。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/24194"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-a2-23e820ef",
+      "canonical_title": "FlashInfer 优化 Blackwell（SM100/SM103）小分页 Paged Decode：page 2/4 自动路由至 cuDNN",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "FlashInfer 调整 Blackwell（SM100/SM103）上 auto 后端的 Paged Decode 调度策略，将 page size 2/4 路由至 cuDNN 以规避 FlashAttention-2 小分页衰减，并加固规划（plan）阶段的异常状态恢复。",
+      "key_facts": [
+        "路由条件：针对 BF16 单 token Decode（头维度 D=128、GQA 4/8、非滑窗）；当 batch × KV 头数位于 (64, 256) 区间时仍保留 FlashAttention-2。",
+        "正确性规避：page size=1 暂留 FlashAttention-2，因部分后端 Decode 引擎在单 key 分页存在错误输出风险且前端尚未拦截。",
+        "健壮性与拆分：plan 阶段抛出异常后可确保执行状态安全恢复；小分页 Prefill 调度规则已拆至独立 PR 跟进。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "Blackwell 集群启用小 block KV Cache 降低显存碎片的关键调度补丁，既避开 FlashAttention-2 小分页 gather 开销又绕开 page=1 输出错误雷区，建议推理框架跟进。",
+      "tech_tags": [
+        "FlashInfer",
+        "Blackwell",
+        "KV Cache",
+        "Paged Attention",
+        "cuDNN",
+        "Decode"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10767"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "NEW",
+          "headline": "FlashInfer 优化 Blackwell（SM100/SM103）小分页 Paged Decode：page 2/4 自动路由至 cuDNN",
+          "summary": "FlashInfer 调整 Blackwell（SM100/SM103）上 auto 后端的 Paged Decode 调度策略，将 page size 2/4 路由至 cuDNN 以规避 FlashAttention-2 小分页衰减，并加固规划（plan）阶段的异常状态恢复。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10767"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-c2-8150aa23",
+      "canonical_title": "CoRoll：异步 RL 多策略版本混批推理，利用 <1% 权重差异共享锚点与融合 Decode GEMM",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "针对异步 RL 后训练中长尾 Rollout 导致的 GPU 空转问题，提出多策略版本混批推理系统 CoRoll，利用相邻策略不足 1% 的权重差异实现共享锚点权重与融合 Decode GEMM，保持每条轨迹策略严格一致。",
+      "key_facts": [
+        "利用连续 RL 策略 BF16 权重差异低于 1% 的特性，以最旧活跃策略为稠密锚点链式存储稀疏增量。",
+        "Prefill 阶段原位打补丁，Decode 阶段将稀疏权重重构融入 Shared Memory GEMM，跨策略版本共享锚点读取。",
+        "版本感知调度器聚合长尾轨迹并在线热迁移 KV Cache，已在 2B–8B 模型及 8–64 卡数学与代码异步 RL 中验证。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "每实例保留最旧活跃策略作为稠密锚点并串联后续版本的稀疏 BF16 增量；通过阶段感知 Kernel 在 Prefill 原位更新权重、在 Decode 融合稀疏重构与 Shared Memory GEMM 共享锚点 Tile 访存，结合版本感知调度器聚合慢轨迹并支持 KV Cache 热迁移。",
+        "key_metrics": "实测连续 RL 策略间 BF16 权重字节差异低于 1%；已在 2B–8B 模型、8–64 卡规模的数学与代码异步 RL 负载上验证（具体端到端加速比在摘要节选中未完整披露）。",
+        "open_source": "未在摘要中披露开源代码链接",
+        "pain_point": "异步 RL 中长尾旧版本 Rollout 轨迹会导致 Batch 萎缩，而现有推理引擎将实例绑定单一策略版本，新版本请求无法填充空闲槽位，被迫打断轨迹重建 KV Cache 或多版本隔离部署造成算力浪费。"
+      },
+      "l1_verdict": "巧用异步 RL 相邻策略权重差不足 1% 的特性，通过锚点共享与融合 Decode GEMM 破除长尾 Rollout 气泡，后训练基础设施团队可重点跟踪其混批调度与 KV 热迁移架构。",
+      "tech_tags": [
+        "Async RL",
+        "Post-Training",
+        "Rollout",
+        "KV Cache Migration",
+        "CUDA Kernel"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.16393"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "CoRoll：异步 RL 多策略版本混批推理，利用 <1% 权重差异共享锚点与融合 Decode GEMM",
+          "summary": "针对异步 RL 后训练中长尾 Rollout 导致的 GPU 空转问题，提出多策略版本混批推理系统 CoRoll，利用相邻策略不足 1% 的权重差异实现共享锚点权重与融合 Decode GEMM，保持每条轨迹策略严格一致。",
+          "urls": [
+            "https://arxiv.org/abs/2612.16393"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-b1-fb04f3e3",
+      "canonical_title": "Megatron-LM MFSDP v2 实现零 SM 占用的对称内存非均匀 AllGather",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.1,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "Megatron-LM 为 MFSDP v2 新增对称内存非均匀分片 AllGather 支持，通过 Copy Engine 与 NVLS 组播直写对等节点缓冲区，消除 Padding、中转缓冲及 SM 占用，解决了此前抛未实现异常的问题。",
+      "key_facts": [
+        "若节点间支持 NVLink 直接访存（LSA）与 NVLS 组播，单次 Copy Engine 写入组播地址即可经 NVSwitch 同步至全部对等节点。",
+        "无组播时退化为对各节点对称缓冲区分别执行 Copy Engine 点对点写入；全程零 Padding、零中转缓冲且不占用 SM。",
+        "Breaking 行为：若通信组跨越独立 NVLink 域，将直接抛出未实现异常而非静默回退至非对称通信路径。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "用 Copy Engine 接管非均匀 AllGather 可将 SM 算力彻底留给前反向 GEMM，升级后需确保通信组不跨独立 NVLink 域以免直接报错中断。",
+      "tech_tags": [
+        "Megatron-LM",
+        "MFSDP v2",
+        "Symmetric Memory",
+        "NVLS",
+        "AllGather"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/10221"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "Megatron-LM MFSDP v2 实现零 SM 占用的对称内存非均匀 AllGather",
+          "summary": "Megatron-LM 为 MFSDP v2 新增对称内存非均匀分片 AllGather 支持，通过 Copy Engine 与 NVLS 组播直写对等节点缓冲区，消除 Padding、中转缓冲及 SM 占用，解决了此前抛未实现异常的问题。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/10221"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-c2-bcb87a8b",
+      "canonical_title": "Unison：弹性扩容 SLO 驱动的 RDMA 带宽调度，突发流量联合 SLO 达成率提升至 1.58 倍",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "针对弹性扩缩容时权重传输与线上推理争抢高速计算网络的问题，提出 SLO 驱动带宽调度器 Unison，基于 ModelExpress 在四组真实突发流量下将 TTFT 与 TPOT 联合 SLO 达成率最高提升至 1.58 倍。",
+      "key_facts": [
+        "打破推理流量绝对优先策略，实时预测不同带宽配比对现存服务速率及新副本就绪时间的净 SLO 收益。",
+        "在线动态调节弹性扩容权重传输带宽，并通过限制在途 RDMA 字节数在毫秒级内为突发推理流量回收带宽。",
+        "基于 ModelExpress 实现并在 4 组真实突发流量 Trace 验证，联合 TTFT/TPOT SLO 达成率最高达严格推理优先策略的 1.58x。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "构建实时状态感知的联合 SLO 收益估算模型，在线调节权重加载与线上推理的带宽分配以最大化达标请求净增量；同时借助在途 RDMA 字节数上界控制实现毫秒级带宽抢占回收。",
+        "key_metrics": "在 ModelExpress 上实现并测试 4 组真实突发流量 Trace，相比严格推理优先策略，联合 TTFT/TPOT SLO 达成率最高提升至 1.58 倍。",
+        "open_source": "未在摘要中披露开源代码链接",
+        "pain_point": "MaaS 集群弹性扩容常复用高速计算网络传输模型权重，传统严格保证推理优先级的策略会拖慢新副本就绪，反而导致突发流量下整体 TTFT 与 TPOT 双重 SLO 达成率恶化。"
+      },
+      "l1_verdict": "用净 SLO 收益估算模型与毫秒级在途 RDMA 字节控流解决扩容权重传输抢网难题，适合采用高速计算网拉取权重做冷启动扩缩容的 MaaS 集群参考。",
+      "tech_tags": [
+        "Elastic Serving",
+        "SLO",
+        "RDMA",
+        "Bandwidth Scheduling",
+        "LLM Serving"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.16457"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "Unison：弹性扩容 SLO 驱动的 RDMA 带宽调度，突发流量联合 SLO 达成率提升至 1.58 倍",
+          "summary": "针对弹性扩缩容时权重传输与线上推理争抢高速计算网络的问题，提出 SLO 驱动带宽调度器 Unison，基于 ModelExpress 在四组真实突发流量下将 TTFT 与 TPOT 联合 SLO 达成率最高提升至 1.58 倍。",
+          "urls": [
+            "https://arxiv.org/abs/2612.16457"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-a2-68aef3e3",
+      "canonical_title": "FlashInfer 为 Blackwell（SM100/SM103）Paged Prefill 引入短分块档位共享图机制",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "FlashInfer 在 Blackwell（SM100/SM103）的 cuDNN Paged Prefill 路径改用按短分块档位共享执行图，替代每 batch 独立建图，并结合设备端动态 split-KV 降低构图与编译开销。",
+      "key_facts": [
+        "分档共享：Batch=1 保留独立执行图以适配 vLLM 高频单步调度；Batch≥2 按分块档位共享图，多余行填零且无额外计算开销。",
+        "动态切分：设备端根据每次启动的真实序列长度动态选择 KV 切分数量（split-KV），依赖 cuDNN Frontend 运行时特性门控。",
+        "并发对齐：档位容量在 GQA 头打包时设为 16，未打包时对齐单波次 SM 并发上限（如 148 SM、32 头场景下为 4）。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直击 Blackwell 变长短序列混批 Paged Prefill 的执行图缓存膨胀痛点，兼顾 Batch=1 单步低延迟与动态 split-KV 并发利用率。",
+      "tech_tags": [
+        "FlashInfer",
+        "Blackwell",
+        "Paged Prefill",
+        "cuDNN",
+        "CUDA Graph"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10428"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "NEW",
+          "headline": "FlashInfer 为 Blackwell（SM100/SM103）Paged Prefill 引入短分块档位共享图机制",
+          "summary": "FlashInfer 在 Blackwell（SM100/SM103）的 cuDNN Paged Prefill 路径改用按短分块档位共享执行图，替代每 batch 独立建图，并结合设备端动态 split-KV 降低构图与编译开销。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10428"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-b1-889e4fb4",
+      "canonical_title": "TorchTitan 集成 Inkling 2 解码器及短卷积融合优化，GB200 长序列提速最高 26%",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "TorchTitan 已合入 Inkling 2 Small 原生解码器，并在后续迭代 PR 分支推进共享深度 Mini 变体及 Attention Gym 打包短卷积优化，在 GB200 上实现 1.4–7.2 倍算子级加速。",
+      "key_facts": [
+        "PR #6494 已合入主线，引入 48 层 Inkling 2 Small 解码器及可学习偏置 FlexAttention，结合列表化混合块供 Inductor 融合。",
+        "PR #6748（CI 构建）启用 Attention Gym 打包短卷积：GB200 上 4K+ 算子快 1.4–7.2 倍，端到端提速 15%–26%。",
+        "Known Issue：在 1K–2K 短序列及单卡受 Host 调度限制场景（Mini 至多 8K），该打包路径的固定 Host 开销会导致步耗慢 2%–6%。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "混合注意力与短卷积在 GB200 长序列训练端到端提速 15%–26%，但打包短卷积路径尚在 CI 分支且 1K–2K 短序列慢 2%–6%，工程落地需按序列长度分流。",
+      "tech_tags": [
+        "TorchTitan",
+        "FlexAttention",
+        "Inductor",
+        "GB200",
+        "短卷积优化"
+      ],
+      "source_urls": [
+        "https://github.com/pytorch/torchtitan/pull/6494",
+        "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6495",
+        "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6748",
+        "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6751"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "NEW",
+          "headline": "TorchTitan 集成 Inkling 2 解码器及短卷积融合优化，GB200 长序列提速最高 26%",
+          "summary": "TorchTitan 已合入 Inkling 2 Small 原生解码器，并在后续迭代 PR 分支推进共享深度 Mini 变体及 Attention Gym 打包短卷积优化，在 GB200 上实现 1.4–7.2 倍算子级加速。",
+          "urls": [
+            "https://github.com/pytorch/torchtitan/pull/6494",
+            "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6495",
+            "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6748",
+            "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Ffake-pg%2F6751"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    },
+    {
+      "event_id": "evt-20261213-b1-7316597b",
+      "canonical_title": "PyTorch 推出外部加速器 Profiler 注册宏，实现与 Kineto 源码树解耦",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.7,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-13",
+      "last_active_date": "2026-12-13",
+      "summary": "PyTorch 发布全新 PrivateUse1 Profiler 注册宏，允许树外加速器后端仅凭约 7 行代码接入 Kineto 性能分析器，彻底脱离 PyTorch 主仓库依赖树，数据流加速器 Spyre 已率先完成集成。",
+      "key_facts": [
+        "此前外部后端须将设备端 Profiling 代码合入 PyTorch Kineto 树内，新注册宏将加速器代码外移并解耦开发周期。",
+        "Spyre 成为首个落地该机制的加速器，模型可直接复用与 CUDA 一致的 torch.profiler 上下文接口采集性能。",
+        "支持完整采集主机端与设备端算子时间线、调用频次及输入形状，并可直接导出 Chrome Trace 与算子耗时排序表。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "大幅降低非 CUDA 及国产算力芯片接入 PyTorch 生态的观测维护成本，树外后端无需绑定上游 Kineto 发版节奏即可提供原生 torch.profiler 与 Chrome Trace 支持。",
+      "tech_tags": [
+        "PyTorch Profiler",
+        "Kineto",
+        "PrivateUse1",
+        "异构与国产适配",
+        "Spyre"
+      ],
+      "source_urls": [
+        "https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-13",
+          "badge": "PICK",
+          "headline": "PyTorch 推出外部加速器 Profiler 注册宏，实现与 Kineto 源码树解耦",
+          "summary": "PyTorch 发布全新 PrivateUse1 Profiler 注册宏，允许树外加速器后端仅凭约 7 行代码接入 Kineto 性能分析器，彻底脱离 PyTorch 主仓库依赖树，数据流加速器 Spyre 已率先完成集成。",
+          "urls": [
+            "https://pytorch.org/blog/pytorch-profiler-integration-with-spyre/"
+          ]
+        }
+      ],
+      "created_at": "2026-12-13T05:02:26.362705+00:00",
+      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+    }
+  ],
+  "backup_items": [
+    {
+      "one_liner": "类 PyTorch 编译插件无侵入接入 vLLM/SGLang，已实测 14 种 KV 优化。",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "published_at": "2026-12-10T07:06:27+00:00",
+      "score": 7.6,
+      "title": "KVCC：面向生产推理引擎的 KV Cache 优化编译插件",
+      "url": "https://arxiv.org/abs/2612.16243"
+    },
+    {
+      "one_liner": "orjson 换为 meteorjson，废弃旧流式接口并停支 Python 3.10。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "published_at": "2026-12-12T00:27:42+00:00",
+      "score": 7.5,
+      "title": "LangGraph SDK 0.4.17 与 SQLite Checkpointer 3.2.0",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.17"
+    },
+    {
+      "one_liner": "gfx942 路由至 Triton W4A16 反量化并补齐截断 SwiGLU，修启动崩溃。",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "published_at": "2026-12-12T10:48:20+00:00",
+      "score": 7.4,
+      "title": "SGLang 修复 AMD MI300X/MI325X 运行 MXFP4 MoE 报错",
+      "url": "https://github.com/sgl-project/sglang/pull/50797"
+    },
+    {
+      "one_liner": "128K KV 降至 BF16 的 19.6%–27.6%，尚缺融合 Decode Kernel。",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "published_at": "2026-12-10T09:12:16+00:00",
+      "score": 7.3,
+      "title": "Trans-KV：稠密与 MoE 异构长上下文无校准流式 KV 量化",
+      "url": "https://arxiv.org/abs/2612.16389"
+    },
+    {
+      "one_liner": "为 GEMM/NVFP4 声明只读操作数，自动检测 PDL 内存依赖竞态。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "published_at": "2026-12-11T19:06:37+00:00",
+      "score": 7.2,
+      "title": "FlashInfer 基于静态操作数声明构建自动化 PDL 依赖测试",
+      "url": "https://github.com/flashinfer-ai/flashinfer/pull/8127"
+    },
+    {
+      "one_liner": "泛化 ACP 模型发现，新增默认会话预算上限并适配自托管 GitLab。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "published_at": "2026-12-12T19:52:00+00:00",
+      "score": 7.0,
+      "title": "OpenHands v1.54.0：泛化 ACP Provider 与会话预算管控",
+      "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.54.0"
+    },
+    {
+      "one_liner": "探索与 GPU 评测池分离并以投机前缀链验证，摘要未披露实测加速比。",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "published_at": "2026-12-10T06:36:18+00:00",
+      "score": 6.6,
+      "title": "FleetRSI：Agent-GPU 解耦的推理引擎递归自进化调优",
+      "url": "https://arxiv.org/abs/2612.16214"
+    },
+    {
+      "one_liner": "支持 16 MiB 外部嵌入输入，但缺前置 PR 且暂不支持 PD 分离。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "published_at": "2026-12-10T12:16:39+00:00",
+      "score": 6.5,
+      "title": "TensorRT-LLM PR#22844：trtllm-serve 支持 prompt_embeds",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22844"
+    },
+    {
+      "one_liner": "开发快照引入 Copy-Engine All-to-All 与 FP8 专家，暂缺基准。",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "published_at": "2026-12-11T21:19:53+00:00",
+      "score": 6.4,
+      "title": "prime-rl 开发版推进 MoE Copy-Engine All-to-All 与 FP8",
+      "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.12.2.dev26"
+    },
+    {
+      "one_liner": "新增多卡协同控制通道与超时清理，尚无 Pipeline 接入且单会话独占。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "published_at": "2026-12-10T07:58:41+00:00",
+      "score": 5.9,
+      "title": "TensorRT-LLM PR#21831：VisualGen 引擎侧流式会话原型",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/21831"
+    },
+    {
+      "one_liner": "b13190 起移除 Intel Mac 预编译构建，旧桌面端需自行编译。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "published_at": "2026-12-11T11:33:09+00:00",
+      "score": 5.4,
+      "title": "llama.cpp 停止发布 macOS x64（Intel）CPU 预编译包",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13190"
+    }
+  ],
+  "proposals": []
+}
