@@ -1,0 +1,627 @@
+{
+  "edition_date": "2026-12-14",
+  "created_at": "2026-12-14T02:55:58.007370+00:00",
+  "top3_takeaways": [
+    "MoE 确定性收集｜Megatron-LM 改用 Slot Map 替换原子加，GB300 消除推理漂移。",
+    "FlashInfer FP8｜Cake 五级流水线在 B200 较 BF16 SDPA 最高快 1.41x。",
+    "cuDNN FP8 解码｜FlashInfer 补齐动态反量化缩放，SM100 免重建 CUDA Graph。"
+  ],
+  "stats": {
+    "window_hours": 72,
+    "raw_fetched_count": 59,
+    "deep_read_prefetched": 0,
+    "fetch_error_count": 7,
+    "counts_by_l2": {
+      "A1": 8,
+      "A2": 14,
+      "A3": 7,
+      "B1": 27,
+      "B2": 3,
+      "C1": 0,
+      "C2": 0
+    },
+    "main_count": 12,
+    "p2_count": 8,
+    "archived_today_count": 0
+  },
+  "main_events": [
+    {
+      "event_id": "evt-20261214-b1-4e612eb1",
+      "canonical_title": "Megatron-LM 优化推理 MoE Unpermute 算子：引入 Slot Map 实现确定性收集",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "Megatron-LM 将 Grouped GEMM 推理路径的 MoE Unpermute 从非确定性 FP32 原子加改为基于 Slot Map 的确定性分块收集，消除跨批次结果漂移与清零 Pass 开销。",
+      "key_facts": [
+        "Permute 阶段记录 [tokens, topk] 槽位映射，非本地专家记为 -1",
+        "Unpermute 按槽位序直接收集并写入活跃行，移除清零 Pass 与 FP32 原子加",
+        "已在 GB300 上完成 16K Token CUDA Graph 缓冲区的端到端验证"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "彻底消除了 MoE Grouped GEMM 推理 Unpermute 的原子加非确定性并省去清零 Pass，是保障 On-Policy RL 训推数值一致性与降低 CUDA Graph 调优开销的关键底层升级。",
+      "tech_tags": [
+        "Megatron-LM",
+        "MoE",
+        "Grouped GEMM",
+        "CUDA Graph",
+        "Batch Invariance"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/9567"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "Megatron-LM 优化推理 MoE Unpermute 算子：引入 Slot Map 实现确定性收集",
+          "summary": "Megatron-LM 将 Grouped GEMM 推理路径的 MoE Unpermute 从非确定性 FP32 原子加改为基于 Slot Map 的确定性分块收集，消除跨批次结果漂移与清零 Pass 开销。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/9567"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a2-2245f9d7",
+      "canonical_title": "FlashInfer 优化 Cake FP8 DeCo-Attention 5 级流水线，B200 上最高提速 1.41x",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "FlashInfer 为 Cake FP8 DeCo-Attention 引入优化的 5 级流水线，并在 SM100+ 新增 block 级 V-Smooth 与缓存复用，在 B200 上较 PyTorch BF16 SDPA 最高提速 1.41x。",
+      "key_facts": [
+        "对外 BF16、内部 FP8 E4M3 计算，支持头维度 64/128、rank 0/16/32 及 NHD/HND/变长布局。",
+        "B200（sm_100a）实测：在线模式较前代 Cake 提速最高 1.17x，开启缓存复用后达 1.21x。",
+        "算子族完整适配 sm_90a、sm_100a、sm_103a 与 sm_107a 架构。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "Blackwell B200 长序列 Prefill 场景可直接评估接入该 FP8 算子，在线与缓存复用模式下均能稳定提升 Tensor Core 利用率。",
+      "tech_tags": [
+        "FlashInfer",
+        "FP8",
+        "Attention",
+        "Blackwell",
+        "SM100"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10722"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "PICK",
+          "headline": "FlashInfer 优化 Cake FP8 DeCo-Attention 5 级流水线，B200 上最高提速 1.41x",
+          "summary": "FlashInfer 为 Cake FP8 DeCo-Attention 引入优化的 5 级流水线，并在 SM100+ 新增 block 级 V-Smooth 与缓存复用，在 B200 上较 PyTorch BF16 SDPA 最高提速 1.41x。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10722"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a2-d89a5231",
+      "canonical_title": "FlashInfer cuDNN Paged Decode 后端打通全链路 FP8 与 CUDA Graph 兼容",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "FlashInfer 为 cuDNN Paged Decode 后端补齐 FP8 Query 与动态反量化缩放支持，对齐 vLLM 在 SM100 上的全 FP8 调用契约，并在缩放系数变更时保持 CUDA Graph 免重建。",
+      "key_facts": [
+        "Q/K/V 反量化缩放作为运行时 float32 标量张量绑定，校准缩放变更不触发图重建或 CUDA Graph 失效。",
+        "Python 浮点缩放值按设备与数值缓存，避免小形状下每步新建张量带来约 40 µs 的 GPU 间隙开销。",
+        "完整保留 LSE 输出、多 token Decode、滑动窗口与 NHD/HND 布局，输出支持 BF16/FP16。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "打通 vLLM 在 SM100 上的全 FP8 Decode 链路并消除小 batch 下约 40 µs 主机建张量气泡，建议 Blackwell 生产推理栈优先升级。",
+      "tech_tags": [
+        "FlashInfer",
+        "cuDNN",
+        "FP8",
+        "PagedAttention",
+        "CUDA Graph"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10754"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "FlashInfer cuDNN Paged Decode 后端打通全链路 FP8 与 CUDA Graph 兼容",
+          "summary": "FlashInfer 为 cuDNN Paged Decode 后端补齐 FP8 Query 与动态反量化缩放支持，对齐 vLLM 在 SM100 上的全 FP8 调用契约，并在缩放系数变更时保持 CUDA Graph 免重建。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10754"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-b1-72db7f98",
+      "canonical_title": "Megatron-LM 统一 Context Parallelism 布局接口与混合架构边界",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "Megatron-LM 将 CP 布局、元数据与转换收敛至统一后端，并在注意力与线性混合层边界自动恢复布局，简化混血模型长序列并行配置。",
+      "key_facts": [
+        "支持配置期直接解析 CP 默认布局，无需扫描层拓扑模式",
+        "线性注意力自动映射 headwise→zigzag、chunkwise→contiguous",
+        "Zigzag 分区原生兼容常规批次与变长打包（THD）序列"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "将线性注意力与标准 Attention 边界的 CP 布局转换收归统一后端管理，大幅降低了混血架构在长序列多维并行下的工程维护与对齐成本。",
+      "tech_tags": [
+        "Megatron-LM",
+        "Context Parallelism",
+        "Hybrid Architecture",
+        "Linear Attention"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/9599"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "Megatron-LM 统一 Context Parallelism 布局接口与混合架构边界",
+          "summary": "Megatron-LM 将 CP 布局、元数据与转换收敛至统一后端，并在注意力与线性混合层边界自动恢复布局，简化混血模型长序列并行配置。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/9599"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a2-a8ee0e35",
+      "canonical_title": "FlashInfer 新增 Sparse MLA Decode 算子无 GPU 并行预编译，消除冷启动阻塞",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "FlashInfer 为 Sparse MLA Decode 引入无 GPU 工作进程并行预编译能力，对多 batch 规格的编译配置先去重再并发编译，解决引擎捕获 CUDA Graph 时分钟级的串行冷启动瓶颈。",
+      "key_facts": [
+        "B200（top-k 2048，D576 E4M3）下 15 档 batch 仅对应 4–8 个独特内核，此前单核串行编译需 30–80 秒且会在多卡锁上阻塞。",
+        "先以不编译模式遍历 batch 规格并对内核名去重，再经通用 CuTe-DSL 无 GPU 进程池并发编译缺失内核。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "部署 DeepSeek 类 MLA 模型并在 B200 上捕获多档位 CUDA Graph 时建议启用，可将分钟级多卡锁串行 JIT 编译提前并行消化。",
+      "tech_tags": [
+        "FlashInfer",
+        "MLA",
+        "CuTe-DSL",
+        "CUDA Graph",
+        "算子编译"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10730"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "FlashInfer 新增 Sparse MLA Decode 算子无 GPU 并行预编译，消除冷启动阻塞",
+          "summary": "FlashInfer 为 Sparse MLA Decode 引入无 GPU 工作进程并行预编译能力，对多 batch 规格的编译配置先去重再并发编译，解决引擎捕获 CUDA Graph 时分钟级的串行冷启动瓶颈。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10730"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-b1-b7aab0af",
+      "canonical_title": "Megatron-LM 支持超长上下文 TP 序列分片与负载均衡序列打包联用",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.8,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "Megatron-LM 放宽序列打包调度器对 TP 序列分片的全局限制，使百万级 Token 长上下文训练可同时开启负载均衡打包、序列分片与 CP。",
+      "key_facts": [
+        "Kimi-K3 1M 上下文配方实测支持 64 路序列分片与 CP=2 联用",
+        "精确放行无 CP 或序列分片覆盖完整重计算组的布局，拦截冲突配置",
+        "动态 CP 场景仍维持拦截限制，确保打包缓冲区分配语义正确"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "解除负载均衡序列打包与 TP 序列分片的互斥限制并完成 1M 上下文规模实测，对超长序列预训练的集群吞吐与显存均衡具有直接收益。",
+      "tech_tags": [
+        "Megatron-LM",
+        "Sequence Packing",
+        "Long Context",
+        "TP/CP"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/9788"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "PICK",
+          "headline": "Megatron-LM 支持超长上下文 TP 序列分片与负载均衡序列打包联用",
+          "summary": "Megatron-LM 放宽序列打包调度器对 TP 序列分片的全局限制，使百万级 Token 长上下文训练可同时开启负载均衡打包、序列分片与 CP。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/9788"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a2-90049f33",
+      "canonical_title": "llama.cpp 修复 CUDA FlashAttention 共享掩码越界读取与非法访存缺陷",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "llama.cpp 修复 CUDA FlashAttention 掩码扫描在多序列共享单份掩码时的步进偏移错误，改用快速取模对齐实际访存切片，消除错误注意力计算与非法内存访问崩溃风险。",
+      "key_facts": [
+        "单份掩码被多序列共享时，原扫描按序列号线性偏移越界，而注意力核按取模读取，导致两者索引不一致。",
+        "越界读取会使向量核跳过有效 Key 造成计算错误，掩码位于缓冲区末尾时直接触发非法内存访问。",
+        "已在掩码扫描路径中统一引入快速取模索引，并通过共享掩码专项单测验证。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "高危静默精度与崩溃缺陷修复，涉及多序列共享 Attention Mask 的 llama.cpp CUDA 服务建议尽快升级至 b13250+。",
+      "tech_tags": [
+        "llama.cpp",
+        "CUDA",
+        "FlashAttention",
+        "Bugfix"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13250"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "llama.cpp 修复 CUDA FlashAttention 共享掩码越界读取与非法访存缺陷",
+          "summary": "llama.cpp 修复 CUDA FlashAttention 掩码扫描在多序列共享单份掩码时的步进偏移错误，改用快速取模对齐实际访存切片，消除错误注意力计算与非法内存访问崩溃风险。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13250"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a1-334cf774",
+      "canonical_title": "TensorRT-LLM 完成 gRPC 外部引擎服务栈收敛，移除旧版前端",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.5,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "TensorRT-LLM 将 trtllm-serve 的外部 gRPC 引擎路由统一收敛至标准 LLM 与 OpenAI 服务栈，移除过渡期 gRPC 前端与独立 detokenize 模块，净删减 3,374 行代码并保持 CLI 与接口完全兼容。",
+      "key_facts": [
+        "外部 gRPC 引擎通过代理直接复用标准服务链路，18 个文件净删 3,374 行代码",
+        "新增 LoRA 配置与跳过 Tokenizer 初始化的快速失败校验，避免非法启动",
+        "解耦 KV Cache 池所有权并统一注册引擎失联时的单次优雅停机信号"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "架构收口价值明确，外部 gRPC 引擎统一复用标准服务链路且保持 CLI 与接口兼容，升级后需留意新增的 LoRA 与 Tokenizer 初始化快速失败校验。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Serving",
+        "gRPC",
+        "OpenAI-API",
+        "Refactoring"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/23772"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 完成 gRPC 外部引擎服务栈收敛，移除旧版前端",
+          "summary": "TensorRT-LLM 将 trtllm-serve 的外部 gRPC 引擎路由统一收敛至标准 LLM 与 OpenAI 服务栈，移除过渡期 gRPC 前端与独立 detokenize 模块，净删减 3,374 行代码并保持 CLI 与接口完全兼容。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/23772"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-b1-3a4b2c96",
+      "canonical_title": "Megatron-LM 修复多模态模型在 SP 下开启 MTP 投机采样的推理崩溃",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.4,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "Megatron-LM 修复视觉语言模型在 TP+SP 并行下启用 MTP 投机采样时的 CUDA Graph 预热张量维度不匹配错误，对齐单步推理与训练路径语义。",
+      "key_facts": [
+        "多模态模型为插入视觉 Token 禁用 Embedding 端 SP 切分，保留全长张量",
+        "此前单步推理未对 Embedding 执行 Scatter，导致与 SP 切分隐状态拼接报错",
+        "现统一在单步推理前向按需执行 SP Scatter，与 MTP 训练路径行为对齐"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "修复了 VLM 在 TP+SP 并行下开启 MTP 投机采样的 CUDA Graph 预热形状失配崩溃，打通多模态低延迟推理链路，建议相关团队及时跟进。",
+      "tech_tags": [
+        "Megatron-LM",
+        "MTP",
+        "Speculative Decoding",
+        "Sequence Parallelism",
+        "VLM"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/10212"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "PICK",
+          "headline": "Megatron-LM 修复多模态模型在 SP 下开启 MTP 投机采样的推理崩溃",
+          "summary": "Megatron-LM 修复视觉语言模型在 TP+SP 并行下启用 MTP 投机采样时的 CUDA Graph 预热张量维度不匹配错误，对齐单步推理与训练路径语义。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/10212"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a1-b39f685c",
+      "canonical_title": "TensorRT-LLM 支持投机采样与 ADP 并发模式下的 logprobs 输出",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.3,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "TensorRT-LLM 为开启 Attention 数据并行（ADP）的 Speculative Decoding 新增 logprobs 计算支持，实现主模型前向后逐 token 追加概率，并修复 Qwen3-Next 在多卡 TP 下的归约与预热断言问题。",
+      "key_facts": [
+        "单模型投机采样目前仅支持简单格式 logprobs=0；未支持的布局仅终止对应请求",
+        "开启 logprobs 请求时自动回退离开贪心 CUDA Graph，不影响纯无 logprobs 批处理捕获",
+        "Known Issue：Kimi K3 DFlash 与 MiniMax M3 Eagle3 暂不支持该特性"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "补齐 Speculative Decoding 在评测与业务中的 logprobs 刚需并修复 Qwen3-Next 多卡 TP 断言，但带 logprobs 请求会回退 CUDA Graph 且暂不支持 Kimi K3 DFlash 与 MiniMax M3 Eagle3。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Speculative-Decoding",
+        "ADP",
+        "CUDA-Graph",
+        "Qwen3-Next"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/22982"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "PICK",
+          "headline": "TensorRT-LLM 支持投机采样与 ADP 并发模式下的 logprobs 输出",
+          "summary": "TensorRT-LLM 为开启 Attention 数据并行（ADP）的 Speculative Decoding 新增 logprobs 计算支持，实现主模型前向后逐 token 追加概率，并修复 Qwen3-Next 在多卡 TP 下的归约与预热断言问题。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/22982"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-b1-70c5d4c9",
+      "canonical_title": "Megatron-LM 新增 Nemotron-3 与 3.5 全系列原生预训练配方",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.2,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "Megatron-LM 新增 Nemotron-3/3.5 从 4B 到 550B 参数的 H100/GB200 原生预训练配方，直接解析 Hugging Face 配置启动，摆脱外部 Bridge 套件依赖。",
+      "key_facts": [
+        "覆盖 Nano 4B、30B-A3B、Lightning、Super 120B-A12B 及 Ultra 550B-A55B",
+        "预设多机 TP/PP/CP/EP 并行拓扑，如 Super 120B 采用 TP8/EP16",
+        "配方直接解析 Hugging Face 模型配置生成，无需额外安装外部 Bridge 套件"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "将 4B 至 550B-A55B 的 Nemotron-3/3.5 并行拓扑收归原生实现并直读 Hugging Face 配置，可作为 H100/GB200 大集群 MoE 预训练的拓扑标定基准。",
+      "tech_tags": [
+        "Megatron-LM",
+        "Nemotron-3.5",
+        "MoE",
+        "GB200",
+        "H100"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/10298"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "NEW",
+          "headline": "Megatron-LM 新增 Nemotron-3 与 3.5 全系列原生预训练配方",
+          "summary": "Megatron-LM 新增 Nemotron-3/3.5 从 4B 到 550B 参数的 H100/GB200 原生预训练配方，直接解析 Hugging Face 配置启动，摆脱外部 Bridge 套件依赖。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/10298"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    },
+    {
+      "event_id": "evt-20261214-a1-da3c4284",
+      "canonical_title": "TensorRT-LLM 服务层新增 OpenAI Decisions 与 System One 结构化决策 API",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.1,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-14",
+      "last_active_date": "2026-12-14",
+      "summary": "TensorRT-LLM 在 trtllm-serve 中集成 /v1/decisions 与 /v1/systemone 文本决策接口，支持基于共享上下文批量提问并返回候选概率，适用于多分支分类、打分与结构化判定服务。",
+      "key_facts": [
+        "/v1/decisions 单次支持 1–400 个问题及 2–255 个候选项，按序返回判定与分数",
+        "/v1/systemone 强制限制 32 MiB 请求体、64 层嵌套深度及 gzip/zstd 解压窗口上限",
+        "仅在具备候选概率读出能力的生成服务（排除 gpt-oss）或专用 Embedding 服务挂载"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "适合多分支分类、风控与打分业务，单次共享上下文批量读出候选概率可显著节省重复 Prefill 算力，需注意 gpt-oss 架构暂不挂载该端点。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "OpenAI-API",
+        "Serving",
+        "Decisions-API"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/22954"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-14",
+          "badge": "PICK",
+          "headline": "TensorRT-LLM 服务层新增 OpenAI Decisions 与 System One 结构化决策 API",
+          "summary": "TensorRT-LLM 在 trtllm-serve 中集成 /v1/decisions 与 /v1/systemone 文本决策接口，支持基于共享上下文批量提问并返回候选概率，适用于多分支分类、打分与结构化判定服务。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/22954"
+          ]
+        }
+      ],
+      "created_at": "2026-12-14T02:55:58.007370+00:00",
+      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+    }
+  ],
+  "backup_items": [
+    {
+      "one_liner": "覆盖 9B 与 35B-A3B，直读 HF 配置并启用 TE CUDA Graph。",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "published_at": "2026-12-12T00:05:40+00:00",
+      "score": 7.0,
+      "title": "Megatron-LM 新增 Qwen3.5 文本模型 GB200 原生预训练配方",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/10239"
+    },
+    {
+      "one_liner": "跨调用持久化复用 GEMM 缓冲，消除端侧 Prefill 主机分配瓶颈。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "published_at": "2026-12-13T23:43:42+00:00",
+      "score": 6.9,
+      "title": "llama.cpp OpenCL 后端跨调用复用 GEMM 临时缓冲，消除端侧 Prefill 主机开销",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13256"
+    },
+    {
+      "one_liner": "提供 NVFP4/FP8/WInt4 权重重排参考实现，支持字节级对齐校验。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "published_at": "2026-12-11T05:43:38+00:00",
+      "score": 6.7,
+      "title": "TensorRT-LLM 新增 MoE 量化权重重排参考实现，覆盖 NVFP4 与 FP8",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/23656"
+    },
+    {
+      "one_liner": "推进 Mooncake K8s 集成、控制面幂等暂停及 Mamba 权重同步修复。",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "published_at": "2026-12-14T02:19:32+00:00",
+      "score": 6.6,
+      "title": "Prime-RL 开发分支密集迭代：Mooncake 传输集成与控制面幂等容错",
+      "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.12.2.dev33"
+    },
+    {
+      "one_liner": "加固 gRPC 解码边界与 Logprobs 候选预算上限，防畸形帧触发 OOM。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "published_at": "2026-12-11T00:51:38+00:00",
+      "score": 6.5,
+      "title": "TensorRT-LLM 加固 gRPC 引擎客户端解码边界与会话安全校验",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/23650"
+    },
+    {
+      "one_liner": "面向 A7 架构新增 DP4A 量化 GEMM，覆盖 Q4/Q5/Q6/Q8 五种格式。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "published_at": "2026-12-13T21:48:26+00:00",
+      "score": 6.4,
+      "title": "llama.cpp OpenCL 后端为 Q4/Q5/Q6/Q8 量化格式新增 A7 DP4A GEMM 内核",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13253"
+    },
+    {
+      "one_liner": "补齐融合 Norm 权重宽度与 F32 校验，修复窄权重模型越界及断言崩溃。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "published_at": "2026-12-13T21:47:27+00:00",
+      "score": 6.2,
+      "title": "llama.cpp 修复 OpenCL 融合 Norm/RMSNorm 窄权重越界与非 F32 断言问题",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13252"
+    },
+    {
+      "one_liner": "新增双臂视频生成，默认开启卷积调优含 Breaking Change 需回归验证。",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "published_at": "2026-12-13T06:01:38+00:00",
+      "score": 6.1,
+      "title": "TensorRT-LLM 新增 Cosmos3 Nano Sim 双臂动作驱动视频生成支持",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22907"
+    }
+  ],
+  "proposals": []
+}
