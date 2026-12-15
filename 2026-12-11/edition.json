@@ -527,7 +527,7 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
+      "canonical_title": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
@@ -536,28 +536,31 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-12",
-      "summary": "Claude Code v2.1.346 强化企业可观测性与 macOS 沙箱控制，在 OpenTelemetry Span 中补齐错误类型、工具名与入口归因字段，并修复删除后台 Agent 会话时连带误删共享 Git Worktree 未提交代码的高危缺陷。",
+      "last_active_date": "2026-12-15",
+      "summary": "Claude Code v2.1.347 将长耗时 MCP Tasks 扩展至子 Agent 与主流云端推理平台，并引入 OIDC 企业设备端免脚本登录、高危 rm 路径拦截及基于历史 PR 的审查评测工具。",
       "key_facts": [
-        "OTel Span 新增 error.type、工具名与错误状态标记（需复核现有监控告警口径），并支持开关系统提示词日志。",
-        "macOS 新增沙箱内新建/克隆仓库策略配置，网关请求注入入口归因标识以便多接入方审计。",
-        "修复后台会话删除误删共享 Git Worktree 未提交修改、CLAUDE.md 变更致上下文超限及 /rewind 截断问题。"
+        "MCP Tasks（长耗时工具调用）支持 fork、VS Code 与 Desktop 子 Agent，并覆盖 Bedrock/Vertex/Foundry 平台。",
+        "新增托管配置 OIDC 企业免脚本登录与高危 rm 防护，拦截在 macOS/Linux/WSL 下删除主目录、整盘或系统顶层目录的操作。",
+        "推出 /eval-builder（Beta）基于历史 PR 验证代码审查规则，并在 Bedrock 等云端开放 MCP Server Skills（Beta）。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "高危数据安全修复叠加 OTel 字段升级，多后台 Agent 并行与接入企业网关的团队应尽快升级并同步校准告警规则。",
+      "l1_verdict": "长耗时 MCP Tasks 贯通子 Agent 与多云推理平台，叠加 OIDC 免脚本认证与系统级 rm 拦截，显著提升 Coding Agent 在企业环境的可用性与安全性。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
         "MCP",
         "OpenTelemetry",
         "Enterprise Auth",
-        "Sandbox"
+        "Sandbox",
+        "MCP Tasks",
+        "MCP Skills"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
       ],
       "timeline": [
         {
@@ -579,10 +582,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
           ]
+        },
+        {
+          "date": "2026-12-15",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
+          "summary": "由 v2.1.346 迭代至 v2.1.347：长耗时 MCP Tasks 贯通子 Agent 及三大云平台，新增 OIDC 企业免脚本登录与高危 rm 路径防护。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-12T14:04:31.901175+00:00"
+      "updated_at": "2026-12-15T03:08:12.972369+00:00"
     }
   ],
   "backup_items": [
