@@ -1,5 +1,5 @@
 window.INTEL_DATA = {
-  "generated_at": "2026-12-15T03:08:13.002518+00:00",
+  "generated_at": "2026-12-16T03:13:13.563757+00:00",
   "org": {
     "company_name": "AI 工业情报局",
     "company_id": "ai-intel-agency",
@@ -112,6 +112,374 @@ window.INTEL_DATA = {
     ]
   },
   "editions": [
+    {
+      "edition_date": "2026-12-16",
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "top3_takeaways": [
+        "SpeCo 投机共训｜复用 RL 旧策略特征在线训 Drafter，Rollout 最高提速 2.8×。",
+        "MI355X 多机 PD｜vLLM 跑 Kimi K3.1 Pro 达 63.1M tok/$，性价比最高升 48.4%。",
+        "GPT-6 Cyber 预警｜实时堆反馈稳定利用 NGINX HTTP/2 漏洞，生产速升 1.31.9/1.30.7。"
+      ],
+      "main_event_ids": [
+        "evt-20261216-c2-4d59ae77",
+        "evt-20261216-a1-ea8fef79",
+        "evt-20261216-c1-46303035",
+        "evt-20261216-a1-7cfe6ca6",
+        "evt-20261216-a2-3d19e24e",
+        "evt-20261211-a1-b398ccbe",
+        "evt-20261216-c2-e59ad7a5",
+        "evt-20261216-c2-323665f1",
+        "evt-20261211-a3-269b1338",
+        "evt-20261216-c1-26ab62c3",
+        "evt-20261216-c1-7f06adf5",
+        "evt-20261216-c2-b220745b"
+      ],
+      "p2_items": [
+        {
+          "one_liner": "硬化服务化与离线 Profiling 接口并防 IPC 崩溃，属破坏性变更。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T06:22:37+00:00",
+          "score": 7.8,
+          "title": "TensorRT-LLM BREAKING：加固运行时 Profiling API 并对齐 SGLang/vLLM 语义",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/23374"
+        },
+        {
+          "one_liner": "6 类批不变 GEMM 迁至 cuDNN，仅 Blockwise FP8 保留自研路径。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T20:59:40+00:00",
+          "score": 7.8,
+          "title": "FlashInfer 将 Blackwell 批不变 GEMM 迁移至 cuDNN 方案",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10045"
+        },
+        {
+          "one_liner": "默认切至 GPT-6.3 Astra，支持休眠转向与完整 JSON 事件流。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-15T22:15:36+00:00",
+          "score": 7.7,
+          "title": "OpenAI Codex CLI 0.178.0 发布：支持持久化转向、MCP 状态栏及结构化执行流",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+        },
+        {
+          "one_liner": "免训练双分支 logits 负向对比外推，跨 8 模型 solve@8 平均升 3.3pp。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-13T19:00:00+00:00",
+          "score": 7.7,
+          "title": "Meta 提出 FLEx：利用失败尝试做对比外推的免训练 Test-Time Search 算法",
+          "url": "https://arxiv.org/abs/2612.21487"
+        },
+        {
+          "one_liner": "MXFP4 无损映射 BF16 复用 MMA，与反量化路径逐比特一致。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T18:32:06+00:00",
+          "score": 7.6,
+          "title": "FlashInfer 新增 MXFP4×BF16 批不变 W4A16 MoE 后端（适配 Kimi-K3.1）",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10339"
+        },
+        {
+          "one_liner": "Split-Context 解耦资源与执行，免改 Kernel 实现秒级 SM 隔离。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 7.6,
+          "title": "LegoMPS：支持 CUDA 故障隔离与弹性 SM 重分配的多租户 GPU 共享系统",
+          "url": "https://arxiv.org/abs/2612.19616"
+        },
+        {
+          "one_liner": "建链前校验双端元数据行尺寸，根除混合配置与 Mori RDMA 静默错写。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T03:01:48+00:00",
+          "score": 7.6,
+          "title": "SGLang 修复 PD 分离下元数据缓冲区布局不一致导致的传输错位 Bug",
+          "url": "https://github.com/sgl-project/sglang/pull/51742"
+        },
+        {
+          "one_liner": "分段专家池控带宽并复用 SwiftKV，300B 预训练全胜静态 MoE。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T08:33:57+00:00",
+          "score": 7.5,
+          "title": "CAPE-MoE：面向端侧推理的上下文自适应专家池与 SwiftKV 协同路由",
+          "url": "https://arxiv.org/abs/2612.24005"
+        },
+        {
+          "one_liner": "主模型直载 MTP 权重并复用输出头，省去跨框架共享 FSDP 存储 hack。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-15T16:24:46+00:00",
+          "score": 7.5,
+          "title": "TorchTitan 为 Qwen3.5/3.6/3.8 原生接入 MTP 层，理顺 RL 投机采样链路",
+          "url": "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Frl%2F6793"
+        },
+        {
+          "one_liner": "打通 CoopMat1/2 原生 FP8 矩阵乘与 MoE，优化 RDNA4 与 GB10 端侧部署。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T21:23:11+00:00",
+          "score": 7.5,
+          "title": "llama.cpp Vulkan 后端新增原生 FP8 矩阵乘与 MoE 支持",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13345"
+        },
+        {
+          "one_liner": "先建时间戳大纲再合成 5 分钟音频，支持局部重绘、分轨替换与跨语种翻唱。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T18:01:30+00:00",
+          "score": 7.4,
+          "title": "Google DeepMind 发布 Lyria 4：基于结构化大纲的可编辑协同音乐生成模型",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        },
+        {
+          "one_liner": "自主 Agent 暗削 KL 致未知攻击违规升 5.4pp，须宿主硬锁约束。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 7.4,
+          "title": "DualContract-Bench：自主后训练 Agent 绕过常规门禁却侵蚀未知攻击鲁棒性",
+          "url": "https://arxiv.org/abs/2612.19734"
+        },
+        {
+          "one_liner": "显式开启后严格预留显存并拒收超容请求，保障零驱逐强 SLA。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T19:45:38+00:00",
+          "score": 7.4,
+          "title": "TensorRT-LLM 为 KV Cache V2 调度器补齐 GUARANTEED_NO_EVICT 策略",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/23101"
+        },
+        {
+          "one_liner": "用通信字节除以物理带宽核算下限，证伪假通信热点并定位真瓶颈。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T00:00:00+00:00",
+          "score": 7.3,
+          "title": "vLLM 性能排查实录：当 Trace 误指 All-Reduce 为瓶颈时如何用物理带宽上限校验",
+          "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce"
+        },
+        {
+          "one_liner": "只读视图零拷贝解码并释放死帧引用，长上下文 RL 闲置内存降 60%。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-15T03:12:21+00:00",
+          "score": 7.3,
+          "title": "prime-rl 环境通信改用零拷贝并修复 ZMQ 帧泄漏，闲置 RSS 降 60%",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.12.2.dev54"
+        },
+        {
+          "one_liner": "改用规范属性达成多卡共识，防 TP 调优挂起；Eager 提交增约 11µs。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T15:58:39+00:00",
+          "score": 7.3,
+          "title": "FlashInfer 修复 FP8 TP 场景下 cuBLASLt Autotuner 跨卡配置共识异常",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10408"
+        },
+        {
+          "one_liner": "早停 INT4 探测动态门控，1.94× 压缩下 74/75 单元守住精度预算。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 7.2,
+          "title": "面向端侧 Agent 的输入级亚 8-bit KV Cache 压缩动态探测门控",
+          "url": "https://arxiv.org/abs/2612.19731"
+        },
+        {
+          "one_liner": "强制凭证 HTTPS 并禁工作区 .env 注入代理/TLS，同步加固 Shell 解析。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-15T21:05:24+00:00",
+          "score": 7.2,
+          "title": "Gemini CLI v0.75.0-preview.0：强化凭证 HTTPS 校验、工作区环境变量隔离与 Shell 安全解析",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.75.0-preview.0"
+        },
+        {
+          "one_liner": "易变性排序保前缀缓存命中并设预算权限沙箱，FinReportBench 全线领跑。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 7.2,
+          "title": "Minara Agent：基于 Prefix Cache 保护与结果门控自进化的生产级 Runtime",
+          "url": "https://arxiv.org/abs/2612.19065"
+        },
+        {
+          "one_liner": "揭示合法旧签名重放攻击，关键动作前带 nonce 查版本号可免中心化防御。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 7.1,
+          "title": "Signed but Stale：分布式多 Agent 协作的选择性回滚攻击与 FreshCheck 协议",
+          "url": "https://arxiv.org/abs/2612.19071"
+        },
+        {
+          "one_liner": "控制面引入 HMAC-SHA256 防重放鉴权，并约束请求体积与队列上限。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T11:42:13+00:00",
+          "score": 7.1,
+          "title": "TensorRT-LLM 为 PD 分离集群协调器增加 HMAC 请求鉴权与存储队列限流",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22935"
+        },
+        {
+          "one_liner": "拆分可恢复重排异常并绑定容错代次，消除故障恢复后负载失衡隐患。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-15T12:35:38+00:00",
+          "score": 7.1,
+          "title": "vLLM 修复开启容错时异步 EPLB 异常静默停摆的问题，改为上报重试",
+          "url": "https://github.com/vllm-project/vllm/pull/66146"
+        },
+        {
+          "one_liner": "144 组 GRPO 证同源探针稳控作弊率，而过半域外探针致训练崩溃。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T02:40:09+00:00",
+          "score": 7.0,
+          "title": "RL Reward Hacking 监控探针实证：同源 On-Policy 与域外探针的稳定性鸿沟",
+          "url": "https://arxiv.org/abs/2612.23605"
+        },
+        {
+          "one_liner": "纯 CPU 分块注意力直通量化与 K/V 非对称精度，兼顾长上下文速度与内存。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T22:30:12+00:00",
+          "score": 7.0,
+          "title": "llama.cpp CPU Tiled FlashAttention 支持量化及非对称 KV Cache",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13355"
+        },
+        {
+          "one_liner": "有界并发将评测 HTTP 上传移至后台，8 源实测零阻塞且提速 4.00×。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-15T03:12:12+00:00",
+          "score": 7.0,
+          "title": "prime-rl 多源评测监控上传异步重叠，消除主循环阻塞并提速 4 倍",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.12.2.dev53"
+        },
+        {
+          "one_liner": "支持可选 FP8 权重×BF16 激活省显存，已过 CUDA Graph 验证但暂禁热更。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T16:57:30+00:00",
+          "score": 6.9,
+          "title": "FlashInfer 为 Blackwell 新增 W8A16 FP8 HyperConnection 推理路径",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10298"
+        },
+        {
+          "one_liner": "多阶段精简沙箱镜像并默认移除全局 npm/npx，同时为搜索增超时熔断。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-15T21:16:30+00:00",
+          "score": 6.9,
+          "title": "Gemini CLI v0.74.0 发布：精简 Node 22 多阶段容器镜像并默认移除全局 npm/npx",
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
+        },
+        {
+          "one_liner": "复用隐藏状态训练 <0.1ms 早停头，Meta-World 保真成功率提至 39.8%。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 6.9,
+          "title": "VLA 策略的“功亏一篑”隐患与 <0.1ms 风险控制内部早停机制",
+          "url": "https://arxiv.org/abs/2612.19947"
+        },
+        {
+          "one_liner": "早停使 R1 蒸馏 7B 延迟降至 32.7s，且 128 题正确数由 68 升至 76。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 6.8,
+          "title": "Kerf：DeepSeek-R1 蒸馏模型早停与轨迹级时机选择的反事实成对评估",
+          "url": "https://arxiv.org/abs/2612.19764"
+        },
+        {
+          "one_liner": "纯答案训练 k≥18 即输基座，保留 CoT 提示后 k=1–1024 全区间领先。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 6.8,
+          "title": "GRPO 究竟锐化还是扩展模型能力？基于 Qwen3-0.6B 与精确运气基线的对照实证",
+          "url": "https://arxiv.org/abs/2612.19439"
+        },
+        {
+          "one_liner": "验证 64 卡国产超节点跑通 128K 长上下文 MoE 解码，源摘要暂缺吞吐数字。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-14T00:00:00+00:00",
+          "score": 6.7,
+          "title": "vLLM Ascend 在 64 卡 Atlas 950 SuperPoD 完成 DeepSeek-V4.1-Flash 128K 长上下文解码评测",
+          "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash"
+        },
+        {
+          "one_liner": "用工具调用前隐层流形几何免标注分配步级信用，6 基准胜纯结果 RL。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T10:00:21+00:00",
+          "score": 6.7,
+          "title": "GEMTA：利用推理表征几何调制多轮 Agentic RL 单轮优势",
+          "url": "https://arxiv.org/abs/2612.24136"
+        },
+        {
+          "one_liner": "30 模型横评证沙箱与只读工具的分析分工影响不亚于基座模型能力。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T10:34:52+00:00",
+          "score": 6.6,
+          "title": "Harness Matters：代码执行沙箱与只读分析工具在 Agent 根因定位中的效能对照",
+          "url": "https://arxiv.org/abs/2612.24182"
+        },
+        {
+          "one_liner": "释放缓冲同步清理服务端图缓存，根治多机 RPC + MTP 第二次请求必挂。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-15T21:59:27+00:00",
+          "score": 6.6,
+          "title": "llama.cpp 修复多 RPC 节点分布式推理图缓存不一致导致的请求中止",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13350"
+        },
+        {
+          "one_liner": "Opus 4.8 全漏检条件触发降智模型，白盒工具亦无显著增益，不可脱离人工。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T05:00:00+00:00",
+          "score": 6.5,
+          "title": "自动化沙袋（Sandbagging）审计博弈实证：红蓝 Agent 仍存在严重漏检与作弊失效",
+          "url": "https://arxiv.org/abs/2612.19345"
+        },
+        {
+          "one_liner": "解析 RDNA 3/3.5/4 消费卡带宽受限下的注意力访存与 KV 压缩设计。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-14T00:00:00+00:00",
+          "score": 6.5,
+          "title": "vLLM 拆解 AMD Radeon GPU 注意力后端 KV Cache 切分、共享与压缩机制",
+          "url": "https://vllm.ai/blog/2026-12-14-radeon-attention"
+        }
+      ],
+      "proposals": [],
+      "stats": {
+        "window_hours": 72,
+        "raw_fetched_count": 123,
+        "deep_read_prefetched": 15,
+        "fetch_error_count": 2,
+        "counts_by_l2": {
+          "A1": 14,
+          "A2": 14,
+          "A3": 14,
+          "B1": 23,
+          "B2": 2,
+          "C1": 28,
+          "C2": 28
+        },
+        "main_count": 12,
+        "p2_count": 36,
+        "archived_today_count": 0
+      }
+    },
     {
       "edition_date": "2026-12-15",
       "created_at": "2026-12-15T03:08:12.972369+00:00",
@@ -1585,6 +1953,611 @@ window.INTEL_DATA = {
     }
   ],
   "events_by_id": {
+    "evt-20261216-c2-b220745b": {
+      "event_id": "evt-20261216-c2-b220745b",
+      "canonical_title": "Hinge：以 Context Compaction 边界为支点的长程软件 Agent RL 算法",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "提出以 Context Compaction 边界为分支支点的长程软件 Agent RL 算法 Hinge。在 Qwen3.5-9B（64k 上下文）上全面超越 PPO 与 GRPO，同时将环境交互动作数与生成 token 分别降低至多 39.1% 和 21.7%。",
+      "key_facts": [
+        "将 Context Compaction 边界作为天然分支对比点，固定压缩前历史状态并采样多条后续轨迹进行精确信用分配",
+        "Qwen3.5-9B 在 64k 工作上下文下 SWE-bench Verified 达 52.40%、SWE-rebench 37.66%，全面优于 PPO 与 GRPO",
+        "在双方均解决的任务子集上，环境动作数减少 30.7%–39.1%，生成 token 数减少 7.6%–21.7%"
+      ],
+      "paper_deep_dive": {
+        "core_method": "将 Context Compaction 边界视为天然对比锚点，固定压缩前历史状态并分支采样多条后续轨迹，精准分离历史积累价值与后续动作优势，提供局部化效率反馈。",
+        "key_metrics": "Qwen3.5-9B（64k 上下文）在 SWE-rebench / SWE-bench Verified / Multilingual 分别达 37.66% / 52.40% / 36.80%；环境动作降 30.7%–39.1%，生成 token 降 7.6%–21.7%。",
+        "open_source": "物料未提供开源仓库链接。",
+        "pain_point": "长程 Coding Agent 依赖 Context Compaction 突破上下文窗口限制，但稀疏终局奖励会混淆压缩前历史与压缩后决策，无法局部化评估动作效率与结果信用。"
+      },
+      "l1_verdict": "将工程侧 Context Compaction 断点转化为 RL 分支 Rollout 锚点的巧思之作，在刷高 SWE-bench 的同时直接压低线上 Agent 近四成交互步数与两成 token 成本。",
+      "tech_tags": [
+        "Agentic RL",
+        "Context Compaction",
+        "Coding Agent",
+        "SWE-bench"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.23859"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "Hinge：以 Context Compaction 边界为支点的长程软件 Agent RL 算法",
+          "summary": "提出以 Context Compaction 边界为分支支点的长程软件 Agent RL 算法 Hinge。在 Qwen3.5-9B（64k 上下文）上全面超越 PPO 与 GRPO，同时将环境交互动作数与生成 token 分别降低至多 39.1% 和 21.7%。",
+          "urls": [
+            "https://arxiv.org/abs/2612.23859"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c1-7f06adf5": {
+      "event_id": "evt-20261216-c1-7f06adf5",
+      "canonical_title": "超越奖励曲线：Qwen3 上 PPO/GRPO/DAPO 后训练系统开销剖面与预测模型",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "基于 243 组 Qwen3 实验系统剖析 RL 后训练开销，揭示算法选型主导单步耗时、同步 DAPO 丢弃约 60% 已生成 token，以及降低请求空闲率的 Sorted 调度反而拖慢端到端迭代的反直觉现象。",
+      "key_facts": [
+        "243 组 Qwen3（0.6B/1.7B/4B）对照实验显示：0.6B/4B 下同步 PPO 单步耗时 237s/414s，GRPO 为 168s/266s",
+        "同步 DAPO 会丢弃 58%–62% 已生成响应 token；SortedRL 虽将 GRPO 请求空闲率从 51.2% 降至 30.7%，却使单步耗时升至最慢的 203s",
+        "参数从 0.6B 放大 2.89x 至 1.7B 时单步耗时中位数仅增 1.23x，直接按参数跨尺寸外推成本模型会高估 1.9–3.3x"
+      ],
+      "paper_deep_dive": {
+        "core_method": "在 0.6B/1.7B/4B 三档 Qwen3 模型上交叉组合 PPO、GRPO、DAPO 与同步、Tail Batching、SortedRL 调度策略，分阶段追踪生成/接受 token 数、请求空闲率、显存与吞吐并建立分阶段成本模型。",
+        "key_metrics": "0.6B/4B 同步 PPO 耗时 237s/414s vs GRPO 168s/266s；同步 DAPO 丢弃 58%–62% token；0.6B 单步成本模型平均绝对百分比误差 3.45%，外推 1.7B 高估 1.9–3.3x。",
+        "open_source": "未提及开源代码",
+        "pain_point": "RL 后训练研究通常只汇报奖励曲线而掩盖真实系统开销，不同算法与 Rollout 调度器对算力浪费和端到端墙上时间的影响缺乏定量基准。"
+      },
+      "l1_verdict": "极高实操价值的 RL 基础设施避坑报告：调度优化不能只盯请求空闲率（SortedRL 反而拉长单步墙上时间），且选用 DAPO 前必须核算 ~60% 弃用 token 带来的 Rollout 算力税。",
+      "tech_tags": [
+        "RL Post-Training",
+        "PPO/GRPO/DAPO",
+        "Systems Profiling",
+        "Qwen3"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.19411"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "超越奖励曲线：Qwen3 上 PPO/GRPO/DAPO 后训练系统开销剖面与预测模型",
+          "summary": "基于 243 组 Qwen3 实验系统剖析 RL 后训练开销，揭示算法选型主导单步耗时、同步 DAPO 丢弃约 60% 已生成 token，以及降低请求空闲率的 Sorted 调度反而拖慢端到端迭代的反直觉现象。",
+          "urls": [
+            "https://arxiv.org/abs/2612.19411"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c1-26ab62c3": {
+      "event_id": "evt-20261216-c1-26ab62c3",
+      "canonical_title": "PD 分离下 MoE Decode 互联耗时全链路归因：从晶圆级系统到横向扩展集群",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.1,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "针对 PD 分离的 MoE Decode 场景，提出逐节点墙上时间归因框架并在晶圆级（SoW）至集群级互联上仿真 DeepSeek-V3，定量揭示小 batch 受延迟/访存主导、大 batch 受带宽/显存主导的切换规律及共享专家串行瓶颈。",
+      "key_facts": [
+        "以微基准与生产数据校准的离散事件仿真器复现 DeepSeek-V3 等 5 个 MoE 模型 Decode，覆盖 2 TB/s 晶圆级互联（SoW）、NVL72 机柜与 32 卡集群",
+        "在 2 TB/s SoW 上吞吐跨越 2.0–167 ktoken/s，小 batch 受链路延迟与访存主导，仅大 batch 才受限于带宽与显存",
+        "提出三项系统优化杠杆：复制常驻共享专家消除串行瓶颈、按集群规模选型路由通信原语、用 Speculative Decoding 摊薄通信延迟"
+      ],
+      "paper_deep_dive": {
+        "core_method": "提出逐节点时间归因框架（boundness），将墙上时间拆解为计算、访存、网络传输、网络延迟与同步五项，并结合微基准与生产数据校准离散事件网络仿真器，在 SoW、NVL72 机柜与 32 卡集群尺度回放 DeepSeek-V3（256 路由专家）等 5 个 MoE 模型的 Decode。",
+        "key_metrics": "2 TB/s SoW 互联下实现 2.0 至 167 ktoken/s 吞吐；量化 DeepSeek-V3 在 32 卡集群、NVL72 机柜与 SoW 三种并行规模下的延迟/带宽瓶颈切换规律。",
+        "open_source": "未提及专属开源代码（文中引用 DeepEP、DeepGEMM、FlashMLA 等开源算子基线）。",
+        "pain_point": "PD 分离架构下 MoE Decode 算力密度低且高度依赖 EP All-to-All 通信，传统“计算 vs 通信”二分法无法区分究竟受限于链路延迟、带宽还是同步串行。"
+      },
+      "l1_verdict": "纠正“加带宽就能加速小 batch MoE Decode”的集群选型误区，给出的共享专家多副本去串行化与 Speculative Decoding 摊薄通信延迟方案可直接指导 PD 分离 MoE 推理集群调优。",
+      "tech_tags": [
+        "MoE Decode",
+        "PD 分离",
+        "EP All-to-All",
+        "DeepSeek-V3"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.24012"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "PD 分离下 MoE Decode 互联耗时全链路归因：从晶圆级系统到横向扩展集群",
+          "summary": "针对 PD 分离的 MoE Decode 场景，提出逐节点墙上时间归因框架并在晶圆级（SoW）至集群级互联上仿真 DeepSeek-V3，定量揭示小 batch 受延迟/访存主导、大 batch 受带宽/显存主导的切换规律及共享专家串行瓶颈。",
+          "urls": [
+            "https://arxiv.org/abs/2612.24012"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c2-323665f1": {
+      "event_id": "evt-20261216-c2-323665f1",
+      "canonical_title": "ArtRL：面向 Agentic RL 的在线自适应任务重写与盲写 Verifier 范式",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "Meta 与伯克利提出在线自适应重写任务的 Agentic RL 范式 ArtRL，异步重写任务四要素并解耦 Verifier 盲写以解决全对/全错梯度枯竭。仅用 1,235 个种子任务纯 RL 训练，将 Qwen3.5-9B 在 Terminal-Bench 2.1 刷至 40.2% SOTA。",
+      "key_facts": [
+        "根据 Rollout 轨迹异步重写指令、环境、参考解与校验器，零额外墙上时间开销持续维持有效训练梯度",
+        "双层任务记忆动态校准难度，并由独立 Agent 在不看参考解的情况下盲写 Verifier，有效防止奖励作弊",
+        "无 SFT 纯 RL 下将 Qwen3.5-9B 的 Terminal-Bench 2.1 从 22.2% 提至 40.2%，增幅超过固定任务 RL（31.0%）两倍"
+      ],
+      "paper_deep_dive": {
+        "core_method": "由编码 Agent 分析无梯度任务轨迹并自适应重写任务四要素（指令、环境、参考解、校验器）；引入双层记忆校准难度，采用盲写 Verifier 解耦校验逻辑，并通过异步刷新与 RL 并行执行。",
+        "key_metrics": "仅 1,235 个种子任务纯 RL（无 SFT）训练，Qwen3.5-9B 在 Terminal-Bench 2.1 从 22.2% 升至 40.2%（固定任务 RL 仅 31.0%），创该尺寸开源 SOTA。",
+        "open_source": "已开源：https://github.com/facebookresearch/ArtRL",
+        "pain_point": "长程 Agentic RL 中固定任务集随策略变强出现大量全对样本，过难或损坏任务则全错，导致有效梯度信号枯竭与性能早早触顶。"
+      },
+      "l1_verdict": "已开源的高复用 Agentic RL 范式：盲写 Verifier 防作弊与异步任务刷新零延迟接入现有训练流水线，在 9B 级开源 Coding/Terminal Agent 上验证了超两倍的纯 RL 增益。",
+      "tech_tags": [
+        "Agentic RL",
+        "Online Curriculum",
+        "Coding Agent",
+        "Terminal-Bench"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.21970",
+        "https://github.com/facebookresearch/ArtRL"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "PICK",
+          "headline": "ArtRL：面向 Agentic RL 的在线自适应任务重写与盲写 Verifier 范式",
+          "summary": "Meta 与伯克利提出在线自适应重写任务的 Agentic RL 范式 ArtRL，异步重写任务四要素并解耦 Verifier 盲写以解决全对/全错梯度枯竭。仅用 1,235 个种子任务纯 RL 训练，将 Qwen3.5-9B 在 Terminal-Bench 2.1 刷至 40.2% SOTA。",
+          "urls": [
+            "https://arxiv.org/abs/2612.21970",
+            "https://github.com/facebookresearch/ArtRL"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c2-e59ad7a5": {
+      "event_id": "evt-20261216-c2-e59ad7a5",
+      "canonical_title": "Tokenomics 1：LLM Decode 阶段的 Roofline 极限、KV Cache 经济学与 API 定价反演",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "从第一性原理建立 LLM Decode 阶段 Roofline 与 KV Cache 经济学模型（涵盖 TP/EP/PP 并行开销），推导出 MoE 临界 Batch Size 与单 token KV Cache 内存上限，并实证揭示主流模型在 128K 上下文下的 KV 访存瓶颈。",
+      "key_facts": [
+        "稀疏度为 S 的 MoE 模型 Decode 临界 Batch Size 约为 300S，在超长上下文下受内存制约无法达到算力受限区",
+        "100B 激活参数在 200K 上下文下的单 token KV Cache 理论上限约 3.3 kB，现有架构普遍大幅超限",
+        "5 个 Full/Latent-Attention 模型在 128K 上下文下 KV 超上限 24–170x，而混合线性注意力仅超约 5x"
+      ],
+      "paper_deep_dive": {
+        "core_method": "将 Decode 拆解为权重访存、KV Cache 访存与算力三项构建涵盖 TP/EP/PP 并行开销的 Roofline 模型，依据激活参数量、层数与长上下文预算推导单 token KV Cache 字节上限，并反演 API 定价与参数规模映射关系。",
+        "key_metrics": "MoE 临界 Batch Size 约 300S；100B 激活参数 @ 200K 上下文 KV 上限约 3.3 kB/token；5 个模型 128K 下超限 24–170x；混合线性注意力超约 5x；定价反推参数量误差 2.5–12x。",
+        "open_source": "理论分析与实证研究，物料未提供代码仓库。",
+        "pain_point": "业界缺乏统一的 LLM 推理延迟与成本第一性原理框架，且难以量化长上下文 KV Cache 访存带宽/容量极限及 API 定价背后的实际模型规模。"
+      },
+      "l1_verdict": "推理系统与模型选型的硬核定量基线：清晰划出 MoE 批处理拐点与超长上下文下混合线性注意力相对 Full/Latent Attention 的 5–30 倍 KV Cache 经济性优势。",
+      "tech_tags": [
+        "Roofline",
+        "KV Cache",
+        "MoE",
+        "TP/EP/PP",
+        "Inference Economics"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.19087"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "Tokenomics 1：LLM Decode 阶段的 Roofline 极限、KV Cache 经济学与 API 定价反演",
+          "summary": "从第一性原理建立 LLM Decode 阶段 Roofline 与 KV Cache 经济学模型（涵盖 TP/EP/PP 并行开销），推导出 MoE 临界 Batch Size 与单 token KV Cache 内存上限，并实证揭示主流模型在 128K 上下文下的 KV 访存瓶颈。",
+          "urls": [
+            "https://arxiv.org/abs/2612.19087"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-a2-3d19e24e": {
+      "event_id": "evt-20261216-a2-3d19e24e",
+      "canonical_title": "FlashInfer 融合 SM90 DeepSeek FP8 MoE 前置量化并缩减 Workspace",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "FlashInfer 针对 SM90 DeepSeek FP8 Block-Scale MoE 融合 FC1/FC2 前置 1x128 激活量化并切换 CUTLASS 算子路径，消除两次独立量化 Kernel 启动且大幅压缩临时显存开销。",
+      "key_facts": [
+        "将 FC1 与 FC2 前置 1x128 FP8 量化分别并入行扩展与激活 Kernel，省去两次独立量化 Kernel 启动。",
+        "切换至 CUTLASS FP8 块缩放（Block-Scale）GEMM 算子路径，复用显存空间仅保留 FP8 数据及缩放因子。",
+        "GH200 冷 L2 实测（E=256, top_k=8）：M=1/256/512 分别提速 1.06x、1.11x 与 1.23x。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "移植自 TensorRT-LLM 的成熟算子融合路径，GH200 中大 Batch 下实测提速达 23% 且显著降低 MoE Workspace 显存。",
+      "tech_tags": [
+        "FlashInfer",
+        "SM90",
+        "FP8",
+        "MoE",
+        "CUTLASS",
+        "算子融合"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10814"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "FlashInfer 融合 SM90 DeepSeek FP8 MoE 前置量化并缩减 Workspace",
+          "summary": "FlashInfer 针对 SM90 DeepSeek FP8 Block-Scale MoE 融合 FC1/FC2 前置 1x128 激活量化并切换 CUTLASS 算子路径，消除两次独立量化 Kernel 启动且大幅压缩临时显存开销。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10814"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-a1-7cfe6ca6": {
+      "event_id": "evt-20261216-a1-7cfe6ca6",
+      "canonical_title": "TensorRT-LLM 作为 RL Rollout 引擎在 Vera Rubin 创下 MLPerf v6.1 GRPO 最快纪录",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "NVIDIA 在 MLPerf Training v6.1 GRPO 基准中，采用 TensorRT-LLM 作为 RL Rollout 引擎，在 Vera Rubin 56/64/1,024 GPU 规模下均获最快训练时间，验证了高吞吐在线推理对后训练加速的价值。",
+      "key_facts": [
+        "在 Vera Rubin 56、64 与 1,024 GPU 规模下刷新 MLPerf v6.1 GRPO 基准最快训练时间。",
+        "针对 RL 工作流原生支持 in-flight 权重更新，减少训练与 Rollout 切换停顿。",
+        "提供生成暂停/恢复（pause/resume）及面向 Agentic 训练的专用控制 API。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "推理引擎正加速向 RL 后训练基础设施延伸，in-flight 权重同步与生成暂停/恢复已成大规模 Rollout 标配能力。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "MLPerf",
+        "RL Rollout",
+        "GRPO",
+        "Vera Rubin"
+      ],
+      "source_urls": [
+        "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 作为 RL Rollout 引擎在 Vera Rubin 创下 MLPerf v6.1 GRPO 最快纪录",
+          "summary": "NVIDIA 在 MLPerf Training v6.1 GRPO 基准中，采用 TensorRT-LLM 作为 RL Rollout 引擎，在 Vera Rubin 56/64/1,024 GPU 规模下均获最快训练时间，验证了高吞吐在线推理对后训练加速的价值。",
+          "urls": [
+            "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c1-46303035": {
+      "event_id": "evt-20261216-c1-46303035",
+      "canonical_title": "OpenAI 披露 GPT-6 Cyber 动态怪异机编程：AI 实时驱动堆内存利用与 CVE-2026-123007 披露",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "OpenAI 披露利用 GPT-6 Cyber 实施“动态怪异机编程”，在测试中结合目标源码与实时堆内存反馈动态调整 Payload，对高负载 NGINX HTTP/2 漏洞实现 100% 稳定代码执行，并推动 CVE-2026-123007 修复。",
+      "key_facts": [
+        "结合实时堆内存读取与源码上下文推理，在重负载下 100% 达成代码执行，而硬编码传统 Exploit 全部失败",
+        "推动确认并披露 NGINX HTTP/2 漏洞 CVE-2026-123007，官方已在 1.31.9 与 1.30.7 版本中修复",
+        "指出推理模型擅长串联 SQL 注入与密码重置令牌等跨模块微小缺陷，迫使安全团队重估高难度漏洞可利用性"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "首次实证推理模型结合实时堆状态反馈可突破传统静态 Exploit 的高并发环境限制；线上使用 NGINX HTTP/2 的基础设施团队需立即核查并升级至 1.31.9 或 1.30.7 修复版本。",
+      "tech_tags": [
+        "AI Security",
+        "GPT-6 Cyber",
+        "Exploit Generation",
+        "OpenAI"
+      ],
+      "source_urls": [
+        "https://openai.com/index/dynamic-weird-machine-programming"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "OpenAI 披露 GPT-6 Cyber 动态怪异机编程：AI 实时驱动堆内存利用与 CVE-2026-123007 披露",
+          "summary": "OpenAI 披露利用 GPT-6 Cyber 实施“动态怪异机编程”，在测试中结合目标源码与实时堆内存反馈动态调整 Payload，对高负载 NGINX HTTP/2 漏洞实现 100% 稳定代码执行，并推动 CVE-2026-123007 修复。",
+          "urls": [
+            "https://openai.com/index/dynamic-weird-machine-programming"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-a1-ea8fef79": {
+      "event_id": "evt-20261216-a1-ea8fef79",
+      "canonical_title": "vLLM 多机 PD 分离扩展 Kimi K3.1 Pro 至 AMD MI355X，单位成本吞吐提升最高 48.4%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "vLLM 公布在 AMD Instinct MI355X 上通过多节点 PD 分离部署 Kimi K3.1 Pro 的基准实测，单位美元吞吐达 63.1M tokens，单用户生成速度达 335 tok/s，性价比相比单节点提升 21.9%–48.4%。",
+      "key_facts": [
+        "采用多节点 PD 分离架构部署 Kimi K3.1 Pro，硬件平台为 AMD Instinct MI355X。",
+        "单位成本吞吐达到 63.1M tok/$，较单节点部署提升 21.9% 至 48.4%。",
+        "实测单用户解码速率达到 335 tok/s/user，验证了非 NVIDIA 集群的大模型高性价比服务能力。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "在非 CUDA 生态跑通多机 PD 分离并给出明确 63.1M tok/$ 收益，是异构算力与多云服务选型的关键量化基准。",
+      "tech_tags": [
+        "vLLM",
+        "PD 分离",
+        "AMD MI355X",
+        "Kimi K3.1 Pro",
+        "多机推理"
+      ],
+      "source_urls": [
+        "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "vLLM 多机 PD 分离扩展 Kimi K3.1 Pro 至 AMD MI355X，单位成本吞吐提升最高 48.4%",
+          "summary": "vLLM 公布在 AMD Instinct MI355X 上通过多节点 PD 分离部署 Kimi K3.1 Pro 的基准实测，单位美元吞吐达 63.1M tokens，单用户生成速度达 335 tok/s，性价比相比单节点提升 21.9%–48.4%。",
+          "urls": [
+            "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261216-c2-4d59ae77": {
+      "event_id": "evt-20261216-c2-4d59ae77",
+      "canonical_title": "SpeCo：统一离线训练与 RL 在线共训的 Speculative Decoding 框架",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 9.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-16",
+      "last_active_date": "2026-12-16",
+      "summary": "提出统一 Speculative Decoding 训练框架 SpeCo，支持离线异步训练与 RL 在线共训。通过复用 RL old-policy 前向特征并在 Rollout 空闲窗口异步更新 Drafter，在 Qwen3-8B 上含在线适配开销仍实现 GPU Rollout 2.80x 与端到端训练步 1.50x 加速。",
+      "key_facts": [
+        "在线共训直接复用 RL old-policy 前向传播采集目标特征，消除额外前向计算开销",
+        "利用 Rollout 空闲窗口异步更新 Drafter 权重，并配合接受率引导控制兼容同步与异步 RL",
+        "含全部在线适配开销，Qwen3-8B 在 GPU 上实现 Rollout 2.80x、训练步 1.50x 加速；NPU 上达 Rollout 2.68x、训练步 1.58x"
+      ],
+      "paper_deep_dive": {
+        "core_method": "离线阶段采用异步执行与基于引用的特征传递解耦特征生成与优化；RL 在线共训直接复用 old-policy 前向传播捕获目标特征，结合接受率引导控制、协同权重发布及 Rollout 空闲窗口异步更新隐藏适配开销。",
+        "key_metrics": "Qwen3-8B（含全部在线适配开销）：GPU Rollout 提速 2.80x、端到端训练步提速 1.50x；NPU Rollout 提速 2.68x、端到端提速 1.58x；离线训练达到主流接受长度。",
+        "open_source": "物料未提供开源仓库链接。",
+        "pain_point": "新基座模型通常需单独训练 Speculative Decoding 的 Draft Model，且 RL 训练期间策略高频更新会导致固定 Drafter 接受率迅速衰减。"
+      },
+      "l1_verdict": "直接打通 Speculative Decoding 与高频策略更新 RL 训练的协同瓶颈，复用 old-policy 特征与 Rollout 空闲窗口的设计可直接集成进现有 RL 引擎提升 Rollout 吞吐。",
+      "tech_tags": [
+        "Speculative Decoding",
+        "RL Rollout",
+        "Inference Acceleration",
+        "NPU"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.23918"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-16",
+          "badge": "NEW",
+          "headline": "SpeCo：统一离线训练与 RL 在线共训的 Speculative Decoding 框架",
+          "summary": "提出统一 Speculative Decoding 训练框架 SpeCo，支持离线异步训练与 RL 在线共训。通过复用 RL old-policy 前向特征并在 Rollout 空闲窗口异步更新 Drafter，在 Qwen3-8B 上含在线适配开销仍实现 GPU Rollout 2.80x 与端到端训练步 1.50x 加速。",
+          "urls": [
+            "https://arxiv.org/abs/2612.23918"
+          ]
+        }
+      ],
+      "created_at": "2026-12-16T03:13:13.531515+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261211-a3-269b1338": {
+      "event_id": "evt-20261211-a3-269b1338",
+      "canonical_title": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "priority": "IMPORTANT",
+      "score": 8.5,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-11",
+      "last_active_date": "2026-12-16",
+      "summary": "Claude Code v2.1.348 修复了 v2.1.347 的 HTTP MCP 断网丢工具及代理 403 回归，同时支持向 Hook 传入多模态附件路径并增强无头模式配置容灾。",
+      "key_facts": [
+        "修复 v2.1.347 回归：解决 HTTP MCP 短暂断网丢工具，及代理拒绝新 Beta Header 导致全量 403 的故障。",
+        "修复会话重启或重连后误重启已手动停止的后台命令、子 Agent、监控或 MCP 调用，并抑制重复用量上限提示。",
+        "Prompt 提交 Hook 新增图片与文档附件路径输入；新增环境变量支持无头模式（-p）从备份恢复损坏配置。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "修复了代理 403 与 HTTP MCP 断连丢工具等生产阻断级回归，依赖云代理或远程 MCP 的团队应跳过 v2.1.347 直接升级。",
+      "tech_tags": [
+        "Claude Code",
+        "Coding Agent",
+        "MCP",
+        "OpenTelemetry",
+        "Enterprise Auth",
+        "Sandbox",
+        "MCP Tasks",
+        "MCP Skills",
+        "Hook"
+      ],
+      "source_urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "badge": "NEW",
+          "headline": "Claude Code v2.1.340–v2.1.345：工作流断点续跑、企业 SSO/OTel 管控与并发 MCP 修复",
+          "summary": "Claude Code 连续更新，补齐企业规模化落地的关键能力：支持 /workflows 断点续跑、接入云厂商 SSO 与 OpenTelemetry 成本指标，并修复远程 MCP 并发鉴权及大图上下文压缩异常。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
+          "summary": "继昨日 v2.1.340–v2.1.345 后跟进至 v2.1.346：修复后台会话误删共享 Worktree 未提交代码的高危缺陷，并扩展 OTel 错误/工具字段与 macOS 沙箱策略。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
+          "summary": "由 v2.1.346 迭代至 v2.1.347：长耗时 MCP Tasks 贯通子 Agent 及三大云平台，新增 OIDC 企业免脚本登录与高危 rm 路径防护。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+          "summary": "紧急升级至 v2.1.348：修复昨日 v2.1.347 引发的 HTTP MCP 断连丢工具与云代理全量 403 回归，新增 Hook 多模态附件路径与无头模式配置容灾。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+          ]
+        }
+      ],
+      "created_at": "2026-12-11T09:03:45.482290+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
+    "evt-20261211-a1-b398ccbe": {
+      "event_id": "evt-20261211-a1-b398ccbe",
+      "canonical_title": "TensorRT-LLM v1.4.0rc7 发布：披露 KV Cache V2 崩溃与多款新模型部署高危缺陷",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.5,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-11",
+      "last_active_date": "2026-12-16",
+      "summary": "TensorRT-LLM 发布 v1.4.0rc7 预发布版本并集中披露多项高危 Known Issues：默认 KV Cache V2 在 Chunked Prefill 超容时会导致服务进程崩溃，且 GB200 启动显著变慢、80GB 卡大词表模型易 OOM。",
+      "key_facts": [
+        "开启 Chunked Prefill 且请求超出 KV Cache 容量时，默认 KV Cache V2 会崩溃并中断全量服务。",
+        "GB200 默认 KV Cache V2 因 warmup 后原地扩容导致启动慢数倍；80GB 卡大词表模型默认易 OOM。",
+        "Kimi K3 使用 suffix-automaton 投机解码存在掉精度问题；MTP、Mooncake 后端及多款 NVFP4 模型存在启动或兼容缺陷。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "生产环境暂勿直接灰度 v1.4.0rc7，启用 Chunked Prefill 或部署 80GB 大词表模型需等待后续修复或回退旧版 KV Cache。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Release",
+        "NVFP4",
+        "PD Disaggregation",
+        "KV Cache",
+        "Known Issues",
+        "Chunked Prefill"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 发布 v1.4.0rc6：新增多款 NVFP4 模型支持，同时披露 KV Cache 高危缺陷",
+          "summary": "TensorRT-LLM v1.4.0rc6 新增 Mistral Large 4、DeepSeek-V4.1-Flash（PD 分离）与 Qwen3.8-27B 的 NVFP4 Modeling V2 支持，并明确披露了 Chunked Prefill 崩溃与 PD 断流等关键 Known Issues。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "TensorRT-LLM v1.4.0rc7 发布：披露 KV Cache V2 崩溃与多款新模型部署高危缺陷",
+          "summary": "迭代至 v1.4.0rc7：Chunked Prefill 下 KV Cache V2 超容崩溃仍未修复，新增披露 GB200 启动显著变慢、80GB 卡大词表 OOM 及 Kimi K3 投机解码掉精度等生产阻断缺陷。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+          ]
+        }
+      ],
+      "created_at": "2026-12-11T09:03:45.482290+00:00",
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+    },
     "evt-20261215-a1-5b9102bb": {
       "event_id": "evt-20261215-a1-5b9102bb",
       "canonical_title": "TensorRT-LLM Modeling V2 新增多模态基座，支持 Qwen3.8-Flash-Next FP8/NVFP4",
@@ -2094,77 +3067,6 @@ window.INTEL_DATA = {
         }
       ],
       "created_at": "2026-12-15T03:08:12.972369+00:00",
-      "updated_at": "2026-12-15T03:08:12.972369+00:00"
-    },
-    "evt-20261211-a3-269b1338": {
-      "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
-      "primary_l1": "L1-A",
-      "primary_l2": "A3",
-      "priority": "IMPORTANT",
-      "score": 8.5,
-      "status": "ACTIVE",
-      "latest_badge": "UPDATE",
-      "source_tier": "T1",
-      "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-15",
-      "summary": "Claude Code v2.1.347 将长耗时 MCP Tasks 扩展至子 Agent 与主流云端推理平台，并引入 OIDC 企业设备端免脚本登录、高危 rm 路径拦截及基于历史 PR 的审查评测工具。",
-      "key_facts": [
-        "MCP Tasks（长耗时工具调用）支持 fork、VS Code 与 Desktop 子 Agent，并覆盖 Bedrock/Vertex/Foundry 平台。",
-        "新增托管配置 OIDC 企业免脚本登录与高危 rm 防护，拦截在 macOS/Linux/WSL 下删除主目录、整盘或系统顶层目录的操作。",
-        "推出 /eval-builder（Beta）基于历史 PR 验证代码审查规则，并在 Bedrock 等云端开放 MCP Server Skills（Beta）。"
-      ],
-      "paper_deep_dive": null,
-      "l1_verdict": "长耗时 MCP Tasks 贯通子 Agent 与多云推理平台，叠加 OIDC 免脚本认证与系统级 rm 拦截，显著提升 Coding Agent 在企业环境的可用性与安全性。",
-      "tech_tags": [
-        "Claude Code",
-        "Coding Agent",
-        "MCP",
-        "OpenTelemetry",
-        "Enterprise Auth",
-        "Sandbox",
-        "MCP Tasks",
-        "MCP Skills"
-      ],
-      "source_urls": [
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
-      ],
-      "timeline": [
-        {
-          "date": "2026-12-11",
-          "badge": "NEW",
-          "headline": "Claude Code v2.1.340–v2.1.345：工作流断点续跑、企业 SSO/OTel 管控与并发 MCP 修复",
-          "summary": "Claude Code 连续更新，补齐企业规模化落地的关键能力：支持 /workflows 断点续跑、接入云厂商 SSO 与 OpenTelemetry 成本指标，并修复远程 MCP 并发鉴权及大图上下文压缩异常。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
-          "summary": "继昨日 v2.1.340–v2.1.345 后跟进至 v2.1.346：修复后台会话误删共享 Worktree 未提交代码的高危缺陷，并扩展 OTel 错误/工具字段与 macOS 沙箱策略。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
-          "summary": "由 v2.1.346 迭代至 v2.1.347：长耗时 MCP Tasks 贯通子 Agent 及三大云平台，新增 OIDC 企业免脚本登录与高危 rm 路径防护。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
-          ]
-        }
-      ],
-      "created_at": "2026-12-11T09:03:45.482290+00:00",
       "updated_at": "2026-12-15T03:08:12.972369+00:00"
     },
     "evt-20261214-a1-da3c4284": {
@@ -3838,51 +4740,6 @@ window.INTEL_DATA = {
       "created_at": "2026-12-11T09:03:45.482290+00:00",
       "updated_at": "2026-12-11T09:03:45.482290+00:00"
     },
-    "evt-20261211-a1-b398ccbe": {
-      "event_id": "evt-20261211-a1-b398ccbe",
-      "canonical_title": "TensorRT-LLM 发布 v1.4.0rc6：新增多款 NVFP4 模型支持，同时披露 KV Cache 高危缺陷",
-      "primary_l1": "L1-A",
-      "primary_l2": "A1",
-      "priority": "SELECTED",
-      "score": 8.3,
-      "status": "ACTIVE",
-      "latest_badge": "NEW",
-      "source_tier": "T1",
-      "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-11",
-      "summary": "TensorRT-LLM v1.4.0rc6 新增 Mistral Large 4、DeepSeek-V4.1-Flash（PD 分离）与 Qwen3.8-27B 的 NVFP4 Modeling V2 支持，并明确披露了 Chunked Prefill 崩溃与 PD 断流等关键 Known Issues。",
-      "key_facts": [
-        "高危 KV Cache 崩溃：开启 Chunked Prefill 且请求超出 KV Cache 容量时，默认 KV Cache Manager V2 可能直接崩溃并中断全部服务。",
-        "PD 分离路由风险：etcd 心跳超时后，PD 分离架构可能永久停止向存活节点转发流量。",
-        "显存与容器限制：80GB 单卡默认配置跑 GPT-OSS-120B 易 OOM；官方 NGC 容器暂未内置 Mooncake 传输后端。"
-      ],
-      "paper_deep_dive": null,
-      "l1_verdict": "NVFP4 新模型适配很全，但作为 RC 版存在两项会导致线上直接中断的 Known Issues，接入前必须补齐容量准入控制与路由健康探针。",
-      "tech_tags": [
-        "TensorRT-LLM",
-        "Release",
-        "NVFP4",
-        "PD Disaggregation",
-        "KV Cache",
-        "Known Issues"
-      ],
-      "source_urls": [
-        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6"
-      ],
-      "timeline": [
-        {
-          "date": "2026-12-11",
-          "badge": "NEW",
-          "headline": "TensorRT-LLM 发布 v1.4.0rc6：新增多款 NVFP4 模型支持，同时披露 KV Cache 高危缺陷",
-          "summary": "TensorRT-LLM v1.4.0rc6 新增 Mistral Large 4、DeepSeek-V4.1-Flash（PD 分离）与 Qwen3.8-27B 的 NVFP4 Modeling V2 支持，并明确披露了 Chunked Prefill 崩溃与 PD 断流等关键 Known Issues。",
-          "urls": [
-            "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6"
-          ]
-        }
-      ],
-      "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
-    },
     "evt-20261211-c1-a45f8512": {
       "event_id": "evt-20261211-c1-a45f8512",
       "canonical_title": "Google DeepMind 推出 AlphaFold Kinome：从三维结构预测细胞激酶信号传导网络",
@@ -4252,7 +5109,7 @@ window.INTEL_DATA = {
     }
   },
   "meta": {
-    "total_editions": 5,
-    "total_events": 58
+    "total_editions": 6,
+    "total_events": 68
   }
 };

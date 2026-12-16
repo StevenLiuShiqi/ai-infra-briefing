@@ -351,34 +351,36 @@
     },
     {
       "event_id": "evt-20261211-a1-b398ccbe",
-      "canonical_title": "TensorRT-LLM 发布 v1.4.0rc6：新增多款 NVFP4 模型支持，同时披露 KV Cache 高危缺陷",
+      "canonical_title": "TensorRT-LLM v1.4.0rc7 发布：披露 KV Cache V2 崩溃与多款新模型部署高危缺陷",
       "primary_l1": "L1-A",
       "primary_l2": "A1",
-      "priority": "SELECTED",
-      "score": 8.3,
+      "priority": "IMPORTANT",
+      "score": 8.5,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-11",
-      "summary": "TensorRT-LLM v1.4.0rc6 新增 Mistral Large 4、DeepSeek-V4.1-Flash（PD 分离）与 Qwen3.8-27B 的 NVFP4 Modeling V2 支持，并明确披露了 Chunked Prefill 崩溃与 PD 断流等关键 Known Issues。",
+      "last_active_date": "2026-12-16",
+      "summary": "TensorRT-LLM 发布 v1.4.0rc7 预发布版本并集中披露多项高危 Known Issues：默认 KV Cache V2 在 Chunked Prefill 超容时会导致服务进程崩溃，且 GB200 启动显著变慢、80GB 卡大词表模型易 OOM。",
       "key_facts": [
-        "高危 KV Cache 崩溃：开启 Chunked Prefill 且请求超出 KV Cache 容量时，默认 KV Cache Manager V2 可能直接崩溃并中断全部服务。",
-        "PD 分离路由风险：etcd 心跳超时后，PD 分离架构可能永久停止向存活节点转发流量。",
-        "显存与容器限制：80GB 单卡默认配置跑 GPT-OSS-120B 易 OOM；官方 NGC 容器暂未内置 Mooncake 传输后端。"
+        "开启 Chunked Prefill 且请求超出 KV Cache 容量时，默认 KV Cache V2 会崩溃并中断全量服务。",
+        "GB200 默认 KV Cache V2 因 warmup 后原地扩容导致启动慢数倍；80GB 卡大词表模型默认易 OOM。",
+        "Kimi K3 使用 suffix-automaton 投机解码存在掉精度问题；MTP、Mooncake 后端及多款 NVFP4 模型存在启动或兼容缺陷。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "NVFP4 新模型适配很全，但作为 RC 版存在两项会导致线上直接中断的 Known Issues，接入前必须补齐容量准入控制与路由健康探针。",
+      "l1_verdict": "生产环境暂勿直接灰度 v1.4.0rc7，启用 Chunked Prefill 或部署 80GB 大词表模型需等待后续修复或回退旧版 KV Cache。",
       "tech_tags": [
         "TensorRT-LLM",
         "Release",
         "NVFP4",
         "PD Disaggregation",
         "KV Cache",
-        "Known Issues"
+        "Known Issues",
+        "Chunked Prefill"
       ],
       "source_urls": [
-        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6"
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
       ],
       "timeline": [
         {
@@ -389,10 +391,19 @@
           "urls": [
             "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "TensorRT-LLM v1.4.0rc7 发布：披露 KV Cache V2 崩溃与多款新模型部署高危缺陷",
+          "summary": "迭代至 v1.4.0rc7：Chunked Prefill 下 KV Cache V2 超容崩溃仍未修复，新增披露 GB200 启动显著变慢、80GB 卡大词表 OOM 及 Kimi K3 投机解码掉精度等生产阻断缺陷。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
     },
     {
       "event_id": "evt-20261211-c1-b79b91d7",
@@ -527,7 +538,7 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
+      "canonical_title": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
@@ -536,15 +547,15 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-15",
-      "summary": "Claude Code v2.1.347 将长耗时 MCP Tasks 扩展至子 Agent 与主流云端推理平台，并引入 OIDC 企业设备端免脚本登录、高危 rm 路径拦截及基于历史 PR 的审查评测工具。",
+      "last_active_date": "2026-12-16",
+      "summary": "Claude Code v2.1.348 修复了 v2.1.347 的 HTTP MCP 断网丢工具及代理 403 回归，同时支持向 Hook 传入多模态附件路径并增强无头模式配置容灾。",
       "key_facts": [
-        "MCP Tasks（长耗时工具调用）支持 fork、VS Code 与 Desktop 子 Agent，并覆盖 Bedrock/Vertex/Foundry 平台。",
-        "新增托管配置 OIDC 企业免脚本登录与高危 rm 防护，拦截在 macOS/Linux/WSL 下删除主目录、整盘或系统顶层目录的操作。",
-        "推出 /eval-builder（Beta）基于历史 PR 验证代码审查规则，并在 Bedrock 等云端开放 MCP Server Skills（Beta）。"
+        "修复 v2.1.347 回归：解决 HTTP MCP 短暂断网丢工具，及代理拒绝新 Beta Header 导致全量 403 的故障。",
+        "修复会话重启或重连后误重启已手动停止的后台命令、子 Agent、监控或 MCP 调用，并抑制重复用量上限提示。",
+        "Prompt 提交 Hook 新增图片与文档附件路径输入；新增环境变量支持无头模式（-p）从备份恢复损坏配置。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "长耗时 MCP Tasks 贯通子 Agent 与多云推理平台，叠加 OIDC 免脚本认证与系统级 rm 拦截，显著提升 Coding Agent 在企业环境的可用性与安全性。",
+      "l1_verdict": "修复了代理 403 与 HTTP MCP 断连丢工具等生产阻断级回归，依赖云代理或远程 MCP 的团队应跳过 v2.1.347 直接升级。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
@@ -553,14 +564,16 @@
         "Enterprise Auth",
         "Sandbox",
         "MCP Tasks",
-        "MCP Skills"
+        "MCP Skills",
+        "Hook"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
       ],
       "timeline": [
         {
@@ -591,10 +604,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+          "summary": "紧急升级至 v2.1.348：修复昨日 v2.1.347 引发的 HTTP MCP 断连丢工具与云代理全量 403 回归，新增 Hook 多模态附件路径与无头模式配置容灾。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-15T03:08:12.972369+00:00"
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
     }
   ],
   "backup_items": [

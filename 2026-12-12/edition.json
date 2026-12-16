@@ -298,7 +298,7 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
+      "canonical_title": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
@@ -307,15 +307,15 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-15",
-      "summary": "Claude Code v2.1.347 将长耗时 MCP Tasks 扩展至子 Agent 与主流云端推理平台，并引入 OIDC 企业设备端免脚本登录、高危 rm 路径拦截及基于历史 PR 的审查评测工具。",
+      "last_active_date": "2026-12-16",
+      "summary": "Claude Code v2.1.348 修复了 v2.1.347 的 HTTP MCP 断网丢工具及代理 403 回归，同时支持向 Hook 传入多模态附件路径并增强无头模式配置容灾。",
       "key_facts": [
-        "MCP Tasks（长耗时工具调用）支持 fork、VS Code 与 Desktop 子 Agent，并覆盖 Bedrock/Vertex/Foundry 平台。",
-        "新增托管配置 OIDC 企业免脚本登录与高危 rm 防护，拦截在 macOS/Linux/WSL 下删除主目录、整盘或系统顶层目录的操作。",
-        "推出 /eval-builder（Beta）基于历史 PR 验证代码审查规则，并在 Bedrock 等云端开放 MCP Server Skills（Beta）。"
+        "修复 v2.1.347 回归：解决 HTTP MCP 短暂断网丢工具，及代理拒绝新 Beta Header 导致全量 403 的故障。",
+        "修复会话重启或重连后误重启已手动停止的后台命令、子 Agent、监控或 MCP 调用，并抑制重复用量上限提示。",
+        "Prompt 提交 Hook 新增图片与文档附件路径输入；新增环境变量支持无头模式（-p）从备份恢复损坏配置。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "长耗时 MCP Tasks 贯通子 Agent 与多云推理平台，叠加 OIDC 免脚本认证与系统级 rm 拦截，显著提升 Coding Agent 在企业环境的可用性与安全性。",
+      "l1_verdict": "修复了代理 403 与 HTTP MCP 断连丢工具等生产阻断级回归，依赖云代理或远程 MCP 的团队应跳过 v2.1.347 直接升级。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
@@ -324,14 +324,16 @@
         "Enterprise Auth",
         "Sandbox",
         "MCP Tasks",
-        "MCP Skills"
+        "MCP Skills",
+        "Hook"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
       ],
       "timeline": [
         {
@@ -362,10 +364,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
           ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+          "summary": "紧急升级至 v2.1.348：修复昨日 v2.1.347 引发的 HTTP MCP 断连丢工具与云代理全量 403 回归，新增 Hook 多模态附件路径与无头模式配置容灾。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-15T03:08:12.972369+00:00"
+      "updated_at": "2026-12-16T03:13:13.531515+00:00"
     },
     {
       "event_id": "evt-20261212-a1-61853836",
