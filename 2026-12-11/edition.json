@@ -538,7 +538,7 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+      "canonical_title": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
@@ -547,15 +547,15 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-16",
-      "summary": "Claude Code v2.1.348 修复了 v2.1.347 的 HTTP MCP 断网丢工具及代理 403 回归，同时支持向 Hook 传入多模态附件路径并增强无头模式配置容灾。",
+      "last_active_date": "2026-12-17",
+      "summary": "Claude Code v2.1.349 面向订阅用户开放 MCP Server 事件订阅 Beta，并新增工具调用触发 MCP 鉴权时的登录引导，同时修复沙盒路径展开、超长命令误拦截及云平台模型回退缺陷。",
       "key_facts": [
-        "修复 v2.1.347 回归：解决 HTTP MCP 短暂断网丢工具，及代理拒绝新 Beta Header 导致全量 403 的故障。",
-        "修复会话重启或重连后误重启已手动停止的后台命令、子 Agent、监控或 MCP 调用，并抑制重复用量上限提示。",
-        "Prompt 提交 Hook 新增图片与文档附件路径输入；新增环境变量支持无头模式（-p）从备份恢复损坏配置。"
+        "新增 MCP Server 事件订阅（Pro/Max/Ultra 可选 Beta），并在 MCP 或连接器工具调用触发认证要求时弹出按需登录提示。",
+        "内置 Claude Platform 插件用于实时检索 API 文档，新增环境变量支持单独指定 Web 搜索与摘要所用模型。",
+        "修复超万字符 heredoc 命令误触拦截、Bedrock/GCP 无 Opus 时路由失败及沙盒下双引号别名路径展开为根目录的回归问题。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "修复了代理 403 与 HTTP MCP 断连丢工具等生产阻断级回归，依赖云代理或远程 MCP 的团队应跳过 v2.1.347 直接升级。",
+      "l1_verdict": "补齐头部 Coding Agent 的 MCP 异步事件订阅与 OAuth 按需鉴权闭环，沙盒路径展开与 Bedrock/GCP 路由修复建议生产用户及时升级。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
@@ -565,7 +565,8 @@
         "Sandbox",
         "MCP Tasks",
         "MCP Skills",
-        "Hook"
+        "Hook",
+        "Bedrock"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -573,7 +574,8 @@
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
       ],
       "timeline": [
         {
@@ -613,10 +615,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
           ]
+        },
+        {
+          "date": "2026-12-17",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
+          "summary": "迭代至 v2.1.349，开放 MCP Server 事件订阅 Beta 与工具按需鉴权提示，并修复沙盒路径展开为根目录等回归缺陷。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+      "updated_at": "2026-12-17T08:06:31.273633+00:00"
     }
   ],
   "backup_items": [
