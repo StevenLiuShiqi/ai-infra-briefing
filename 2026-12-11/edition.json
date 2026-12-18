@@ -538,24 +538,24 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
+      "canonical_title": "Claude Code v2.1.352：新增 MCP 参数级鉴权、堆叠分支审查与插件企业重定向",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
-      "score": 8.5,
+      "score": 8.6,
       "status": "ACTIVE",
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-17",
-      "summary": "Claude Code v2.1.349 面向订阅用户开放 MCP Server 事件订阅 Beta，并新增工具调用触发 MCP 鉴权时的登录引导，同时修复沙盒路径展开、超长命令误拦截及云平台模型回退缺陷。",
+      "last_active_date": "2026-12-18",
+      "summary": "Claude Code 发布 v2.1.352，强化企业级权限管控、堆叠分支代码审查与可观测性，新增 MCP 工具单参数级规则过滤、插件企业仓库重定向、macOS 沙箱本地端口放行及 OpenTelemetry 工具事件日志。",
       "key_facts": [
-        "新增 MCP Server 事件订阅（Pro/Max/Ultra 可选 Beta），并在 MCP 或连接器工具调用触发认证要求时弹出按需登录提示。",
-        "内置 Claude Platform 插件用于实时检索 API 文档，新增环境变量支持单独指定 Web 搜索与摘要所用模型。",
-        "修复超万字符 heredoc 命令误触拦截、Bedrock/GCP 无 Opus 时路由失败及沙盒下双引号别名路径展开为根目录的回归问题。"
+        "权限与插件管控：支持 MCP 工具单参数级 deny/ask 规则（如限定仓库前缀），支持将插件重定向至企业受管仓库。",
+        "沙箱与代码审查：新增 /code-review --stack 按分支栈聚合审查并回写对应 PR；macOS 沙箱支持放行指定本地端口。",
+        "可观测与模型加速：支持 OpenTelemetry 脱敏记录工具/技能/插件名（不含入参）；GCP 托管模型新增 /fast 模式。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "补齐头部 Coding Agent 的 MCP 异步事件订阅与 OAuth 按需鉴权闭环，沙盒路径展开与 Bedrock/GCP 路由修复建议生产用户及时升级。",
+      "l1_verdict": "补齐企业大规模落地 Coding Agent 的细粒度安全治理拼图，建议研发团队启用 MCP 参数级规则过滤与脱敏审计日志。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
@@ -575,7 +575,8 @@
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
       ],
       "timeline": [
         {
@@ -624,10 +625,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
           ]
+        },
+        {
+          "date": "2026-12-18",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.352：新增 MCP 参数级鉴权、堆叠分支审查与插件企业重定向",
+          "summary": "升级至 v2.1.352，新增 MCP 单参数级权限规则、插件企业仓库重定向与堆叠分支审查。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-17T08:06:31.273633+00:00"
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
     }
   ],
   "backup_items": [

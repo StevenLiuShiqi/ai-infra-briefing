@@ -1,5 +1,5 @@
 window.INTEL_DATA = {
-  "generated_at": "2026-12-17T08:06:31.311798+00:00",
+  "generated_at": "2026-12-18T04:22:37.061626+00:00",
   "org": {
     "company_name": "AI 工业情报局",
     "company_id": "ai-intel-agency",
@@ -112,6 +112,284 @@ window.INTEL_DATA = {
     ]
   },
   "editions": [
+    {
+      "edition_date": "2026-12-18",
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "top3_takeaways": [
+        "PyTorch 2.16 发版｜FSDP2 原生支持 MoE/EP 非均匀分片，集成 Mooncake 一对多传输后端。",
+        "REINFORCE-K 论文｜仅靠前向 KL 正则即稳住 35B MoE 异步 RL，省去昂贵推理/训练算子对齐。",
+        "DeepSeek-V4.1 适配｜TRT-LLM 落地 SM103 比特无损融合算子与零拷贝 NVLink-5 EP=2 P2P。"
+      ],
+      "main_event_ids": [
+        "evt-20261218-b1-1e8ffa53",
+        "evt-20261218-c1-8197a690",
+        "evt-20261218-a1-4213e223",
+        "evt-20261218-b1-f3c06695",
+        "evt-20261211-a3-269b1338",
+        "evt-20261218-b1-6aae75ff",
+        "evt-20261218-a2-72af1746",
+        "evt-20261218-c2-2786f8de",
+        "evt-20261218-a3-be8abf3d",
+        "evt-20261218-c1-b50aa4f6",
+        "evt-20261218-a1-792ec166",
+        "evt-20261218-b2-586bb474"
+      ],
+      "p2_items": [
+        {
+          "one_liner": "修复符号链接只读沙箱逃逸与无沙箱越权重试，新增 MCP 断连自愈。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-17T22:54:28+00:00",
+          "score": 7.8,
+          "title": "OpenAI Codex v0.179.0：加固符号链接只读沙箱隔离并支持 MCP 断连自愈",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+        },
+        {
+          "one_liner": "统一 IPC 与 NIXL 句柄，打通跨节点 E/PD 多模态零拷贝传输。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-18T02:43:40+00:00",
+          "score": 7.7,
+          "title": "TensorRT-LLM strict ZMQ 协议 v1.3 补齐多模态与 E/PD 分离句柄支持",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/23383"
+        },
+        {
+          "one_liner": "纯 PyTorch 实现 MoE 原位权重重排，摆脱 CuTe-DSL 降加载显存。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-18T01:12:15+00:00",
+          "score": 7.6,
+          "title": "FlashInfer 完善五大批次不变性 MoE 后端权重生命周期与纯 PyTorch 布局转换接口",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10958"
+        },
+        {
+          "one_liner": "四层选择性 Lowering 适配开源 GPU，仿真器 Triton 核提速 3.7x。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-17T05:00:00+00:00",
+          "score": 7.5,
+          "title": "Tailor：面向可配置开源 GPU 的四层选择性 Lowering Triton/PyTorch 编译框架",
+          "url": "https://arxiv.org/abs/2612.25381"
+        },
+        {
+          "one_liner": "异步 EPLB 叠加 HIXL 与 ACL Graph，优化昇腾 MoE 负载失衡。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-18T00:00:00+00:00",
+          "score": 7.5,
+          "title": "vLLM 官方博客：解析 vLLM Ascend 异步 EPLB 解决 MoE 集群长尾负载失衡",
+          "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb"
+        },
+        {
+          "one_liner": "Blackwell Decode 接入 MXFP8 共享专家，于 BF16 归约阶段融合。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-17T06:58:27+00:00",
+          "score": 7.4,
+          "title": "FlashInfer 为 MoE EP 接入 Blackwell Decode 阶段 MXFP8 共享专家融合路径",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/10763"
+        },
+        {
+          "one_liner": "复用 PyTorch DCP 保存计划并防陈旧，32 卡规划耗时降至 0.03s。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-17T13:44:33+00:00",
+          "score": 7.4,
+          "title": "prime-rl 复用 PyTorch DCP 保存计划，32 卡下 Checkpoint 规划耗时降约 90%",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.12.2.dev73"
+        },
+        {
+          "one_liner": "保留词表契约用 RL 优化分词，免改 Serving 栈并已开源代码。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-16T08:53:58+00:00",
+          "score": 7.3,
+          "title": "Implicit Neural Tokenizers：保留词表契约的 RL 端到端神经分词器",
+          "url": "https://arxiv.org/abs/2612.26601"
+        },
+        {
+          "one_liner": "标记前缀切分点实现跨 Slot KV Cache 复用，降低重复 Prefill。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-17T23:19:45+00:00",
+          "score": 7.3,
+          "title": "llama.cpp 服务端支持跨 Slot 共享前缀 Prompt 与 KV Cache 复用",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13445"
+        },
+        {
+          "one_liner": "融合 GEMM+AllReduce 解除 MPI 绑定，新增 H100 FP8 分块路径。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-17T15:09:39+00:00",
+          "score": 7.2,
+          "title": "TensorRT-LLM VisualGen 扩展融合 GEMM+AllReduce 并新增 Hopper FP8 分块缩放路径",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/19518"
+        },
+        {
+          "one_liner": "MIT 开源无梯度快权重外挂记忆，实现已逐出滑窗 KV 的恒定显存召回。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-16T12:37:31+00:00",
+          "score": 7.2,
+          "title": "FWEM：基于快权重的无梯度恒定显存 KV 逐出外挂记忆",
+          "url": "https://arxiv.org/abs/2612.27029"
+        },
+        {
+          "one_liner": "Apps 新增双端存储与会话控制，透明化沙箱冷启动并强化团队协同。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-18T02:59:20+00:00",
+          "score": 7.1,
+          "title": "OpenHands v1.55.0：Apps 新增双端存储与会话控制，强化沙箱启动透明化与团队协同",
+          "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0"
+        },
+        {
+          "one_liner": "基于 HTTP 日志流租约托管模型生命周期，根治断连孤儿进程与显存残留。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-17T23:34:08+00:00",
+          "score": 7.1,
+          "title": "llama.cpp 重构 llama serve 为基于日志流租约的 Service 模式",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13446"
+        },
+        {
+          "one_liner": "Tensor IPC 下沉通用加速器层，移除多处 CUDA 专属 C++ 符号。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-18T02:56:13+00:00",
+          "score": 7.0,
+          "title": "PyTorch 将 Tensor IPC 机制解耦至通用加速器层，移除多处 CUDA 专属 C++ IPC 符号",
+          "url": "https://github.com/pytorch/pytorch/releases/tag/trunk%2F8e1542dbf592635f3d8e559d5db599c0073cd11e"
+        },
+        {
+          "one_liner": "加载阶段拦截 Qwen4 权重 Head 区间重叠，防静默精度退化。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-17T23:58:35+00:00",
+          "score": 7.0,
+          "title": "llama.cpp 修复 Qwen4 实验架构 GGUF 元数据舍入导致的静默精度退化隐患",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13447"
+        },
+        {
+          "one_liner": "UCSB 开源多目标框架，帕累托平衡精度安全成本优化 Agent Hook。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T19:00:00+00:00",
+          "score": 6.9,
+          "title": "NavRSI：帕累托前沿引导的多目标 Agent Harness 递归自改进框架",
+          "url": "https://arxiv.org/abs/2612.25663"
+        },
+        {
+          "one_liner": "白名单校验延伸至旧版 lc=1 构造器，消除历史状态反序列化风险。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "published_at": "2026-12-16T17:15:24+00:00",
+          "score": 6.9,
+          "title": "LangGraph Checkpoint 4.4.1：补齐旧版 lc=1 构造器的反序列化模块白名单校验",
+          "url": "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint%3D%3D4.4.1"
+        },
+        {
+          "one_liner": "全 LUT-4 布尔门无乘法器预训练，155M 门峰值训练显存降 72.5%。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-17T05:00:00+00:00",
+          "score": 6.8,
+          "title": "BoolGPT：纯 LUT-4 布尔门无乘法器预训练，155M 门峰值训练显存降 72.5%",
+          "url": "https://arxiv.org/abs/2612.25444"
+        },
+        {
+          "one_liner": "剥离昇腾 KV 排布与 ModelSlim 解析，降低 DeepSeek-V4 主干耦合。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "published_at": "2026-12-16T03:33:22+00:00",
+          "score": 6.7,
+          "title": "SGLang 解耦 Ascend NPU 设备排布与 DeepSeek-V4 共享模型及 KV 内存求解器",
+          "url": "https://github.com/sgl-project/sglang/pull/53221"
+        },
+        {
+          "one_liner": "修复图分区下 Scatter 算子动态形状符号遗漏导致的 NameError。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "published_at": "2026-12-18T02:59:55+00:00",
+          "score": 6.6,
+          "title": "PyTorch Inductor 修复 reduce-overhead 图分区模式下 Scatter 算子动态符号缺失故障",
+          "url": "https://github.com/pytorch/pytorch/releases/tag/trunk%2F300532a83ff00cb2d138f6c8ecdb219e8f52b282"
+        },
+        {
+          "one_liner": "Meta 开源 12 轨分离模型，cSDR 领先 1.06 dB，协议为非商用。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-15T19:00:00+00:00",
+          "score": 6.5,
+          "title": "Meta FAIR 开源 DeFormer：12 音轨音乐源分离模型",
+          "url": "https://arxiv.org/abs/2612.27220"
+        },
+        {
+          "one_liner": "联合目标似然修复 ASR 列表 KL 蒸馏删词坍缩，严重删词大降。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "published_at": "2026-12-17T05:00:00+00:00",
+          "score": 6.4,
+          "title": "N-Best ASR 蒸馏自由解码删词坍缩诊断与联合监督修复",
+          "url": "https://arxiv.org/abs/2612.26096"
+        },
+        {
+          "one_liner": "NemoChonk 原生集成内置 MTP 分支，端侧免外部草稿加速 Decode。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-18T00:21:20+00:00",
+          "score": 6.3,
+          "title": "llama.cpp 为 NemoChonk 原生集成内置多 Token 预测（MTP）支持",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13448"
+        },
+        {
+          "one_liner": "对接上游投机采样并隔离上下文，已过 CPU 单测待补 NPU 实测。",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "published_at": "2026-12-16T03:13:27+00:00",
+          "score": 6.2,
+          "title": "vllm-ascend 合入嵌入式 Speculative Decoding 运行时昇腾适配",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25715"
+        },
+        {
+          "one_liner": "无真值盲评蒸馏跨模型策略原则，BioMysteryBench 提分显著。",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "published_at": "2026-12-15T11:54:03+00:00",
+          "score": 6.1,
+          "title": "DiME：无真值标签与盲评蒸馏的科研 Agent 外部记忆演进机制",
+          "url": "https://arxiv.org/abs/2612.24873"
+        },
+        {
+          "one_liner": "延迟 Intel SYCL 后端计算图录制时机，减少短请求与冷启动捕获损耗。",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "published_at": "2026-12-18T02:12:44+00:00",
+          "score": 6.0,
+          "title": "llama.cpp 优化 SYCL 后端计算图录制时机以降低无效捕获开销",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13449"
+        }
+      ],
+      "proposals": [],
+      "stats": {
+        "window_hours": 72,
+        "raw_fetched_count": 130,
+        "deep_read_prefetched": 15,
+        "fetch_error_count": 7,
+        "counts_by_l2": {
+          "A1": 13,
+          "A2": 15,
+          "A3": 21,
+          "B1": 28,
+          "B2": 3,
+          "C1": 22,
+          "C2": 28
+        },
+        "main_count": 12,
+        "p2_count": 26,
+        "archived_today_count": 0
+      }
+    },
     {
       "edition_date": "2026-12-17",
       "created_at": "2026-12-17T08:06:31.273633+00:00",
@@ -2393,6 +2671,611 @@ window.INTEL_DATA = {
     }
   ],
   "events_by_id": {
+    "evt-20261218-b2-586bb474": {
+      "event_id": "evt-20261218-b2-586bb474",
+      "canonical_title": "vllm-ascend 新增 Decoder Append-Prefill 机制，缓解 Agentic 场景 PD 分离 Prefiller 过载",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "针对 Agentic 负载长输入短输出导致的 Prefiller 瓶颈，vllm-ascend 新增 Decoder Append-Prefill 机制。同会话后续请求优先路由至持有历史 KV Cache 前缀的 Decoder 执行增量 Prefill，无可用前缀时回退 Prefiller，动态分担负载。",
+      "key_facts": [
+        "新增会话亲和代理路由，将多轮 Agentic 请求精准转发至原 Decoder 实例及对应 DP rank。",
+        "Decoder 优先校验本地 KV Cache 命中情况，复用历史前缀并仅计算未缓存后缀，缓解固定 Prefill/Decode 配比（nP1D）下的突发排队。",
+        "内置安全回退路径：当本地无可用 KV Cache 前缀时，请求自动回退至 Prefiller 执行完整 Prefill。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "非常实用的 Agentic 推理调度优化：利用 Decoder 本地存量 KV Cache 前缀吸收增量 Prefill，可低成本缓解固定 PD 分离配比下的 Prefiller 突发过载。",
+      "tech_tags": [
+        "vllm-ascend",
+        "昇腾 NPU",
+        "PD 分离",
+        "KV Cache",
+        "Agentic 推理"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/19884"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "vllm-ascend 新增 Decoder Append-Prefill 机制，缓解 Agentic 场景 PD 分离 Prefiller 过载",
+          "summary": "针对 Agentic 负载长输入短输出导致的 Prefiller 瓶颈，vllm-ascend 新增 Decoder Append-Prefill 机制。同会话后续请求优先路由至持有历史 KV Cache 前缀的 Decoder 执行增量 Prefill，无可用前缀时回退 Prefiller，动态分担负载。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/19884"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-a1-792ec166": {
+      "event_id": "evt-20261218-a1-792ec166",
+      "canonical_title": "TensorRT-LLM 增强 Mooncake 共享池安全 KV Cache 复用与异步前缀加载",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "TensorRT-LLM 强化 Mooncake 分布式 KV Cache 存储集成，新增异步前缀加载、软锁定安全复用、Attention DP 支持及 PD 分离 Context 节点投机 Prefill，提升分布式缓存命中稳定性。",
+      "key_facts": [
+        "支持可配置主机暂存区的异步前缀加载与分组写入，仅发布已计算完成的 KV Block 并支持软锁定防驱逐。",
+        "新增 Mooncake 存储侧 Attention DP 兼容、PD 分离 Context 节点的投机 Prefill 及单模型草稿本地复用退避机制。",
+        "引入前缀空洞与加载阶段统计监控，合并单次 NumPy Token 编码优化性能，并在加载失败时安全回退重算。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "补全大规模 PD 分离结合 Attention DP 共享远端 KV 池时的并发安全、投机 Prefill 与前缀空洞观测能力，适合分布式推理集群升级。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Mooncake",
+        "KV Cache",
+        "PD 分离",
+        "Attention DP"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/22416"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 增强 Mooncake 共享池安全 KV Cache 复用与异步前缀加载",
+          "summary": "TensorRT-LLM 强化 Mooncake 分布式 KV Cache 存储集成，新增异步前缀加载、软锁定安全复用、Attention DP 支持及 PD 分离 Context 节点投机 Prefill，提升分布式缓存命中稳定性。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/22416"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-c1-b50aa4f6": {
+      "event_id": "evt-20261218-c1-b50aa4f6",
+      "canonical_title": "Frames：将字节稳定 Prompt Cache 治理确立为 Agent 上下文第三要素",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.1,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "针对长程 Agent 场景 Prompt Cache 命中率高但重写成本失控的痛点，论文基于 20.6 万次生产调用数据提出 Frames（FRAME.md）规范，绑定字节稳定前缀、生命周期策略与成本账本，支持上线前历史流量重放定价评估。",
+      "key_facts": [
+        "生产环境统计（2026 年 7–11 月，206,753 次调用 / 14,022 会话）：89.9% 的 Prompt Token 命中缓存，但仅占 9.3% 的 Cache Write 贡献了 54–68% 的输入费用。",
+        "高缓存命中率监控指标容易掩盖前缀频繁失效导致的隐性重写账单，亟需对前缀字节稳定性做显式生命周期治理。",
+        "提出声明式 FRAME.md 规范，将命名版本化的字节稳定前缀、共享与生命周期策略、逐次调用成本/重置账本及历史流量重放定价评估绑定。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "将 Frames（FRAME.md）确立为与 Memory、Skills 并列的第三类 Agent 上下文：定义命名、版本化且字节级稳定的 Prompt 前缀，配套共享与生命周期策略、逐次调用成本与重置账本，以及基于历史流量的策略重放定价评估。",
+        "key_metrics": "基于 2026 年 7–11 月生产编码与办公 Agent 环境的 206,753 次模型调用与 14,022 个会话统计：缓存命中 Token 占 89.9%，而仅占 9.3% 的缓存写入却贡献了 54–68% 的输入总支出。",
+        "open_source": "摘要与正文节选中未提供开源代码仓库链接。",
+        "pain_point": "Memory 与 Skills 仅控制进入 Prompt 的内容而不约束推理计费结构；长程 Agent 面板上的高 Prompt Cache 命中率具有欺骗性，少量前缀重写即可吞噬过半输入预算。"
+      },
+      "l1_verdict": "20.6 万次生产调用揭示 9.3% Cache Write 吞噬 54–68% 输入费用的隐蔽成本陷阱，建议长程 Agent 团队借鉴其字节稳定前缀版本化与重放定价机制（目前仅规范未开源实现）。",
+      "tech_tags": [
+        "Prompt Cache",
+        "Agent Harness",
+        "Context Engineering",
+        "Cost Optimization"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.25352"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "Frames：将字节稳定 Prompt Cache 治理确立为 Agent 上下文第三要素",
+          "summary": "针对长程 Agent 场景 Prompt Cache 命中率高但重写成本失控的痛点，论文基于 20.6 万次生产调用数据提出 Frames（FRAME.md）规范，绑定字节稳定前缀、生命周期策略与成本账本，支持上线前历史流量重放定价评估。",
+          "urls": [
+            "https://arxiv.org/abs/2612.25352"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-a3-be8abf3d": {
+      "event_id": "evt-20261218-a3-be8abf3d",
+      "canonical_title": "MCP 官方 Swift SDK 1.0 发布并晋升 Tier 1：完整支持无状态传输与多轮交互规范",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "MCP 官方联合 Apple 推出 Swift SDK 1.0 并晋升为 Tier 1 官方支持 SDK，100% 通过 2026-07-28 规范一致性测试，原生支持无状态 HTTP 传输与多轮服务端反调，覆盖全苹果平台及 Linux。",
+      "key_facts": [
+        "协议与 SLA 保障：完整实现 2026-07-28 规范与 100% 一致性测试，承诺新规范发布当日同步且关键缺陷一周内修复。",
+        "无状态生命周期（SEP-2575）：支持单请求元信息能力协商、服务发现及无会话 HTTP 传输，易于接入现有 HTTP 网关框架。",
+        "多轮交互（SEP-2322）：服务端可返回 input_required 触发客户端采样、诱导与根目录回调，并兼容旧版协议客户端。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "无状态 HTTP 传输（SEP-2575）消除了 MCP 网关的粘性会话负担，Tier 1 SLA 保障使其可直接用于 Apple 端侧及 Linux 生产服务端。",
+      "tech_tags": [
+        "MCP",
+        "Swift SDK",
+        "Stateless HTTP",
+        "协议规范"
+      ],
+      "source_urls": [
+        "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+        "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3660",
+        "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3663"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "MCP 官方 Swift SDK 1.0 发布并晋升 Tier 1：完整支持无状态传输与多轮交互规范",
+          "summary": "MCP 官方联合 Apple 推出 Swift SDK 1.0 并晋升为 Tier 1 官方支持 SDK，100% 通过 2026-07-28 规范一致性测试，原生支持无状态 HTTP 传输与多轮服务端反调，覆盖全苹果平台及 Linux。",
+          "urls": [
+            "https://blog.modelcontextprotocol.io/posts/swift-sdk-tier-1/",
+            "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3660",
+            "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3663"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-c2-2786f8de": {
+      "event_id": "evt-20261218-c2-2786f8de",
+      "canonical_title": "Zero Entropy Speculative Decoding：固定 PRNG 随机比特提速随机采样 Decoding",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "针对随机采样高熵导致 Speculative Decoding 接受率受限的瓶颈，通过固定 PRNG 随机比特将 Target Rollout 转为确定性映射，提出无损版 ZE 与带反事实概率约束的 MZE 算法，在 H100 上分别实现 1.15x 与 1.32x Decoding 加速。",
+      "key_facts": [
+        "固定随机采样所使用的 PRNG 随机比特流，将高熵随机采样转化为确定性 Target Rollout 映射。",
+        "无损版 ZE 直接以固定随机比特为条件构建 Draft Tree 实现严格等价解码，在单张 H100、Muse Glimmer 30B 的 10 个基准上达到 DFlash-2 吞吐的 1.15x。",
+        "放宽严格等价性的 MZE 提供每步提交 Token 概率不低于固定随机数 Target 采样的反事实概率保证，在 10 个基准共 2,111 条 Prompt 上实现 1.32x 端到端 Decoding 吞吐加速。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "固定随机采样所使用的 PRNG 随机比特流，使 Target Rollout 变成确定性过程：无损版 ZE 直接以固定随机数为条件构建 Draft Tree 实现精确等价解码；MZE 则在保证每步提交 Token 概率不低于 Target 固定采样值的反事实概率约束下进一步拉升接受率。",
+        "key_metrics": "单张 H100 测试 Muse Glimmer 30B（DFlash-2 发布集的 10 个基准）：ZE 解码吞吐达 DFlash-2 的 1.15x；跨 10 个基准 2,111 条 Prompt 测试中，MZE 取得 1.32x 端到端 Decoding 加速。",
+        "open_source": "未在摘要中提供开源仓库链接。",
+        "pain_point": "随机采样场景下 Target Model 输出分布熵较高且不可预测，导致传统 Speculative Decoding 的草稿命中率与接受长度显著受限。"
+      },
+      "l1_verdict": "正交于现有草稿模型的随机采样 Decoding 加速方案，工程改动集中于 PRNG 状态同步与树构建条件化，线上接入前需补充验证大 Batch 高并发下的额外显存与调度开销。",
+      "tech_tags": [
+        "Speculative Decoding",
+        "Decoding",
+        "Inference Acceleration",
+        "Stochastic Sampling"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.25280"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "Zero Entropy Speculative Decoding：固定 PRNG 随机比特提速随机采样 Decoding",
+          "summary": "针对随机采样高熵导致 Speculative Decoding 接受率受限的瓶颈，通过固定 PRNG 随机比特将 Target Rollout 转为确定性映射，提出无损版 ZE 与带反事实概率约束的 MZE 算法，在 H100 上分别实现 1.15x 与 1.32x Decoding 加速。",
+          "urls": [
+            "https://arxiv.org/abs/2612.25280"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-a2-72af1746": {
+      "event_id": "evt-20261218-a2-72af1746",
+      "canonical_title": "FlashInfer 为 Blackwell MXFP8/FP4 持久化 GEMM 引入作用域级 SM 预算控制",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "FlashInfer 为 Blackwell（SM100）基于 CuTe-DSL 的 MXFP8 与 FP4 持久化 GEMM 引入作用域级 SM 预算控制，通过限制网格占用的 SM 数量，避免多流并发时因部分 SM 被占用而触发严重长尾延迟。",
+      "key_facts": [
+        "解决静态持久化 GEMM 痛点：多流并发占用少量 SM 时，未启动 Cluster 不再整体阻塞，大幅缓解长尾延迟。",
+        "支持嵌套作用域管理，自动取更小 SM 预算并在退出时恢复原值；若预算不足一个 Cluster 尺寸则直接报错。",
+        "覆盖 SM100 系列 CuTe-DSL MXFP8 与 FP4 分块缩放 GEMM 编译路径，便于与通信或小算子共享 GPU。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直击 Blackwell 多流计算与通信并发下持久化 Kernel 阻塞引发的尾延迟痛点，接入时需校验最小 SM 预算不低于单 Cluster 尺寸。",
+      "tech_tags": [
+        "FlashInfer",
+        "CuTe-DSL",
+        "MXFP8/FP4",
+        "Blackwell",
+        "GEMM"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/10407"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "FlashInfer 为 Blackwell MXFP8/FP4 持久化 GEMM 引入作用域级 SM 预算控制",
+          "summary": "FlashInfer 为 Blackwell（SM100）基于 CuTe-DSL 的 MXFP8 与 FP4 持久化 GEMM 引入作用域级 SM 预算控制，通过限制网格占用的 SM 数量，避免多流并发时因部分 SM 被占用而触发严重长尾延迟。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/10407"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-b1-6aae75ff": {
+      "event_id": "evt-20261218-b1-6aae75ff",
+      "canonical_title": "TorchTitan 实现双缓冲 GPU Direct 权重同步，消除 RL 生成端 81 GiB 主机内存峰值",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.5,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "TorchTitan 合入 GPU Direct 权重同步，使 GPU 直拉路径脱离对 CPU 预取的依赖，消除生成端主机内存全量驻留开销（27B 模型峰值 81 GiB RSS）。通过双缓冲流水线重叠 RDMA 读取与 GPU 权重加载，显著降低 RL 同步耗时。",
+      "key_facts": [
+        "原方案依赖主机内存锁定全量副本（27B 模型峰值达 81 GiB RSS），而无流水线的 GPU Direct 拉取耗时达 3.6–4.1 秒。",
+        "采用 A/B 双 GPU 暂存缓冲（按最大负载组分配），实现下一组 RDMA 读取与当前组 GPU 权重加载的流水线重叠。",
+        "已知限制：当前 GPU Direct 拉取路径暂不支持量化参数同步，需使用非量化权重或回退至旧同步模式。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "RL 后训练基础设施高价值优化：直接消除大规模集群训练/推理节点权重同步的 Host OOM 与阻塞风险，当前若采用量化权重分发仍需等待量化同步支持。",
+      "tech_tags": [
+        "TorchTitan",
+        "RLHF",
+        "Weight Sync",
+        "RDMA",
+        "OOM"
+      ],
+      "source_urls": [
+        "https://github.com/pytorch/torchtitan/pull/6237"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "PICK",
+          "headline": "TorchTitan 实现双缓冲 GPU Direct 权重同步，消除 RL 生成端 81 GiB 主机内存峰值",
+          "summary": "TorchTitan 合入 GPU Direct 权重同步，使 GPU 直拉路径脱离对 CPU 预取的依赖，消除生成端主机内存全量驻留开销（27B 模型峰值 81 GiB RSS）。通过双缓冲流水线重叠 RDMA 读取与 GPU 权重加载，显著降低 RL 同步耗时。",
+          "urls": [
+            "https://github.com/pytorch/torchtitan/pull/6237"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-b1-f3c06695": {
+      "event_id": "evt-20261218-b1-f3c06695",
+      "canonical_title": "NVIDIA Megatron Core 0.21.0 发布：补齐 MoE 推理路由修复与低显存 DSA 算子",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "NVIDIA 发布 Megatron Core 0.21.0，聚焦多卡通信稳定性与低精度融合算子优化。版本新增低显存 DSA 注意力内核及 Transformer Engine（TE）融合 RoPE 的 MLA 量化，并修复 NVLS MoE 分发掩码与 CUDA Graph 回放指标归约缺陷。",
+      "key_facts": [
+        "新增低显存 DSA 注意力内核，并在 Transformer Engine（TE）融合 RoPE 内核中直接完成 MLA Key/Value 量化，MTP 接受率复用 TE 交叉熵算子。",
+        "修复对称内存分配 barrier 槽位尺寸及 NVLS MoE 分发器掩码缺陷，保障 CUDA Graph 回放下的 MTP 指标归约。",
+        "重构 FSDP 全局布局构建器并去重 FP8/FP4 激活重计算逻辑，开发 CI 镜像升级至 cuBLAS 13.8。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "工程必查升级：重点解决了 NVLS MoE 分发掩码与 CUDA Graph 回放下的 MTP 归约隐患，升级时需留意 TE 融合算子及 cuBLAS 13.8 环境依赖变化。",
+      "tech_tags": [
+        "Megatron-LM",
+        "MoE",
+        "MLA",
+        "CUDA Graph",
+        "FP8/FP4"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/releases/tag/core_v0.21.0"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "NVIDIA Megatron Core 0.21.0 发布：补齐 MoE 推理路由修复与低显存 DSA 算子",
+          "summary": "NVIDIA 发布 Megatron Core 0.21.0，聚焦多卡通信稳定性与低精度融合算子优化。版本新增低显存 DSA 注意力内核及 Transformer Engine（TE）融合 RoPE 的 MLA 量化，并修复 NVLS MoE 分发掩码与 CUDA Graph 回放指标归约缺陷。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/releases/tag/core_v0.21.0"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-a1-4213e223": {
+      "event_id": "evt-20261218-a1-4213e223",
+      "canonical_title": "TensorRT-LLM 落地 DeepSeek-V4.1 SM103 无损 Engram 算子与零拷贝 NVLink-5 EP=2 P2P",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "TensorRT-LLM 面向 SM103 架构合入 DeepSeek-V4.1 生产级端到端支持，集成 100% 比特无损的 256-bit Grace C2C UVA Gather、L2 预取融合算子及零拷贝 NVLink-5 EP=2 P2P 通信。",
+      "key_facts": [
+        "实现 Grace C2C 256-bit UVA Gather 与提前 1 步 L2 预取的门控与 RMSNorm 融合 Kernel，保证 100% 比特无损。",
+        "基于 NVLink-5 构建 EP=2 零拷贝 P2P 通信路径并静态编译入核心库与 PyTorch 自定义算子，无需外挂动态库。",
+        "Breaking Change：移除旧版环境变量开关，非 SM103 目标通过 fail-closed 占位桩隔离，并注册 Fake Tensor 与有序副作用算子。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "DeepSeek-V4.1 与 Blackwell/Grace C2C 异构架构深度协同的标杆落地；升级需注意旧版环境变量开关已移除且非 SM103 走 fail-closed 隔离。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "DeepSeek-V4.1",
+        "SM103",
+        "NVLink-5",
+        "Grace C2C",
+        "EP"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/23304"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 落地 DeepSeek-V4.1 SM103 无损 Engram 算子与零拷贝 NVLink-5 EP=2 P2P",
+          "summary": "TensorRT-LLM 面向 SM103 架构合入 DeepSeek-V4.1 生产级端到端支持，集成 100% 比特无损的 256-bit Grace C2C UVA Gather、L2 预取融合算子及零拷贝 NVLink-5 EP=2 P2P 通信。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/23304"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-c1-8197a690": {
+      "event_id": "evt-20261218-c1-8197a690",
+      "canonical_title": "NVIDIA 提出 REINFORCE-K：用前向 KL 正则低成本稳定异步 RL 训练",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "IMPORTANT",
+      "score": 9.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "针对异步 RL 中推理与训练间的权重滞后及算子数值失配，NVIDIA 提出 REINFORCE-K，保留无裁剪重要性采样并引入前向 KL 惩罚项。无需底层 TII 算子对齐工程，即可在 35B MoE 工具调用与 9B 稠密模型上稳定收敛。",
+      "key_facts": [
+        "异步 RL 核心痛点来自策略权重滞后（weight lag）与推理/训练端底层 GPU 算子数值失配。",
+        "保留无裁剪重要性采样（unclipped IS）维持每 Token 奖励更新无偏性，叠加前向 KL 正则约束 learner 概率贴近推理端 rollout 概率，从方差源头抑制两类失配。",
+        "在 35B MoE 真实软件环境长程工具调用 Agent 取得最优测试集表现，在 sample mask 崩溃的 9B 稠密模型上稳定收敛，且 policy lag=2 下表现持平 Trainer-Inference Invariance（TII）对齐方案（seq mask 的 rollout-learner KL 为其 40–70 倍）。"
+      ],
+      "paper_deep_dive": {
+        "core_method": "保留无裁剪重要性采样（unclipped IS）以维持每 Token 奖励更新无偏性，仅额外引入前向 KL 惩罚项约束 learner 概率贴近推理引擎记录的 rollout 概率，在有界比率下抑制方差并同时应对权重滞后与数值失配。",
+        "key_metrics": "在 35B MoE 真实软件环境长程工具调用 Agent 任务上取得最佳 held-out 结果；在 9B 稠密模型上避免 sample mask 导致的训练崩溃；推理任务 policy lag=2 下精度与稳定性持平 TII（seq mask 的 rollout-learner KL 为其 40–70 倍）。",
+        "open_source": "未标注本文专用开源仓库（物料关联前作仓库为 https://github.com/hijkzzz/REINFORCE-Zero）。",
+        "pain_point": "异步 RL 重叠 rollout 与策略更新时，权重滞后和底层算子数值差异会引发概率失配与训练崩溃；裁剪或掩码会破坏更新无偏性，而 TII 内核对齐工程难度高且无法消除权重滞后。"
+      },
+      "l1_verdict": "异步 RL 基础设施高性价比解法：仅凭前向 KL 正则即可替代高成本的 Trainer-Inference 算子数值对齐并容忍策略滞后，建议优先在长程 Agent Post-Training 链路实测收敛性与 KL 惩罚系数敏感度。",
+      "tech_tags": [
+        "Async RL",
+        "Post-Training",
+        "Importance Sampling",
+        "MoE",
+        "Agent"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.27713"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "NVIDIA 提出 REINFORCE-K：用前向 KL 正则低成本稳定异步 RL 训练",
+          "summary": "针对异步 RL 中推理与训练间的权重滞后及算子数值失配，NVIDIA 提出 REINFORCE-K，保留无裁剪重要性采样并引入前向 KL 惩罚项。无需底层 TII 算子对齐工程，即可在 35B MoE 工具调用与 9B 稠密模型上稳定收敛。",
+          "urls": [
+            "https://arxiv.org/abs/2612.27713"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261218-b1-1e8ffa53": {
+      "event_id": "evt-20261218-b1-1e8ffa53",
+      "canonical_title": "PyTorch 2.16 发布：FSDP2 原生支持 MoE 专家并行，集成 Mooncake 传输后端",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 9.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-18",
+      "last_active_date": "2026-12-18",
+      "summary": "PyTorch 2.16 正式发布，涵盖 3,206 次提交。重点升级分布式与服务化能力：FSDP2 原生支持 MoE 与 EP 组低显存分片，传输层引入 Mooncake 后端与 TLS 加密，并增强 AOTInductor 预编译与 CUDA Graph 回放。",
+      "key_facts": [
+        "FSDP2 原生支持 MoE 训练，提供维度 1 分片拷贝与非均匀分片，显著降低 EP 组显存占用。",
+        "分布式通信层新增 Mooncake 一对多传输后端，开放 Python 自定义分布式通信后端及 TCP/NCCL 可选 TLS 加密。",
+        "官方提供 CUDA 13.5 与 ROCm 10.2 Wheel；AOTInductor 支持预编译导出及 CUDA Graph 回放。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "大版本核心升级：FSDP2 原生 MoE/EP 非均匀分片与 Mooncake 传输后端直击千卡训练显存与 RL/PD 分离跨节点分发痛点，建议评估升级并同步对齐 CUDA 13.5 或 ROCm 10.2 工具链。",
+      "tech_tags": [
+        "PyTorch",
+        "FSDP2",
+        "MoE",
+        "EP",
+        "Mooncake",
+        "AOTInductor"
+      ],
+      "source_urls": [
+        "https://pytorch.org/blog/pytorch-2-16-release-blog/"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "badge": "NEW",
+          "headline": "PyTorch 2.16 发布：FSDP2 原生支持 MoE 专家并行，集成 Mooncake 传输后端",
+          "summary": "PyTorch 2.16 正式发布，涵盖 3,206 次提交。重点升级分布式与服务化能力：FSDP2 原生支持 MoE 与 EP 组低显存分片，传输层引入 Mooncake 后端与 TLS 加密，并增强 AOTInductor 预编译与 CUDA Graph 回放。",
+          "urls": [
+            "https://pytorch.org/blog/pytorch-2-16-release-blog/"
+          ]
+        }
+      ],
+      "created_at": "2026-12-18T04:22:37.030328+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
+    "evt-20261211-a3-269b1338": {
+      "event_id": "evt-20261211-a3-269b1338",
+      "canonical_title": "Claude Code v2.1.352：新增 MCP 参数级鉴权、堆叠分支审查与插件企业重定向",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-11",
+      "last_active_date": "2026-12-18",
+      "summary": "Claude Code 发布 v2.1.352，强化企业级权限管控、堆叠分支代码审查与可观测性，新增 MCP 工具单参数级规则过滤、插件企业仓库重定向、macOS 沙箱本地端口放行及 OpenTelemetry 工具事件日志。",
+      "key_facts": [
+        "权限与插件管控：支持 MCP 工具单参数级 deny/ask 规则（如限定仓库前缀），支持将插件重定向至企业受管仓库。",
+        "沙箱与代码审查：新增 /code-review --stack 按分支栈聚合审查并回写对应 PR；macOS 沙箱支持放行指定本地端口。",
+        "可观测与模型加速：支持 OpenTelemetry 脱敏记录工具/技能/插件名（不含入参）；GCP 托管模型新增 /fast 模式。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "补齐企业大规模落地 Coding Agent 的细粒度安全治理拼图，建议研发团队启用 MCP 参数级规则过滤与脱敏审计日志。",
+      "tech_tags": [
+        "Claude Code",
+        "Coding Agent",
+        "MCP",
+        "OpenTelemetry",
+        "Enterprise Auth",
+        "Sandbox",
+        "MCP Tasks",
+        "MCP Skills",
+        "Hook",
+        "Bedrock"
+      ],
+      "source_urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-11",
+          "badge": "NEW",
+          "headline": "Claude Code v2.1.340–v2.1.345：工作流断点续跑、企业 SSO/OTel 管控与并发 MCP 修复",
+          "summary": "Claude Code 连续更新，补齐企业规模化落地的关键能力：支持 /workflows 断点续跑、接入云厂商 SSO 与 OpenTelemetry 成本指标，并修复远程 MCP 并发鉴权及大图上下文压缩异常。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
+          "summary": "继昨日 v2.1.340–v2.1.345 后跟进至 v2.1.346：修复后台会话误删共享 Worktree 未提交代码的高危缺陷，并扩展 OTel 错误/工具字段与 macOS 沙箱策略。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+          ]
+        },
+        {
+          "date": "2026-12-15",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
+          "summary": "由 v2.1.346 迭代至 v2.1.347：长耗时 MCP Tasks 贯通子 Agent 及三大云平台，新增 OIDC 企业免脚本登录与高危 rm 路径防护。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
+          "summary": "紧急升级至 v2.1.348：修复昨日 v2.1.347 引发的 HTTP MCP 断连丢工具与云代理全量 403 回归，新增 Hook 多模态附件路径与无头模式配置容灾。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
+          "summary": "迭代至 v2.1.349，开放 MCP Server 事件订阅 Beta 与工具按需鉴权提示，并修复沙盒路径展开为根目录等回归缺陷。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+          ]
+        },
+        {
+          "date": "2026-12-18",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.352：新增 MCP 参数级鉴权、堆叠分支审查与插件企业重定向",
+          "summary": "升级至 v2.1.352，新增 MCP 单参数级权限规则、插件企业仓库重定向与堆叠分支审查。",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+          ]
+        }
+      ],
+      "created_at": "2026-12-11T09:03:45.482290+00:00",
+      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+    },
     "evt-20261217-c2-20e31b1c": {
       "event_id": "evt-20261217-c2-20e31b1c",
       "canonical_title": "PixVerse-Omni（Beyond Trial and Error）：99% 稀疏注意力与 NVFP4 MoE 协同的全模态长视频生成",
@@ -2893,99 +3776,6 @@ window.INTEL_DATA = {
         }
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
-      "updated_at": "2026-12-17T08:06:31.273633+00:00"
-    },
-    "evt-20261211-a3-269b1338": {
-      "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
-      "primary_l1": "L1-A",
-      "primary_l2": "A3",
-      "priority": "IMPORTANT",
-      "score": 8.5,
-      "status": "ACTIVE",
-      "latest_badge": "UPDATE",
-      "source_tier": "T1",
-      "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-17",
-      "summary": "Claude Code v2.1.349 面向订阅用户开放 MCP Server 事件订阅 Beta，并新增工具调用触发 MCP 鉴权时的登录引导，同时修复沙盒路径展开、超长命令误拦截及云平台模型回退缺陷。",
-      "key_facts": [
-        "新增 MCP Server 事件订阅（Pro/Max/Ultra 可选 Beta），并在 MCP 或连接器工具调用触发认证要求时弹出按需登录提示。",
-        "内置 Claude Platform 插件用于实时检索 API 文档，新增环境变量支持单独指定 Web 搜索与摘要所用模型。",
-        "修复超万字符 heredoc 命令误触拦截、Bedrock/GCP 无 Opus 时路由失败及沙盒下双引号别名路径展开为根目录的回归问题。"
-      ],
-      "paper_deep_dive": null,
-      "l1_verdict": "补齐头部 Coding Agent 的 MCP 异步事件订阅与 OAuth 按需鉴权闭环，沙盒路径展开与 Bedrock/GCP 路由修复建议生产用户及时升级。",
-      "tech_tags": [
-        "Claude Code",
-        "Coding Agent",
-        "MCP",
-        "OpenTelemetry",
-        "Enterprise Auth",
-        "Sandbox",
-        "MCP Tasks",
-        "MCP Skills",
-        "Hook",
-        "Bedrock"
-      ],
-      "source_urls": [
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.346",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
-      ],
-      "timeline": [
-        {
-          "date": "2026-12-11",
-          "badge": "NEW",
-          "headline": "Claude Code v2.1.340–v2.1.345：工作流断点续跑、企业 SSO/OTel 管控与并发 MCP 修复",
-          "summary": "Claude Code 连续更新，补齐企业规模化落地的关键能力：支持 /workflows 断点续跑、接入云厂商 SSO 与 OpenTelemetry 成本指标，并修复远程 MCP 并发鉴权及大图上下文压缩异常。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.346：增强 OpenTelemetry 追踪与沙箱控制，修复后台会话误删共享 Worktree 缺陷",
-          "summary": "继昨日 v2.1.340–v2.1.345 后跟进至 v2.1.346：修复后台会话误删共享 Worktree 未提交代码的高危缺陷，并扩展 OTel 错误/工具字段与 macOS 沙箱策略。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
-          ]
-        },
-        {
-          "date": "2026-12-15",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.347：MCP Tasks 覆盖子 Agent 与云平台，强化企业 OIDC 与破坏性命令防护",
-          "summary": "由 v2.1.346 迭代至 v2.1.347：长耗时 MCP Tasks 贯通子 Agent 及三大云平台，新增 OIDC 企业免脚本登录与高危 rm 路径防护。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.348 发布：修复 HTTP MCP 断连丢工具与代理 403 回归，增强 Hook 多模态输入",
-          "summary": "紧急升级至 v2.1.348：修复昨日 v2.1.347 引发的 HTTP MCP 断连丢工具与云代理全量 403 回归，新增 Hook 多模态附件路径与无头模式配置容灾。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "badge": "UPDATE",
-          "headline": "Claude Code v2.1.349：新增 MCP Server 事件订阅与工具鉴权提示",
-          "summary": "迭代至 v2.1.349，开放 MCP Server 事件订阅 Beta 与工具按需鉴权提示，并修复沙盒路径展开为根目录等回归缺陷。",
-          "urls": [
-            "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
-          ]
-        }
-      ],
-      "created_at": "2026-12-11T09:03:45.482290+00:00",
       "updated_at": "2026-12-17T08:06:31.273633+00:00"
     },
     "evt-20261216-c2-b220745b": {
@@ -6066,7 +6856,7 @@ window.INTEL_DATA = {
     }
   },
   "meta": {
-    "total_editions": 7,
-    "total_events": 79
+    "total_editions": 8,
+    "total_events": 90
   }
 };
