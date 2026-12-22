@@ -339,34 +339,39 @@
     },
     {
       "event_id": "evt-20261221-a2-9a3a5967",
-      "canonical_title": "FlashInfer 预编译打包 SM90 fp32 GDN MTP Verify CuTe-DSL 内核，消除 Hopper 约 10s 冷启动",
+      "canonical_title": "FlashInfer 将 GDN Prefill CuTe-DSL 算子预编译进 jit-cache，跨架构冷启动最高加速 161 倍",
       "primary_l1": "L1-A",
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 8.2,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-21",
-      "last_active_date": "2026-12-21",
-      "summary": "FlashInfer 在 jit-cache 中预置 101 个 SM90a CuTe-DSL 内核，覆盖 Qwen3-Next 与 Qwen3.5 在 H100/H200 上的 fp32 状态 GDN 投机解码校验，消除首次请求 9.5–11.6s 编译卡顿。",
+      "last_active_date": "2026-12-22",
+      "summary": "FlashInfer 将 GDN Prefill CuTe-DSL 算子预编译进 jit-cache（覆盖 SM90/SM100/SM120），并将 SM 数改为启动参数消除 SKU 绑定，使 vLLM 加载 Qwen3-Next/3.5 彻底消除冷启动 JIT 编译耗时。",
       "key_facts": [
-        "SGLang 在 H100/H200 开启投机解码校验默认命中该路径，此前新实例需现场编译 4–5 个内核变体。",
-        "内核 key 仅依赖模型规格、TP 大小与 draft token 数，与内存池大小解耦，可构建期全量枚举。",
-        "预置内核面向 sm90a（K=V=128、bf16 输入、fp32 状态），编译期固化缩放因子。"
+        "B200（SM100）冷启动由 11 次编译 24.0s 降至 0 次 1.2s；H200（SM90）由 37.0s 降至 0.6s。",
+        "RTX PRO 6000 Blackwell Server（SM120）由 12 次编译 64.4s 降至 0 次 0.4s。",
+        "Blackwell Chunked Prefill 算子改为运行期传入 SM 数，并覆盖 FP32/BF16 状态池全变体。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "直击线上扩缩容冷启动抖动，将 H100/H200 上 9.5–11.6s 首帧 JIT 耗时彻底前移至构建期，对生产部署 Qwen3-Next/3.5 的团队立竿见影。",
+      "l1_verdict": "直接打通线性注意力混合模型弹性扩缩容的最大冷启动堵点，SM 参数化 + AOT 预编译模式收益立竿见影。",
       "tech_tags": [
         "FlashInfer",
         "CuTe-DSL",
         "Hopper",
         "线性注意力",
         "投机解码",
-        "SGLang"
+        "SGLang",
+        "GDN",
+        "AOT",
+        "Blackwell",
+        "vLLM"
       ],
       "source_urls": [
-        "https://github.com/flashinfer-ai/flashinfer/pull/11022"
+        "https://github.com/flashinfer-ai/flashinfer/pull/11022",
+        "https://github.com/flashinfer-ai/flashinfer/pull/11084"
       ],
       "timeline": [
         {
@@ -377,10 +382,19 @@
           "urls": [
             "https://github.com/flashinfer-ai/flashinfer/pull/11022"
           ]
+        },
+        {
+          "date": "2026-12-22",
+          "badge": "UPDATE",
+          "headline": "FlashInfer 将 GDN Prefill CuTe-DSL 算子预编译进 jit-cache，跨架构冷启动最高加速 161 倍",
+          "summary": "继 SM90 MTP Verify 之后，将 jit-cache 预编译扩展至 SM90/SM100/SM120 的 GDN Prefill 算子，冷启动最高加速 161×",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11084"
+          ]
         }
       ],
       "created_at": "2026-12-21T03:34:40.888298+00:00",
-      "updated_at": "2026-12-21T03:34:40.888298+00:00"
+      "updated_at": "2026-12-22T02:20:05.436525+00:00"
     },
     {
       "event_id": "evt-20261221-b2-167e6168",

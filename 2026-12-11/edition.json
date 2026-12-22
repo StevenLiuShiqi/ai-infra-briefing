@@ -351,24 +351,24 @@
     },
     {
       "event_id": "evt-20261211-a1-b398ccbe",
-      "canonical_title": "TensorRT-LLM v1.4.0rc7 发布：披露 KV Cache V2 崩溃与多款新模型部署高危缺陷",
+      "canonical_title": "TensorRT-LLM 发布 v1.4.0rc8：新增旗舰模型支持并披露 KV Cache V2 崩溃隐患",
       "primary_l1": "L1-A",
       "primary_l2": "A1",
       "priority": "IMPORTANT",
-      "score": 8.5,
+      "score": 8.8,
       "status": "ACTIVE",
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-16",
-      "summary": "TensorRT-LLM 发布 v1.4.0rc7 预发布版本并集中披露多项高危 Known Issues：默认 KV Cache V2 在 Chunked Prefill 超容时会导致服务进程崩溃，且 GB200 启动显著变慢、80GB 卡大词表模型易 OOM。",
+      "last_active_date": "2026-12-22",
+      "summary": "TensorRT-LLM 发布 v1.4.0rc8，在 GB300 与 Rubin 架构新增 Kimi K3.1 Pro、Qwen4-35B-A3B 及 Nemotron Shortcut 支持，同时披露 KV Cache Manager V2 在特定场景下存在服务崩溃与 OOM 风险。",
       "key_facts": [
-        "开启 Chunked Prefill 且请求超出 KV Cache 容量时，默认 KV Cache V2 会崩溃并中断全量服务。",
-        "GB200 默认 KV Cache V2 因 warmup 后原地扩容导致启动慢数倍；80GB 卡大词表模型默认易 OOM。",
-        "Kimi K3 使用 suffix-automaton 投机解码存在掉精度问题；MTP、Mooncake 后端及多款 NVFP4 模型存在启动或兼容缺陷。"
+        "高危已知问题：开启 Chunked Prefill 时若请求超出 KV Cache 容量，默认 KV Cache V2 可能崩溃并中断全部服务。",
+        "已知限制：NGC 镜像未内置 Mooncake KV 传输后端；GLM-5.3-Flash NVFP4 纯 TP4 加载权重或超 20 分钟。",
+        "新增支持：GB300 支持 Kimi K3.1 Pro NVFP4（TEP/DEP）与 Qwen4-35B-A3B 默认走 Modeling V2，Rubin 支持 Nemotron Shortcut。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "生产环境暂勿直接灰度 v1.4.0rc7，启用 Chunked Prefill 或部署 80GB 大词表模型需等待后续修复或回退旧版 KV Cache。",
+      "l1_verdict": "线上严禁在未做容量护栏时直接带 Chunked Prefill 启用默认 KV Cache V2，但新模型与 Rubin 适配清单值得提前验证。",
       "tech_tags": [
         "TensorRT-LLM",
         "Release",
@@ -376,11 +376,13 @@
         "PD Disaggregation",
         "KV Cache",
         "Known Issues",
-        "Chunked Prefill"
+        "Chunked Prefill",
+        "GB300"
       ],
       "source_urls": [
         "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
-        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+        "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8"
       ],
       "timeline": [
         {
@@ -400,10 +402,19 @@
           "urls": [
             "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7"
           ]
+        },
+        {
+          "date": "2026-12-22",
+          "badge": "UPDATE",
+          "headline": "TensorRT-LLM 发布 v1.4.0rc8：新增旗舰模型支持并披露 KV Cache V2 崩溃隐患",
+          "summary": "由 v1.4.0rc7 升至 rc8：新增 GB300/Rubin 多款新模型适配，KV Cache V2 崩溃风险仍未解除且 NGC 缺 Mooncake",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-16T03:13:13.531515+00:00"
+      "updated_at": "2026-12-22T02:20:05.436525+00:00"
     },
     {
       "event_id": "evt-20261211-c1-b79b91d7",
@@ -538,24 +549,24 @@
     },
     {
       "event_id": "evt-20261211-a3-269b1338",
-      "canonical_title": "Claude Code v2.1.352：新增 MCP 参数级鉴权、堆叠分支审查与插件企业重定向",
+      "canonical_title": "Claude Code v2.1.354 默认切换至 Opus 5.6 与 Sonnet 5.6 并伴随多项 Breaking Change",
       "primary_l1": "L1-A",
       "primary_l2": "A3",
       "priority": "IMPORTANT",
-      "score": 8.6,
+      "score": 9.0,
       "status": "ACTIVE",
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
-      "last_active_date": "2026-12-18",
-      "summary": "Claude Code 发布 v2.1.352，强化企业级权限管控、堆叠分支代码审查与可观测性，新增 MCP 工具单参数级规则过滤、插件企业仓库重定向、macOS 沙箱本地端口放行及 OpenTelemetry 工具事件日志。",
+      "last_active_date": "2026-12-22",
+      "summary": "Claude Code v2.1.354 将默认模型全面切换至 Claude Opus 5.6 与 Sonnet 5.6（均支持 1M Context），同步调整推理 Effort 默认档位、数据留存策略与多云端点能力，包含多项影响企业配置的 Breaking Change。",
       "key_facts": [
-        "权限与插件管控：支持 MCP 工具单参数级 deny/ask 规则（如限定仓库前缀），支持将插件重定向至企业受管仓库。",
-        "沙箱与代码审查：新增 /code-review --stack 按分支栈聚合审查并回写对应 PR；macOS 沙箱支持放行指定本地端口。",
-        "可观测与模型加速：支持 OpenTelemetry 脱敏记录工具/技能/插件名（不含入参）；GCP 托管模型新增 /fast 模式。"
+        "默认切换至 Opus 5.6（$4/$20 per Mtok）与 Sonnet 5.6（$2/$10 per Mtok），均标配 1M Context。",
+        "原 5.5 账号偏好自动迁移至 5.6；Effort 默认重置为 medium，原 5.5 的 effort 与 autocompact 窗口配置需重设。",
+        "默认 Opus 现要求数据留存（组织已确认 ZDR 除外）；Vertex 新增 Opus 5.6 fast mode，Bedrock Mantle 暂未支持。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "补齐企业大规模落地 Coding Agent 的细粒度安全治理拼图，建议研发团队启用 MCP 参数级规则过滤与脱敏审计日志。",
+      "l1_verdict": "头部 Coding Agent 的里程碑升级，工程团队升版前须优先排查 ZDR 合规、Effort/autocompact 重置与 Bedrock 端点 fast mode 缺口。",
       "tech_tags": [
         "Claude Code",
         "Coding Agent",
@@ -566,7 +577,10 @@
         "MCP Tasks",
         "MCP Skills",
         "Hook",
-        "Bedrock"
+        "Bedrock",
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "Breaking Change"
       ],
       "source_urls": [
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
@@ -576,7 +590,8 @@
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
         "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
-        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
       ],
       "timeline": [
         {
@@ -634,10 +649,19 @@
           "urls": [
             "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
           ]
+        },
+        {
+          "date": "2026-12-22",
+          "badge": "UPDATE",
+          "headline": "Claude Code v2.1.354 默认切换至 Opus 5.6 与 Sonnet 5.6 并伴随多项 Breaking Change",
+          "summary": "由 v2.1.352 升至 v2.1.354：默认切至 Opus/Sonnet 5.6（1M），重置 Effort/autocompact 并变更默认数据留存策略",
+          "urls": [
+            "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+          ]
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-18T04:22:37.030328+00:00"
+      "updated_at": "2026-12-22T02:20:05.436525+00:00"
     }
   ],
   "backup_items": [
