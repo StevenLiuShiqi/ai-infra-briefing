@@ -436,32 +436,39 @@
     },
     {
       "event_id": "evt-20261217-b2-581b6680",
-      "canonical_title": "vllm-ascend 升级基线至 vLLM v0.35.0 并全面启用原生 KV Cache 分组",
+      "canonical_title": "vLLM Ascend v0.35.0rc1 发布：升级 PyTorch 2.13 与 CANN 9.3，重点适配 950DT 与 DeepSeek-V4.1-Flash",
       "primary_l1": "L1-B",
       "primary_l2": "B2",
-      "priority": "SELECTED",
-      "score": 8.3,
+      "priority": "IMPORTANT",
+      "score": 8.5,
       "status": "ACTIVE",
-      "latest_badge": "PICK",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-17",
-      "last_active_date": "2026-12-17",
-      "summary": "vllm-ascend 将上游 vLLM 发布基线从 v0.34.0 升级至 v0.35.0，统一启用原生 KV Cache 分组并清理历史兼容分支，同时维持与验证版 main 分支的双版本同步，已通过双版本 CI 与 NPU 测试。",
+      "last_active_date": "2026-12-23",
+      "summary": "vLLM Ascend v0.35.0rc1 对齐上游 vLLM v0.35.0，底座升级至 PyTorch 2.13 与 CANN 9.3，重点优化 950DT 上 DeepSeek-V4.1-Flash 的长上下文与 PD 分离能力并扩展多模型适配。",
       "key_facts": [
-        "将上游基线由 v0.34.0 升级至 vLLM v0.35.0，全量切换原生 KV Cache 分组并移除 v0.34 遗留路径。",
-        "针对调度、KV 传输、采样、Worker 初始化及稀疏缓存恢复保留双版本隔离逻辑。",
-        "同步更新默认 Docker 构建配置与分词依赖，双版本 CPU 套件及 NPU CI 均已通过。"
+        "软件栈升级至 PyTorch 2.13（torch_npu）与 CANN 9.3，对齐上游 vLLM v0.35.0。",
+        "DeepSeek-V4.1-Flash 在 950DT 支持 MXFP 权重、原生 FlashMLA、1M 上下文与 PD 分离。",
+        "新增 Hy4-Flash、Qwen4-35B-A3B 适配，支持 W4A8/W8A8/MXFP 量化、MTP 与稀疏注意力。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "昇腾生态跟进上游 vLLM v0.35.0 的核心基线同步，KV Cache 分组原生化大幅降低长期分叉维护成本，升级时需注意 v0.34 兼容路径已彻底移除。",
+      "l1_verdict": "国产算力生态同步上游提速显著，完成 PyTorch 2.13 与 CANN 9.3 底座切换并补齐 950DT 长上下文与 PD 分离能力；当前为 rc1 预发布版，生产上线前需完成回归压测。",
       "tech_tags": [
         "vllm-ascend",
         "vLLM v0.35.0",
         "KV Cache",
-        "昇腾适配"
+        "昇腾适配",
+        "CANN 9.3",
+        "PyTorch 2.13",
+        "Ascend 950DT",
+        "DeepSeek-V4.1",
+        "MXFP",
+        "PD 分离"
       ],
       "source_urls": [
-        "https://github.com/vllm-project/vllm-ascend/pull/24641"
+        "https://github.com/vllm-project/vllm-ascend/pull/24641",
+        "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1"
       ],
       "timeline": [
         {
@@ -472,10 +479,19 @@
           "urls": [
             "https://github.com/vllm-project/vllm-ascend/pull/24641"
           ]
+        },
+        {
+          "date": "2026-12-23",
+          "badge": "UPDATE",
+          "headline": "vLLM Ascend v0.35.0rc1 发布：升级 PyTorch 2.13 与 CANN 9.3，重点适配 950DT 与 DeepSeek-V4.1-Flash",
+          "summary": "继 PR#24641 切换基线至 vLLM v0.35.0 后，正式发布 v0.35.0rc1，同步升级 PyTorch 2.13 与 CANN 9.3 并落地 950DT 长上下文与 PD 分离。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1"
+          ]
         }
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
-      "updated_at": "2026-12-17T08:06:31.273633+00:00"
+      "updated_at": "2026-12-23T01:12:24.871487+00:00"
     },
     {
       "event_id": "evt-20261217-c2-20e31b1c",
