@@ -391,34 +391,38 @@
     },
     {
       "event_id": "evt-20261217-a2-0b172b27",
-      "canonical_title": "FlashAttention-4 beta44：SM100–107 支持 512 维 MLA Decode 与 2CTA 反向优化",
+      "canonical_title": "FlashAttention-4 beta45：新增 SM120/SM121 MLA Decode 内核并限制 SplitKV 显存",
       "primary_l1": "L1-A",
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 8.4,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-17",
-      "last_active_date": "2026-12-17",
-      "summary": "FlashAttention-4 发布 beta44，基于 CuTe 为 SM100/103/107 新增 head_dim=512 前向及 128+512 GQA MLA Decode 算子，并优化 Blackwell 2CTA 反向流水线与 Hopper L2 调度。",
+      "last_active_date": "2026-12-24",
+      "summary": "FlashAttention-4 beta45 在 CuTe 后端为 SM120/SM121 新增 head_dim=512 Forward 与 GQA MLA Decode 内核，并将自动 SplitKV 临时缓冲区上限锁定为 2 GiB，缓解高并发长上下文 OOM 风险。",
       "key_facts": [
-        "SM100 2CTA 反向传播跳过非对角线因果掩码并采用常量 Cluster 目标地址，128 维前预先计算 LSE 等反向中间状态共享内存地址。",
-        "SM90 前向调度器按 16 MB K/V 预算切分 L2 分区并拦截超共享内存 Tile；2CTA MLA 取消打包保持序列内存储。",
-        "修复稀疏 MLA 反向确定性开关透传、块稀疏掩码契约校验及负窗口偏移截断问题；AMD ROCm 多目标构建仍回退 CK 旧框架。"
+        "SM120/SM121 新增 head_dim=512 Forward 与 (128, 512) GQA MLA Decode CuTe 内核。",
+        "自动 SplitKV 的部分输出临时缓冲区显存上限锁定为 2 GiB，防止大并发分块时显存激增。",
+        "SM90 局部 Forward 跳过冗余 V 描述符更新，并重写 QuACK 混合编译期常量条件分支。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "补齐 Blackwell/Rubin 大头维度 MLA Decode 与 2CTA 反向性能短板，其中 Hopper L2 预算调度与稀疏 MLA 确定性修复适合训推一体精度对齐验证。",
+      "l1_verdict": "补齐工作站与消费级 Blackwell（SM120/SM121）的 MLA 推理能力，SplitKV 2 GiB 显存封顶是抑制长序列线上 OOM 的实用护栏。",
       "tech_tags": [
         "FlashAttention-4",
         "CuTe",
         "MLA",
         "Blackwell",
         "SM90",
-        "SM107"
+        "SM107",
+        "SM120",
+        "SplitKV",
+        "OOM"
       ],
       "source_urls": [
-        "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta44"
+        "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta44",
+        "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45"
       ],
       "timeline": [
         {
@@ -429,10 +433,19 @@
           "urls": [
             "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta44"
           ]
+        },
+        {
+          "date": "2026-12-24",
+          "badge": "UPDATE",
+          "headline": "FlashAttention-4 beta45：新增 SM120/SM121 MLA Decode 内核并限制 SplitKV 显存",
+          "summary": "继 beta44 覆盖 SM100–107 后，beta45 补齐 SM120/SM121 MLA Decode 内核并将 SplitKV 缓冲上限锁为 2 GiB。",
+          "urls": [
+            "https://github.com/Dao-AILab/flash-attention/releases/tag/fa4-v4.0.0.beta45"
+          ]
         }
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
-      "updated_at": "2026-12-17T08:06:31.273633+00:00"
+      "updated_at": "2026-12-24T01:16:26.511624+00:00"
     },
     {
       "event_id": "evt-20261217-b2-581b6680",
