@@ -248,33 +248,38 @@
     },
     {
       "event_id": "evt-20261222-b1-e5e32f97",
-      "canonical_title": "PrimeIntellect/prime-rl 发布 v0.13.0：支持 S3 流式加载与 Muon 全量 Offload",
+      "canonical_title": "prime-rl 修复 torch.compile 缓存导致的 HSDP 下 Muon 优化器副本漂移",
       "primary_l1": "L1-B",
       "primary_l2": "B1",
       "priority": "IMPORTANT",
       "score": 8.9,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T2",
       "first_seen_date": "2026-12-22",
-      "last_active_date": "2026-12-22",
-      "summary": "PrimeIntellect 发布 prime-rl v0.13.0，引入 S3 对象存储流式加载与断点续训、Muon 全量 Offload 及精简 MoE 通信，大幅缩短超大模型初始化与单步训练耗时，并包含多项默认配置破坏性变更。",
+      "last_active_date": "2026-12-26",
+      "summary": "prime-rl 修复 HSDP 多卡副本运行 Muon 优化器时的权重数值漂移。因 torch.compile 磁盘缓存忽略动态维度具体值，不同 GPU 复用不同 Triton 归约内核导致浮点舍入顺序不一致，现将范数计算移出编译区以保障副本完全一致。",
       "key_facts": [
-        "Qwen3.5-397B 权重按 rank 流式加载从 2h26m 降至 88s，388 GiB DCP 断点从 S3 恢复由 26m17s 缩至 2m25s。",
-        "Muon 适配全量 Offload 后，6×8 H200 上 GLM-5.3 Flash 单步耗时 91.5s→43.5s；MoE 通信字节降约 34%。",
-        "Breaking Change：默认开启 max_staleness=16，vLLM 升至 0.35，SFT 不再默认预留推理 GPU。"
+        "多卡实测：单卡若残存小矩阵编译缓存，8 卡训练仅 9 步即有 10–19 个张量在副本间出现末位数值分歧。",
+        "根因在于编译缓存键仅记录动态维名称，首编尺寸提示决定了 Triton 归约树求和顺序与浮点舍入结果。",
+        "修复方案将 Newton-Schulz 前的范数计算移出 torch.compile，仅保留后续除法在编译图中执行。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "直击超大 MoE 异步 RL 的加载、显存与 EP 通信三大瓶颈，升级前须核对 max_staleness 与 vLLM 0.35 兼容，共享节点及离线集群建议同步关注 v0.13.1.dev 修复。",
+      "l1_verdict": "极具警示意义的分布式数值一致性根因排障，凡在 HSDP/FSDP2 下叠加 torch.compile 与无通信同步副本算子的训练栈均应排查跨卡缓存污染。",
       "tech_tags": [
         "RL 后训练",
         "S3 流式恢复",
         "Muon",
         "MoE",
-        "Offload"
+        "Offload",
+        "prime-rl",
+        "HSDP",
+        "torch.compile",
+        "Triton"
       ],
       "source_urls": [
-        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0"
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev35"
       ],
       "timeline": [
         {
@@ -285,10 +290,19 @@
           "urls": [
             "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0"
           ]
+        },
+        {
+          "date": "2026-12-26",
+          "badge": "UPDATE",
+          "headline": "prime-rl 修复 torch.compile 缓存导致的 HSDP 下 Muon 优化器副本漂移",
+          "summary": "继 v0.13.0 引入 Muon 全量 Offload 后，v0.13.1.dev35 修复 torch.compile 磁盘缓存忽略动态维度具体值导致 HSDP 8 卡 Muon 副本数值漂移的根因缺陷。",
+          "urls": [
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev35"
+          ]
         }
       ],
       "created_at": "2026-12-22T02:20:05.436525+00:00",
-      "updated_at": "2026-12-22T02:20:05.436525+00:00"
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
     },
     {
       "event_id": "evt-20261211-a1-b398ccbe",

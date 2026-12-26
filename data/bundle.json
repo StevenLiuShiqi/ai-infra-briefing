@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:14:51.000098+00:00",
+  "generated_at": "2026-12-26T01:17:28.710271+00:00",
   "org": {
     "company_name": "AI 工业情报局",
     "company_id": "ai-intel-agency",
@@ -112,6 +112,410 @@
     ]
   },
   "editions": [
+    {
+      "edition_date": "2026-12-26",
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "top3_takeaways": [
+        "TorchSpec 投机训练｜Kimi 解耦推理与训练池，支撑 64K 投机解码草稿训练免落盘。",
+        "V4.1 PD 共享表｜TRT-LLM 经 NVLink 跨节点只读共享 97 GiB Engram。",
+        "ROCm 投机解码提速｜SGLang 在 MI355X 上将 MTP 单步 Decode 压低逾 60%。"
+      ],
+      "main_event_ids": [
+        "evt-20261226-c1-99ef153b",
+        "evt-20261226-a1-03c9e207",
+        "evt-20261226-b2-d842c8d1",
+        "evt-20261226-c1-9c98b2cf",
+        "evt-20261226-a2-3fff7797",
+        "evt-20261226-c2-5bbc6b2e",
+        "evt-20261226-c1-8da614bd",
+        "evt-20261226-a2-a52d7c51",
+        "evt-20261226-c1-bfa62138",
+        "evt-20261226-a1-2721e9be",
+        "evt-20261226-c1-04f1cc69",
+        "evt-20261222-b1-e5e32f97"
+      ],
+      "p2_items": [
+        {
+          "title": "vllm-ascend 在 Ascend 950 实现纯 DP PD 分离场景 Follower URMA 自动预取",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.8,
+          "published_at": "2026-12-25T09:21:57+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26131",
+          "one_liner": "128K B32 吞吐增 1.54%–3.03%，B64 高并发存在待排查回退。"
+        },
+        {
+          "title": "RSI-Galaxy：Harness 动态演化、千级 MCP 任务合成与权重内化闭环",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.8,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41368",
+          "one_liner": "聚合千级 MCP 合成万级任务，测试时演化最高提分 6.33 pp。"
+        },
+        {
+          "title": "TensorRT-LLM v1.2 完善远程 PD 分离服务：支持多前端扩展与 OpenEngine 双入口",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.8,
+          "published_at": "2026-12-23T05:51:38+00:00",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24370",
+          "one_liner": "零协议变更解除多前端限制，突破远程 PD 服务网关瓶颈。"
+        },
+        {
+          "title": "DSA 诊断：跨头共享 Indexer 导致复制头漏选与长文召回退化",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.7,
+          "published_at": "2026-12-24T10:29:06+00:00",
+          "url": "https://arxiv.org/abs/2612.40731",
+          "one_liner": "PPL 正常却掉点 20–30 分，追加私有 Token 可显著缓解。"
+        },
+        {
+          "title": "vLLM KV Offload 实现有序切片批量查询，单请求级联检索封顶 7 次",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.7,
+          "published_at": "2026-12-25T11:59:10+00:00",
+          "url": "https://github.com/vllm-project/vllm/pull/74370",
+          "one_liner": "改为有序 Key 切片批量查询，大幅降低外部存储管理器调用。"
+        },
+        {
+          "title": "verl 引入基于理论 FLOPs 的 Karmarkar-Karp PPO 负载均衡调度",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.7,
+          "published_at": "2026-12-23T03:24:04+00:00",
+          "url": "https://github.com/verl-project/verl/pull/8201",
+          "one_liner": "按理论 TFLOPs 均衡分配 DP 批次，缓解长短轨迹木桶效应。"
+        },
+        {
+          "title": "RSIBench：留出集检验 Agent 自改写 Harness 的真实泛化",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.6,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41450",
+          "one_liner": "已开源百题基准，Opus 5 泛化 +8.33 pp 而 GPT-5.5 易过拟合。"
+        },
+        {
+          "title": "RIO：可执行本体在线证伪演化与显式拒答的华为云运维 Agent",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.6,
+          "published_at": "2026-12-25T05:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.39831",
+          "one_liner": "在线证伪探针压制近四成静默错查，已完成 6 轮生产运行。"
+        },
+        {
+          "title": "vllm-ascend 为 Qwen4 / Qwen3.8-Flash-Next 启用统一 MRV2 KV Cache 分配与混合槽位复用",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.6,
+          "published_at": "2026-12-25T06:44:45+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23115",
+          "one_liner": "2 MiB 单区统一规划并复用 QSA/GDN 槽位，支持 MXFP4/8。"
+        },
+        {
+          "title": "CDLM：连续扩散语言模型在代码与数学上反超同基座自回归",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.5,
+          "published_at": "2026-12-24T05:45:26+00:00",
+          "url": "https://arxiv.org/abs/2612.40371",
+          "one_liner": "0.6B 双流扩散免校验微超 Qwen-SFT，兼具投机草稿潜力。"
+        },
+        {
+          "title": "PixRenderer：去推理期 3D VAE 的 5B 流式实时视频渲染架构",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.5,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41443",
+          "one_liner": "开源去 3D VAE 视频解码器，单卡提速 2x 且显存近减半。"
+        },
+        {
+          "title": "vllm-ascend 修复 LoRA 包装后 MLA/SFA 投影层未重绑定导致的适配器静默失效",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.5,
+          "published_at": "2026-12-25T07:39:37+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24520",
+          "one_liner": "补齐包装层重绑定与 Punica 行对齐，修复多租户 LoRA 失效。"
+        },
+        {
+          "title": "Tango-Realtime-36B：双分支全双工协议改造回合制全模态模型",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.4,
+          "published_at": "2026-12-24T08:04:20+00:00",
+          "url": "https://arxiv.org/abs/2612.40543",
+          "one_liner": "决策与解码双分支解耦，全双工工具选择 F1 达 96.73。"
+        },
+        {
+          "title": "RuleDiag：可执行告警规则锚定的生产级微服务根因诊断 Multi-Agent",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.4,
+          "published_at": "2026-12-25T05:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.39834",
+          "one_liner": "锚定确定性告警谓词，线上运行 3 个月缩减 50% 诊断耗时。"
+        },
+        {
+          "title": "TensorRT-LLM 统一主机等待 GPU 事件工厂，以休眠替代忙等并含 Mooncake 接口变更",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.4,
+          "published_at": "2026-12-24T00:11:38+00:00",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/21359",
+          "one_liner": "非绑核线程改为休眠等待降争用，含 Mooncake 接口破坏性变更。"
+        },
+        {
+          "title": "TorchTitan RL SGLang 生成器全面切换至 SGLang 上游原生 Hook 接口",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.4,
+          "published_at": "2026-12-25T14:18:18+00:00",
+          "url": "https://github.com/pytorch/torchtitan/releases/tag/ciflow%2Frl%2F6989",
+          "one_liner": "移除私有 Monkey-Patch，接入全量 Prefill CUDA Graph 接口。"
+        },
+        {
+          "title": "DiLoCo 扩展至非对称规模与跨厂商异构集群（AMD MI250 + NVIDIA V100）",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.3,
+          "published_at": "2026-12-25T05:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.39911",
+          "one_liner": "吞吐加权实现 MI250/V100 混训，8:1 非对称配比稳定收敛。"
+        },
+        {
+          "title": "verl 统一 Ascend NPU 与 GPU 的 vLLM 权重热更新生命周期",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.3,
+          "published_at": "2026-12-24T07:59:46+00:00",
+          "url": "https://github.com/verl-project/verl/pull/9439",
+          "one_liner": "统一 GPU/NPU 权重重载路径，需同步升至 vLLM 0.34 镜像。"
+        },
+        {
+          "title": "llama.cpp 为 Intel Xe2 架构新增 F16 KV Cache 的 DPAS Decode 路径",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.3,
+          "published_at": "2026-12-25T00:07:05+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32486",
+          "one_liner": "绕开 56% 带宽旧回退路径，D=256 解码免除 KV 反量化。"
+        },
+        {
+          "title": "端侧测试时扩展成本模型失灵：Apple Silicon 实测与硬件感知规划",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.2,
+          "published_at": "2026-12-24T10:54:38+00:00",
+          "url": "https://arxiv.org/abs/2612.40754",
+          "one_liner": "2 分钟探针拟合三项成本模型，将端侧超时压至误差 1.5% 内。"
+        },
+        {
+          "title": "HandyMem：写路径零 LLM 调用的端侧实时对话记忆系统",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.2,
+          "published_at": "2026-12-25T05:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.39825",
+          "one_liner": "规则解析日期叠加 Cross-Encoder 精排，单会话仅耗数焦耳。"
+        },
+        {
+          "title": "prime-rl 禁止序列分块重计算与 MoE 序列级负载均衡辅助损失混用",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.2,
+          "published_at": "2026-12-25T17:35:45+00:00",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev36",
+          "one_liner": "防呆拦截梯度失真与冗余 CP 通信，aux_loss_free 不受影响。"
+        },
+        {
+          "title": "llama.cpp 完成 SYCL XMX 在线反量化全系列收官，Dense 矩阵乘摆脱额外缓冲",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.2,
+          "published_at": "2026-12-26T00:52:53+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
+          "one_liner": "在线反量化扩展至 Dense 乘，省去 oneDNN 中间临时缓冲。"
+        },
+        {
+          "title": "EmbodiedPerf：共享 GPU 多策略干扰基准与 Policy Backbone 运行时",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.1,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.40954",
+          "one_liner": "开源多策略共享 GPU 调度运行时，能耗预测误差 ≤3.1%。"
+        },
+        {
+          "title": "From Pragmas to Tensix：OpenMP/OpenACC 自动编译至 Tenstorrent 空间架构",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.1,
+          "published_at": "2026-12-25T05:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.39925",
+          "one_liner": "编译指示自动降维生成 Tensix 代码，性能逼近手写核。"
+        },
+        {
+          "title": "SGLang 引入基于实际 ViT Patch 数的多模态请求与 Prefill Batch 准入限流以防 NPU/GPU OOM",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.1,
+          "published_at": "2026-12-25T09:40:00+00:00",
+          "url": "https://github.com/sgl-project/sglang/pull/31326",
+          "one_liner": "按实际 ViT Patch 数实施请求与 Batch 限流，防视觉编码 OOM。"
+        },
+        {
+          "title": "llama.cpp SYCL 补齐 FlashAttention 统一 KV 行索引，64k Prefill 提速约 8%",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.1,
+          "published_at": "2026-12-26T00:54:32+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33487",
+          "one_liner": "解除投机解码与滑窗融合限制，Arc Pro B70 实测提速 7.86%。"
+        },
+        {
+          "title": "阿里发布 CADFlow：五类工程工作流原生多模态 Agent 基准",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 7.0,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41332",
+          "one_liner": "开源 130 项原生 CAD 工作流任务，最强模型仅得 71.93 分。"
+        },
+        {
+          "title": "3DGameAgentBench：多轮需求变更暴露 Coding Agent 历史功能静默回退",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 7.0,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41291",
+          "one_liner": "终轮全过版本中 47.2% 破坏旧功能，触发榜首名次互换。"
+        },
+        {
+          "title": "Megatron-LM 修复 MFSDP v2 多重梯度累积后置 Hook 竞争导致归约失效",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.0,
+          "published_at": "2026-12-24T03:38:45+00:00",
+          "url": "https://github.com/NVIDIA/Megatron-LM/pull/10968",
+          "one_liner": "改为单次计数按序回调，合入前尚未重跑全量 mfsdp_v2 测试。"
+        },
+        {
+          "title": "WAM vs VLA 受控对照：视频生成基座在具身泛化与数据缩放上胜出",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 6.9,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.41454",
+          "one_liner": "拉齐 638M 动作专家后，114 项任务 WAM 胜 62 平 20。"
+        },
+        {
+          "title": "FlashInfer 修复 QSA 前向接口三元组返回契约，兼容无 FP32 输出后端",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.9,
+          "published_at": "2026-12-23T18:45:31+00:00",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/11221",
+          "one_liner": "恢复三元组解包契约止血崩溃，无 FP32 缓冲时返 None。"
+        },
+        {
+          "title": "DogmaBench：跨中心法则生物分子湿实验级 Agent 基准与上下文压缩消融",
+          "primary_l1": "L1-C",
+          "primary_l2": "C1",
+          "score": 6.8,
+          "published_at": "2026-12-24T05:59:50+00:00",
+          "url": "https://arxiv.org/abs/2612.40388",
+          "one_liner": "46 项湿实验任务中 GPT-6.2 Astra 达 67.4%，缺仓库链接。"
+        },
+        {
+          "title": "MCP 规范对齐 draft schema.json 与 TypeScript 定义并明确错误 outputSchema 语义",
+          "primary_l1": "L1-A",
+          "primary_l2": "A3",
+          "score": 6.7,
+          "published_at": "2026-12-25T22:13:29+00:00",
+          "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/pull/3687",
+          "one_liner": "放宽小数与 null 校验并关闭 7 个 Issue，消除多语言偏差。"
+        },
+        {
+          "title": "prime-rl 修复 B200 上 MXFP8 SFT 非 32 倍数序列长度反向传播崩溃",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 6.6,
+          "published_at": "2026-12-25T17:54:53+00:00",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev37",
+          "one_liner": "wgrad 量化前补零行对齐 32 token，修复变长微调断言崩溃。"
+        },
+        {
+          "title": "State in Plain Words：量化多 Agent 自然语言状态交接的语义漂移",
+          "primary_l1": "L1-C",
+          "primary_l2": "C2",
+          "score": 6.6,
+          "published_at": "2026-12-23T19:00:00+00:00",
+          "url": "https://arxiv.org/abs/2612.40097",
+          "one_liner": "自由文本交接单步偏移 16.8%，可追溯下仍致 32.7% 反转。"
+        },
+        {
+          "title": "llama.cpp 融合 CPU Softmax 扫描阶段，零额外工作区降低访存带宽",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.5,
+          "published_at": "2026-12-24T15:31:45+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/26468",
+          "one_liner": "原地计算 exp 并覆盖主流 SIMD，241 项测试通过但缺加速比。"
+        },
+        {
+          "title": "llama.cpp 接入 HGGC GPU 后端，复用 ggml-cuda 共享内核架构",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.3,
+          "published_at": "2026-12-24T08:39:06+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34899",
+          "one_liner": "映射运行时至 HGGC/ACBLAS 复用内核，暂缺公开精度与性能数据。"
+        },
+        {
+          "title": "vLLM 发布 v0.36.0rc2：分块前向修复 MiniMax-M3 视觉编码器峰值显存问题",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 6.2,
+          "published_at": "2026-12-24T09:14:36+00:00",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0rc2",
+          "one_liner": "对 Eager 视觉塔分块前向压低峰值显存，建议等待正式版。"
+        },
+        {
+          "title": "llama.cpp 面向高通 Adreno GPU 优化 Qwen4 Prefill 与窄批次矩阵乘",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 5.9,
+          "published_at": "2026-12-25T21:49:59+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714",
+          "one_liner": "OpenCL 端侧定向调优 Qwen4 Prefill，未附公开定量基准。"
+        }
+      ],
+      "proposals": [],
+      "stats": {
+        "window_hours": 72,
+        "raw_fetched_count": 131,
+        "deep_read_prefetched": 12,
+        "fetch_error_count": 0,
+        "counts_by_l2": {
+          "A1": 8,
+          "A2": 18,
+          "A3": 17,
+          "B1": 25,
+          "B2": 7,
+          "C1": 28,
+          "C2": 28
+        },
+        "main_count": 12,
+        "p2_count": 40,
+        "archived_today_count": 10
+      }
+    },
     {
       "edition_date": "2026-12-25",
       "created_at": "2026-12-25T01:14:45.861767+00:00",
@@ -4412,6 +4816,579 @@
     }
   ],
   "events_by_id": {
+    "evt-20261226-c1-04f1cc69": {
+      "event_id": "evt-20261226-c1-04f1cc69",
+      "canonical_title": "Goodhart 幻象：审计 20 个前沿 Agent 基准的判分失真与排名反转",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "研究构建约 94% 准确率的专家协同 Oracle 审计 20 个主流 Agent 基准及约 5 万条 Rollout，发现官方验证器平均漏杀 31% 有效解并误放 20% 无效解，引发 39 组显著两两排名反转。",
+      "key_facts": [
+        "官方验证器平均 Recall 仅 69%、Precision 80%，仅 5/20 基准同时达标保真度阈值。",
+        "模型相关判分误差造成 39 次两两排名倒挂（Harvey LAB 占 25 次），并掩盖 SWE-bench Pro 上 37/43 组模型差异。",
+        "在 DeepSWE 1.1 测试时 Best-of-N 扩展中，假阳性显著虚增优化收益并把前二高准确率模型挤出帕累托前沿。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "榜单对比与测试时扩展过度依赖官方自动评测脚本，忽视验证器自身的假阳性/假阴性对不同模型存在系统性偏差。",
+        "core_method": "构建人机协同 Agentic Oracle（约 94% 准确率），全量重审 17 个前沿模型在 20 个基准上的约 5 万条 Rollout 轨迹。",
+        "key_metrics": "官方验证器平均 Recall 69%、Precision 80%；仅 25% 基准达标，导致 39 次显著排名反转与 SWE-bench Pro 伪饱和。",
+        "open_source": "未公开代码仓库"
+      },
+      "l1_verdict": "对 RL 奖励验证器与 Eval Infra 极具警示价值：做 Best-of-N 选优或内部模型选型时，必须抽检验证器假阳性/假阴性偏差，避免被脏 Verifier 带偏迭代方向。",
+      "tech_tags": [
+        "Agent Evaluation",
+        "Benchmark Audit",
+        "Test-Time Scaling",
+        "SWE-bench"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.39507"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "Goodhart 幻象：审计 20 个前沿 Agent 基准的判分失真与排名反转",
+          "summary": "研究构建约 94% 准确率的专家协同 Oracle 审计 20 个主流 Agent 基准及约 5 万条 Rollout，发现官方验证器平均漏杀 31% 有效解并误放 20% 无效解，引发 39 组显著两两排名反转。",
+          "urls": [
+            "https://arxiv.org/abs/2612.39507"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-a1-2721e9be": {
+      "event_id": "evt-20261226-a1-2721e9be",
+      "canonical_title": "TensorRT-LLM PD 分离路由新增短前轮优先调度，改善 Agent 多轮尾部 TTFT",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 8.1,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "针对 Agent 多轮调用中短工具轮次被长生成请求队头阻塞的问题，TensorRT-LLM PD 分离路由新增基于上一轮占用时长的短任务优先队列策略，大幅改善尾部 TTFT 与端到端延迟且不引入额外预测模型。",
+      "key_facts": [
+        "Agent 多轮负载关闭该策略时，p90 TTFT 恶化 28%–54%，E2E 延迟升高 12%–20%。",
+        "开启后整体吞吐与单用户 Token 生成速率保持不变，默认队列策略仍为优先级优先。",
+        "以同一会话上一轮占用 Decode 槽位的时长作为轻量预估，无需额外部署长度预测模型。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "工程性价比极高的 Agent 多轮调度优化，零额外模型成本显著压制尾部 TTFT，需显式切换队列策略启用。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "PD 分离",
+        "TTFT",
+        "Agent Serving",
+        "调度策略"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/24091"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM PD 分离路由新增短前轮优先调度，改善 Agent 多轮尾部 TTFT",
+          "summary": "针对 Agent 多轮调用中短工具轮次被长生成请求队头阻塞的问题，TensorRT-LLM PD 分离路由新增基于上一轮占用时长的短任务优先队列策略，大幅改善尾部 TTFT 与端到端延迟且不引入额外预测模型。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/24091"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-c1-bfa62138": {
+      "event_id": "evt-20261226-c1-bfa62138",
+      "canonical_title": "2KB Token：跨层共享压缩 KV Cache 与免解压融合 Triton 内核",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "提出将单 Token 全层 KV 压缩 64–72 倍至共享 2KB int4 编码，每层仅读取 3/8 循环分片并在融合 Triton 内核中直接计算 Attention（无需解压回 bf16），让单张 24GB L4 可并发 64 条 32K 序列。",
+      "key_facts": [
+        "Qwen3-4B 单 Token bf16 KV 占 147KB，压缩至 2KB 后每层 HBM 流量降至 1.5KB/token（比 bf16 少 2.67 倍）。",
+        "冻结主干权重，单卡数小时通过自蒸馏 KL 恢复训练线性编解码器；LongBench 保持 98.8%–99.3% bf16 精度。",
+        "24GB L4 上 Decode 比逐层重建方案快 7.9–9.0 倍、峰值吞吐提升 2.0–5.25 倍，可叠加 SnapKV 压至 1KB/token。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "现有跨层 KV 压缩需在线解压或重建各层 K/V，导致 Decode 反而变慢 1.6–2.3 倍；而单纯逐层量化未能消除跨层冗余。",
+        "core_method": "用共享 2KB int4 编码替代全层 KV，结合全局与循环分片使每层仅访问 3/8 编码，并在融合 Triton 内核中于编码空间直接完成 Attention 计算。",
+        "key_metrics": "压缩比 64–72 倍（叠加 SnapKV 达 144 倍），32K RULER 无精度损失，L4 批大小扩大 21–32 倍、峰值吞吐提升 2.0–5.25 倍。",
+        "open_source": "已开源：https://github.com/hashgrid-labs/kvbits"
+      },
+      "l1_verdict": "相当于免重训给现有 GQA 模型做跨层 int4 版 MLA 改造，融合 Triton 免解压思路漂亮且已开源；目前仅在 Qwen3-4B 验证，部署更大尺寸或 MoE 前需实测精度。",
+      "tech_tags": [
+        "KV Cache Compression",
+        "Triton Kernel",
+        "INT4 Quantization",
+        "Long Context"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40502",
+        "https://github.com/hashgrid-labs/kvbits"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "2KB Token：跨层共享压缩 KV Cache 与免解压融合 Triton 内核",
+          "summary": "提出将单 Token 全层 KV 压缩 64–72 倍至共享 2KB int4 编码，每层仅读取 3/8 循环分片并在融合 Triton 内核中直接计算 Attention（无需解压回 bf16），让单张 24GB L4 可并发 64 条 32K 序列。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40502",
+            "https://github.com/hashgrid-labs/kvbits"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-a2-a52d7c51": {
+      "event_id": "evt-20261226-a2-a52d7c51",
+      "canonical_title": "FlashInfer 在 Blackwell GB200 上优化线性注意力 Prefill，最高提速 2.43x",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "FlashInfer 为 152-SM Blackwell GB200（SM100）引入 Cake 线性注意力 Prefill 跨头打包扫描机制，将单 Token 请求与长序列扫描重叠执行，在 8K–64K 调优负载下最高实现 2.428x 几何平均加速。",
+      "key_facts": [
+        "GB200（152 SM）实测：8K–64K 负载在 10/40 头下分别实现 2.428x 与 1.854x 几何平均加速。",
+        "跨头打包扫描均衡 Thread Block 负载，结合 GPU 衰减门探针与并行状态修正避免重复重构历史。",
+        "默认关闭，需在导入前设置 FLASHINFER_GDP_PACKED_SCAN=1 开启；10 头下存在少数长尾回退用例。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "SM100 长序列线性注意力 Prefill 吞吐突破显著，当前以环境变量灰度控制，混合长度负载上线前需回归长尾延迟。",
+      "tech_tags": [
+        "FlashInfer",
+        "SM100",
+        "GB200",
+        "Linear Attention",
+        "Prefill"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/11132"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "FlashInfer 在 Blackwell GB200 上优化线性注意力 Prefill，最高提速 2.43x",
+          "summary": "FlashInfer 为 152-SM Blackwell GB200（SM100）引入 Cake 线性注意力 Prefill 跨头打包扫描机制，将单 Token 请求与长序列扫描重叠执行，在 8K–64K 调优负载下最高实现 2.428x 几何平均加速。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11132"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-c1-8da614bd": {
+      "event_id": "evt-20261226-c1-8da614bd",
+      "canonical_title": "RSI-Scale：分钟级在线演化 Agent 数据合成集群调度策略",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "针对多轮 Agentic 数据合成负载剧烈波动的问题，RSI-Scale 结合不中断任务的在线 JIT 调度热更新与零 GPU 成本的 CPU 模拟器 Sim-Scale，使模型能在 1.5–2.2 分钟内为自身生产集群迭代演化调度策略。",
+      "key_facts": [
+        "Sim-Scale 模拟器吞吐预测平均误差仅 1.3%，零 GPU 开销下比线上真机实测快 45–200 倍。",
+        "以 DeepSeek-V4.1-Flash-1017 自我演化为例，高负载下吞吐达最强基线的 1.11–4.64 倍。",
+        "支持在线热替换调度策略，已在服务超 40 万多轮 Agent 的生产集群验证突发流量与降级容错。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "多轮 Agentic 数据合成与 Best-of-N 采样负载动态剧变，静态调度器效率低，而直接在线上 GPU 集群试错迭代调度策略既耗时又烧卡。",
+        "core_method": "构建可编程策略运行时支持在线 JIT 无中断热更新，并配套 Agent 校准的快速 CPU 集群模拟器 Sim-Scale 完成低成本离线策略搜索。",
+        "key_metrics": "单轮演化仅需 1.5–2.2 分钟，模拟器平均误差 1.3%（快 45–200 倍），生产实测吞吐达基线 1.11–4.64 倍。",
+        "open_source": "未公开代码仓库"
+      },
+      "l1_verdict": "在 40 万并发 Agent 生产规模验证了「CPU 模拟器 + JIT 热更新」演化调度器的高 ROI，为合成数据与 RL Rollout 集群降本提效提供了可复制思路（未开源）。",
+      "tech_tags": [
+        "Cluster Scheduling",
+        "Agentic Data Synthesis",
+        "RSI",
+        "Serving Infra"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40527"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "RSI-Scale：分钟级在线演化 Agent 数据合成集群调度策略",
+          "summary": "针对多轮 Agentic 数据合成负载剧烈波动的问题，RSI-Scale 结合不中断任务的在线 JIT 调度热更新与零 GPU 成本的 CPU 模拟器 Sim-Scale，使模型能在 1.5–2.2 分钟内为自身生产集群迭代演化调度策略。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40527"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-c2-5bbc6b2e": {
+      "event_id": "evt-20261226-c2-5bbc6b2e",
+      "canonical_title": "NPO：Nesterov 锚点策略解决 FP4 异步离线 RL 训练崩溃",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 8.5,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "Microsoft Research 提出 Nesterov Policy Optimization（NPO），基于 Policy Mirror Descent 构造无比率镜像下降目标，并以慢速平均加前瞻动量锚点策略抑制漂移，解决异步 Rollout、策略陈旧与 FP4 训推失配下的 RL 崩塌与遗忘。",
+      "key_facts": [
+        "以移动锚点正则替代比率裁剪，消除策略陈旧（Staleness）与 off-policy 异步场景下 GRPO 极易发生的崩塌。",
+        "在 FP4 异步训练的推理与多环境 Agentic RL 基准上显著超越强 off-policy 基线。",
+        "在大幅提升目标任务准确率的同时，将通用预训练文本 PPL 稳定维持在接近基座模型水平。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "大规模异步 RL 架构中，异步 Rollout、策略陈旧以及 FP4 量化带来的训推失配会令 GRPO 等常规比率裁剪算法快速崩塌，并伴随通用文本 PPL 严重漂移与遗忘。",
+        "core_method": "从 Policy Mirror Descent 推导无比率（ratio-free）镜像下降目标，引入结合慢速参数平均与 Nesterov 前瞻动量更新的锚点策略，兼顾抑制短期漂移与平滑跟踪当前策略。",
+        "key_metrics": "FP4 异步推理与多环境 Agentic RL 基准上有效消除崩塌，任务准确率大幅领先强 off-policy 基线且通用 PPL 保持在基座附近。",
+        "open_source": "已开源：https://github.com/callsys/NPO"
+      },
+      "l1_verdict": "直击低精度 FP4 推理与训练引擎解耦异步 RL 的核心崩溃痛点，算法极简且已开源，做后训练与 Agentic RL Infra 的团队建议直接拉代码验证。",
+      "tech_tags": [
+        "RL",
+        "FP4",
+        "Off-Policy",
+        "Agentic RL",
+        "Training Stability"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.41057",
+        "https://github.com/callsys/NPO"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "NPO：Nesterov 锚点策略解决 FP4 异步离线 RL 训练崩溃",
+          "summary": "Microsoft Research 提出 Nesterov Policy Optimization（NPO），基于 Policy Mirror Descent 构造无比率镜像下降目标，并以慢速平均加前瞻动量锚点策略抑制漂移，解决异步 Rollout、策略陈旧与 FP4 训推失配下的 RL 崩塌与遗忘。",
+          "urls": [
+            "https://arxiv.org/abs/2612.41057",
+            "https://github.com/callsys/NPO"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-a2-3fff7797": {
+      "event_id": "evt-20261226-a2-3fff7797",
+      "canonical_title": "FlashInfer 修复 Persistent FP8 双 CTA MLA Decode 跨请求死锁",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "FlashInfer 修复 Persistent FP8 双 CTA MLA Decode 在切换至第二个请求时的 GPU 挂起故障。通过在每个 persistent work tile 末尾同步全部 8 个 softmax warp，既消除屏障竞态死锁，又保留 tile 内流水线与 PDL 调度。",
+      "key_facts": [
+        "根因：两组交替运行的 softmax warp 使用非阻塞屏障，先交接组抢跑下一 tile 导致屏障未重置即重复触发并死锁。",
+        "修复：在每个 persistent work tile 结束处汇合全部 8 个 softmax warp，不破坏 tile 内流水线与 PDL。",
+        "下游影响：已同步集成至 TensorRT-LLM，直接消除 FP8 双 CTA MLA Decode 线上偶发 Hang 风险。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "高危稳定性修复，已运行 FP8 双 CTA MLA Decode 的 FlashInfer/TensorRT-LLM 集群应优先合入止血。",
+      "tech_tags": [
+        "FlashInfer",
+        "MLA",
+        "FP8",
+        "CUDA Kernel",
+        "Deadlock Fix"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/11195"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "FlashInfer 修复 Persistent FP8 双 CTA MLA Decode 跨请求死锁",
+          "summary": "FlashInfer 修复 Persistent FP8 双 CTA MLA Decode 在切换至第二个请求时的 GPU 挂起故障。通过在每个 persistent work tile 末尾同步全部 8 个 softmax warp，既消除屏障竞态死锁，又保留 tile 内流水线与 PDL 调度。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11195"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-c1-9c98b2cf": {
+      "event_id": "evt-20261226-c1-9c98b2cf",
+      "canonical_title": "Rivus：远端 CPU 内存实现近本地 GPU 速度的 KV Cache 服务",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "IMPORTANT",
+      "score": 8.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "分布式 KV Cache 框架 Rivus 通过消除 PagedAttention 引发的 RDMA 碎片并执行逐层计算与传输重叠，使全量驻留远端 CPU 的 KV Cache 在长上下文下达到本地 HBM 95.4%–99.7% 的推理速度。",
+      "key_facts": [
+        "在 GLM-5.3、DeepSeek-V4-Pro 与 Llama 4 Maverick 上实测，16K–128K 前缀下达本地 GPU 性能 95.4%–99.7%。",
+        "对比 Mooncake、LMCache 与 FlexKV，最高降低 TTFT 19.9 倍，在等 TTFT 约束下提升 Prefill 吞吐 3.13 倍。",
+        "控制面在重叠窗口内按最小截止带宽调度多并发 Load/Offload 与 PD 分离传输，抑制对 GPU 前向的争抢。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "PagedAttention 块切分导致 RDMA 传输严重碎片化，远端 KV 拉取又易干扰 GPU 前向执行，现有远端 CPU 缓存方案在长前缀场景下 TTFT 劣化明显。",
+        "core_method": "数据面重构以消除 RDMA 碎片并实现逐层远端传输与 Prefill 计算重叠；控制面按最小截止带宽动态调度重叠窗口内的并发 KV Load/Offload 与 PD 间传输。",
+        "key_metrics": "16K–128K 前缀与 2K–8K 续写下达本地 GPU 性能 95.4%–99.7%；相对 Mooncake/LMCache/FlexKV 最高降 TTFT 19.9 倍、提 Prefill 吞吐 3.13 倍。",
+        "open_source": "未公开代码仓库"
+      },
+      "l1_verdict": "在 GLM-5.3 与 DeepSeek-V4-Pro 上正面击穿 Mooncake 与 LMCache 基线，为超大规模 PD 分离集群缓解 HBM 容量墙提供了极具价值的 RDMA 数据面与带宽调度参考（暂未开源，需关注实际集群复现）。",
+      "tech_tags": [
+        "KV Cache",
+        "RDMA",
+        "PD 分离",
+        "Prefill",
+        "Inference Infra"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40458"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "Rivus：远端 CPU 内存实现近本地 GPU 速度的 KV Cache 服务",
+          "summary": "分布式 KV Cache 框架 Rivus 通过消除 PagedAttention 引发的 RDMA 碎片并执行逐层计算与传输重叠，使全量驻留远端 CPU 的 KV Cache 在长上下文下达到本地 HBM 95.4%–99.7% 的推理速度。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40458"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-b2-d842c8d1": {
+      "event_id": "evt-20261226-b2-d842c8d1",
+      "canonical_title": "SGLang 优化 AMD ROCm 平台 MTP 投机采样验证，Decode 单步耗时降逾 60%",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "针对 AMD MI355X 上 MTP 投机采样拒绝采样阶段全词表排序耗时过高的瓶颈，SGLang 改为仅在 Top-K 候选 Token 子集上构建目标概率分布并交由既有 Triton 核验证，在保证数学等价的前提下显著缩短 Decode 单步延迟。",
+      "key_facts": [
+        "MI355X 运行 Qwen3.8-Flash-Next（并发 16）时，MXFP4 Decode 单步 Eager 耗时由 3.34 ms 降至 1.23 ms（降幅约 63.2%）。",
+        "FP8 精度下 Decode 单步耗时同步由 3.06 ms 降至 1.17 ms（降幅约 61.8%），规避了原 HIP 路径对约 24.8 万词表全量排序的开销。",
+        "当 Batch 含 top_k 超出 [2, 128] 范围、min-p、logit bias 或自定义处理器时，自动回退至稠密路径。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "MI355X 窄 Top-K 投机解码的立竿见影主线优化，用数学等价子集验证砍掉逾 60% 单步延迟，ROCm 推理集群应优先跟进。",
+      "tech_tags": [
+        "ROCm",
+        "MI355X",
+        "MTP",
+        "Speculative Decoding",
+        "SGLang"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/pull/48090"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "SGLang 优化 AMD ROCm 平台 MTP 投机采样验证，Decode 单步耗时降逾 60%",
+          "summary": "针对 AMD MI355X 上 MTP 投机采样拒绝采样阶段全词表排序耗时过高的瓶颈，SGLang 改为仅在 Top-K 候选 Token 子集上构建目标概率分布并交由既有 Triton 核验证，在保证数学等价的前提下显著缩短 Decode 单步延迟。",
+          "urls": [
+            "https://github.com/sgl-project/sglang/pull/48090"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-a1-03c9e207": {
+      "event_id": "evt-20261226-a1-03c9e207",
+      "canonical_title": "TensorRT-LLM 支持 DeepSeek-V4.1 PD 分离跨节点 NVLink 只读共享 97 GiB Host Engram",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "针对 DeepSeek-V4.1 PD 分离部署中两端重复加载 97.28 GiB Host Engram 表的问题，TensorRT-LLM 新增基于多节点 NVLink（MNNVL）的只读内存共享机制，允许 Prefill 节点跨节点直接读取 Decode 侧主机内存，消除百 GB 级副本冗余。",
+      "key_facts": [
+        "Flash 权重实测双 Engram 表每副本占 97.28 GiB，该特性默认关闭需显式开启。",
+        "Decode 侧加载权重与缩放因子后发布 CUDA Fabric 句柄，Prefill 侧只读映射并逐字节校验。",
+        "复用现有打包格式与计算内核，KV Cache 传输路径保持不变。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直击超大规模 PD 分离部署的百 GB 级主机内存冗余，MNNVL 集群部署 DeepSeek-V4.1 建议重点评估开启。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "PD 分离",
+        "DeepSeek-V4.1",
+        "MNNVL",
+        "Engram"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/24278"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 支持 DeepSeek-V4.1 PD 分离跨节点 NVLink 只读共享 97 GiB Host Engram",
+          "summary": "针对 DeepSeek-V4.1 PD 分离部署中两端重复加载 97.28 GiB Host Engram 表的问题，TensorRT-LLM 新增基于多节点 NVLink（MNNVL）的只读内存共享机制，允许 Prefill 节点跨节点直接读取 Decode 侧主机内存，消除百 GB 级副本冗余。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/24278"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261226-c1-99ef153b": {
+      "event_id": "evt-20261226-c1-99ef153b",
+      "canonical_title": "Kimi 发布 TorchSpec：推理与训练分离的投机解码训练框架",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "priority": "IMPORTANT",
+      "score": 9.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-26",
+      "last_active_date": "2026-12-26",
+      "summary": "Kimi 提出投机解码训练框架 TorchSpec，将 Target 推理与 Draft 模型训练解耦至独立弹性伸缩的 GPU 池并经有限内存流式传递隐状态，支撑 Kimi-K3 在 64K 长上下文下训练 EAGLE-3 与 DFlash2 等多款草稿模型。",
+      "key_facts": [
+        "Kimi-K3 草稿训练配方含约 30 万条、最长 64K tokens 样本；离线落盘隐状态达数十 TB 且 Target+Draft 同卡易 OOM。",
+        "采用分离式 GPU 池配有限内存流式存储，消除重型离线隐状态落盘并打破推理与训练的固定卡配比。",
+        "内置支持多轮迭代复用的离线重放模式，已支撑 Kimi-K3 发布 EAGLE-3 及 DFlash2 等多款草稿模型。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "64K 长上下文下 Target 模型权重与 Forward KL 训练态超出单卡显存，而离线缓存 Target 隐状态需数十 TB 存储且每轮换权重都要全量重算。",
+        "core_method": "将 Target 推理与 Draft 训练拆分为独立规模的 GPU 池，经由有限内存流式存储实时传递隐状态，并提供面向多轮调参的离线重放模式。",
+        "key_metrics": "支撑 Kimi-K3 约 30 万条、最高 64K 上下文样本的 EAGLE-3 与 DFlash2 等草稿模型训练。",
+        "open_source": "未公开代码仓库（论文提及已用于训练发布的 Kimi-K3 草稿模型）"
+      },
+      "l1_verdict": "一线大模型团队的一手投机解码 Infra 实战，把 PD 分离思想延伸至 Draft 训练侧消除数十 TB 隐状态 IO 与显存墙，自研 Speculative Decoding 管线团队必读（暂未开源代码）。",
+      "tech_tags": [
+        "Speculative Decoding",
+        "Distributed Training",
+        "Kimi-K3",
+        "EAGLE-3",
+        "Disaggregated Infra"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40677"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-26",
+          "badge": "NEW",
+          "headline": "Kimi 发布 TorchSpec：推理与训练分离的投机解码训练框架",
+          "summary": "Kimi 提出投机解码训练框架 TorchSpec，将 Target 推理与 Draft 模型训练解耦至独立弹性伸缩的 GPU 池并经有限内存流式传递隐状态，支撑 Kimi-K3 在 64K 长上下文下训练 EAGLE-3 与 DFlash2 等多款草稿模型。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40677"
+          ]
+        }
+      ],
+      "created_at": "2026-12-26T01:17:25.330461+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
+    "evt-20261222-b1-e5e32f97": {
+      "event_id": "evt-20261222-b1-e5e32f97",
+      "canonical_title": "prime-rl 修复 torch.compile 缓存导致的 HSDP 下 Muon 优化器副本漂移",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.9,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-22",
+      "last_active_date": "2026-12-26",
+      "summary": "prime-rl 修复 HSDP 多卡副本运行 Muon 优化器时的权重数值漂移。因 torch.compile 磁盘缓存忽略动态维度具体值，不同 GPU 复用不同 Triton 归约内核导致浮点舍入顺序不一致，现将范数计算移出编译区以保障副本完全一致。",
+      "key_facts": [
+        "多卡实测：单卡若残存小矩阵编译缓存，8 卡训练仅 9 步即有 10–19 个张量在副本间出现末位数值分歧。",
+        "根因在于编译缓存键仅记录动态维名称，首编尺寸提示决定了 Triton 归约树求和顺序与浮点舍入结果。",
+        "修复方案将 Newton-Schulz 前的范数计算移出 torch.compile，仅保留后续除法在编译图中执行。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "极具警示意义的分布式数值一致性根因排障，凡在 HSDP/FSDP2 下叠加 torch.compile 与无通信同步副本算子的训练栈均应排查跨卡缓存污染。",
+      "tech_tags": [
+        "RL 后训练",
+        "S3 流式恢复",
+        "Muon",
+        "MoE",
+        "Offload",
+        "prime-rl",
+        "HSDP",
+        "torch.compile",
+        "Triton"
+      ],
+      "source_urls": [
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev35"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-22",
+          "badge": "NEW",
+          "headline": "PrimeIntellect/prime-rl 发布 v0.13.0：支持 S3 流式加载与 Muon 全量 Offload",
+          "summary": "PrimeIntellect 发布 prime-rl v0.13.0，引入 S3 对象存储流式加载与断点续训、Muon 全量 Offload 及精简 MoE 通信，大幅缩短超大模型初始化与单步训练耗时，并包含多项默认配置破坏性变更。",
+          "urls": [
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0"
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "badge": "UPDATE",
+          "headline": "prime-rl 修复 torch.compile 缓存导致的 HSDP 下 Muon 优化器副本漂移",
+          "summary": "继 v0.13.0 引入 Muon 全量 Offload 后，v0.13.1.dev35 修复 torch.compile 磁盘缓存忽略动态维度具体值导致 HSDP 8 卡 Muon 副本数值漂移的根因缺陷。",
+          "urls": [
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev35"
+          ]
+        }
+      ],
+      "created_at": "2026-12-22T02:20:05.436525+00:00",
+      "updated_at": "2026-12-26T01:17:25.330461+00:00"
+    },
     "evt-20261225-a1-02aa3155": {
       "event_id": "evt-20261225-a1-02aa3155",
       "canonical_title": "TensorRT-LLM 加固 GVR V2 Top-K 解码与 DSA 稀疏注意力索引器内核",
@@ -6502,50 +7479,6 @@
           "summary": "OpenAI 发布安全专用模型 GPT-6.2 Cyber（支持 Daybreak Red 与 Bedrock），并放宽 GPT-6.3 Astra 等模型在红蓝队场景的拒答限制，强化无源码二进制漏洞挖掘与直接打补丁能力。",
           "urls": [
             "https://openai.com/index/introducing-gpt-6-2-cyber/"
-          ]
-        }
-      ],
-      "created_at": "2026-12-22T02:20:05.436525+00:00",
-      "updated_at": "2026-12-22T02:20:05.436525+00:00"
-    },
-    "evt-20261222-b1-e5e32f97": {
-      "event_id": "evt-20261222-b1-e5e32f97",
-      "canonical_title": "PrimeIntellect/prime-rl 发布 v0.13.0：支持 S3 流式加载与 Muon 全量 Offload",
-      "primary_l1": "L1-B",
-      "primary_l2": "B1",
-      "priority": "IMPORTANT",
-      "score": 8.9,
-      "status": "ACTIVE",
-      "latest_badge": "NEW",
-      "source_tier": "T2",
-      "first_seen_date": "2026-12-22",
-      "last_active_date": "2026-12-22",
-      "summary": "PrimeIntellect 发布 prime-rl v0.13.0，引入 S3 对象存储流式加载与断点续训、Muon 全量 Offload 及精简 MoE 通信，大幅缩短超大模型初始化与单步训练耗时，并包含多项默认配置破坏性变更。",
-      "key_facts": [
-        "Qwen3.5-397B 权重按 rank 流式加载从 2h26m 降至 88s，388 GiB DCP 断点从 S3 恢复由 26m17s 缩至 2m25s。",
-        "Muon 适配全量 Offload 后，6×8 H200 上 GLM-5.3 Flash 单步耗时 91.5s→43.5s；MoE 通信字节降约 34%。",
-        "Breaking Change：默认开启 max_staleness=16，vLLM 升至 0.35，SFT 不再默认预留推理 GPU。"
-      ],
-      "paper_deep_dive": null,
-      "l1_verdict": "直击超大 MoE 异步 RL 的加载、显存与 EP 通信三大瓶颈，升级前须核对 max_staleness 与 vLLM 0.35 兼容，共享节点及离线集群建议同步关注 v0.13.1.dev 修复。",
-      "tech_tags": [
-        "RL 后训练",
-        "S3 流式恢复",
-        "Muon",
-        "MoE",
-        "Offload"
-      ],
-      "source_urls": [
-        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0"
-      ],
-      "timeline": [
-        {
-          "date": "2026-12-22",
-          "badge": "NEW",
-          "headline": "PrimeIntellect/prime-rl 发布 v0.13.0：支持 S3 流式加载与 Muon 全量 Offload",
-          "summary": "PrimeIntellect 发布 prime-rl v0.13.0，引入 S3 对象存储流式加载与断点续训、Muon 全量 Offload 及精简 MoE 通信，大幅缩短超大模型初始化与单步训练耗时，并包含多项默认配置破坏性变更。",
-          "urls": [
-            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.0"
           ]
         }
       ],
@@ -10696,7 +11629,7 @@
       "primary_l2": "B2",
       "priority": "SELECTED",
       "score": 8.0,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10731,7 +11664,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-b1-48c77eb3": {
       "event_id": "evt-20261211-b1-48c77eb3",
@@ -10740,7 +11673,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.9,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10775,7 +11708,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-c1-a45f8512": {
       "event_id": "evt-20261211-c1-a45f8512",
@@ -10784,7 +11717,7 @@
       "primary_l2": "C1",
       "priority": "IMPORTANT",
       "score": 8.6,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10818,7 +11751,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-c1-b0ead1d3": {
       "event_id": "evt-20261211-c1-b0ead1d3",
@@ -10827,7 +11760,7 @@
       "primary_l2": "C1",
       "priority": "IMPORTANT",
       "score": 8.5,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10862,7 +11795,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-c1-b79b91d7": {
       "event_id": "evt-20261211-c1-b79b91d7",
@@ -10871,7 +11804,7 @@
       "primary_l2": "C1",
       "priority": "SELECTED",
       "score": 8.2,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10905,7 +11838,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-c2-75244d1c": {
       "event_id": "evt-20261211-c2-75244d1c",
@@ -10914,7 +11847,7 @@
       "primary_l2": "C2",
       "priority": "IMPORTANT",
       "score": 8.9,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -10954,7 +11887,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-c1-54181dd0": {
       "event_id": "evt-20261211-c1-54181dd0",
@@ -10963,7 +11896,7 @@
       "primary_l2": "C1",
       "priority": "IMPORTANT",
       "score": 9.1,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T2",
       "first_seen_date": "2026-12-11",
@@ -11003,7 +11936,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-a2-49c309fb": {
       "event_id": "evt-20261211-a2-49c309fb",
@@ -11012,7 +11945,7 @@
       "primary_l2": "A2",
       "priority": "IMPORTANT",
       "score": 8.8,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -11050,7 +11983,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-a1-a502cd67": {
       "event_id": "evt-20261211-a1-a502cd67",
@@ -11059,7 +11992,7 @@
       "primary_l2": "A1",
       "priority": "IMPORTANT",
       "score": 9.5,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -11095,7 +12028,7 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     },
     "evt-20261211-a1-3e8052c4": {
       "event_id": "evt-20261211-a1-3e8052c4",
@@ -11104,7 +12037,7 @@
       "primary_l2": "A1",
       "priority": "IMPORTANT",
       "score": 9.3,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-11",
@@ -11142,11 +12075,11 @@
         }
       ],
       "created_at": "2026-12-11T09:03:45.482290+00:00",
-      "updated_at": "2026-12-11T09:03:45.482290+00:00"
+      "updated_at": "2026-12-26T01:17:25.332301+00:00"
     }
   },
   "meta": {
-    "total_editions": 13,
-    "total_events": 143
+    "total_editions": 14,
+    "total_events": 154
   }
 }
