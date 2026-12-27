@@ -1,0 +1,788 @@
+{
+  "edition_date": "2026-12-27",
+  "created_at": "2026-12-27T01:11:05.055931+00:00",
+  "top3_takeaways": [
+    "Kimi 解码提速｜TRT-LLM 在 GB300 将单并发 Decode 步长压至 11.6ms。",
+    "高通 NPU 排雷｜NDGuard 复现 3 代 Hexagon 贪心解码漂移并给出单行修复。",
+    "RL 同步排雷｜verl 修复 Megatron 融合权重增量导出静默丢权缺陷。"
+  ],
+  "stats": {
+    "window_hours": 72,
+    "raw_fetched_count": 77,
+    "deep_read_prefetched": 9,
+    "fetch_error_count": 1,
+    "counts_by_l2": {
+      "A1": 8,
+      "A2": 16,
+      "A3": 13,
+      "B1": 26,
+      "B2": 2,
+      "C1": 3,
+      "C2": 9
+    },
+    "main_count": 12,
+    "p2_count": 21,
+    "archived_today_count": 11
+  },
+  "main_events": [
+    {
+      "event_id": "evt-20261227-a1-28322181",
+      "canonical_title": "TensorRT-LLM 为 Kimi K3.1 Pro MXFP4 新增 GB300 Helix Decode 调优目标，单请求解码步长降至 11.6 ms",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "TensorRT-LLM 为 Kimi K3.1 Pro MXFP4 新增 GB300 专属 Helix Decode 调优目标（TP1×CP8），并修复 MoE 非融合路径通信竞争。在 PD 分离解码场景下，单请求中位 Decode 步长从 20.5 ms 降至 11.6 ms。",
+      "key_facts": [
+        "GB300 Helix CP8（DFlash2 + FP8 索引）：1 并发 Decode 步长 20.5→11.6 ms，64 并发 75.7→73.1 ms。",
+        "投机采样接受长度保持稳定（3.40–3.47），复用已有 KDA/MoE 优化核与 Helix MLA 路径。",
+        "针对 >128 rows 的 MoE 非融合路径，修复共享专家 AllReduce 与路由专家间的通信竞争。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "Blackwell Ultra 上首个 Kimi K3.1 Pro MXFP4 深度解码实测突破，低并发单步延迟降约 43%，超大规模 MoE 的 PD 分离部署可重点参考。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "GB300",
+        "MXFP4",
+        "PD分离",
+        "MoE",
+        "Kimi K3.1"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/24181"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 为 Kimi K3.1 Pro MXFP4 新增 GB300 Helix Decode 调优目标，单请求解码步长降至 11.6 ms",
+          "summary": "TensorRT-LLM 为 Kimi K3.1 Pro MXFP4 新增 GB300 专属 Helix Decode 调优目标（TP1×CP8），并修复 MoE 非融合路径通信竞争。在 PD 分离解码场景下，单请求中位 Decode 步长从 20.5 ms 降至 11.6 ms。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/24181"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-c2-70561866",
+      "canonical_title": "NDGuard：端侧 NPU 大模型贪心解码非确定性缺陷定位与修复",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "揭示高通 Hexagon NPU 在升温与长输入下的 Greedy Decoding 静默漂移缺陷，定位 llama.cpp 中 HMX 矩阵乘与多 HVX 线程交接竞态并给出单行修复，同时开源兼容闭源运行时的代理检测工具 NDGuard。",
+      "key_facts": [
+        "骁龙 8 Elite 上 llama.cpp 连续 10 次相同 GSM8K 评测波动达 13%–63%（近半坍塌为 @ token），8 Gen 3 静默波动达 64%–67%。",
+        "跨 3 代高通 NPU 及 llama.cpp、Genie、LiteRT-LM 复现（日常 Agent 约 1/40 回复漂移），其余厂商 NPU 与 CPU/GPU 均确定。",
+        "单行修复消除 llama.cpp 竞态并稳定恢复 72% 精度，典型 Prompt 延迟增加 6%–10%（长输入最高 20%）。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "端侧 Agent 依赖 Greedy Decoding 的确定性支撑日志回放与评测对比，但高通 Hexagon NPU 在连续长 Prompt 升温或进程共享场景下会静默产生不同输出且不报错。",
+        "core_method": "通过受控消融定位 llama.cpp 中 HMX 矩阵乘与多 HVX 线程交接时的时序竞态并提出单行代码修复；针对无法改源码的闭源运行时（Genie、LiteRT-LM），构建基于芯片温度的风险预测模型与即插即用检测代理 NDGuard。",
+        "key_metrics": "Snapdragon 8 Elite 默认 GSM8K 十次重跑精度 13%–63%（近半坍塌为 @ token），修复后稳定恢复 72%，典型延迟开销 6%–10%（长 Prompt 最高 20%）；8 Gen 3 波动 64%–67%；8 Gen 3 与 Elite 日常 Agent 约 1/40 回复发生漂移。",
+        "open_source": "已开源检测代理与相关工具：https://github.com/Shub-amG-upta/ndguard（论文针对 llama.cpp Hexagon 后端提出单行修复）。"
+      },
+      "l1_verdict": "高优先级端侧推理静默缺陷预警：凡在高通 Hexagon NPU 上部署多轮长上下文 Agent 的团队，应接入 NDGuard 监测温度敏感漂移或合入 llama.cpp 竞态修复，并评估 6%–10% 的常规延迟开销。",
+      "tech_tags": [
+        "Edge NPU",
+        "Inference Determinism",
+        "llama.cpp",
+        "Greedy Decoding",
+        "On-device Agent"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40881",
+        "https://github.com/Shub-amG-upta/ndguard"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "NDGuard：端侧 NPU 大模型贪心解码非确定性缺陷定位与修复",
+          "summary": "揭示高通 Hexagon NPU 在升温与长输入下的 Greedy Decoding 静默漂移缺陷，定位 llama.cpp 中 HMX 矩阵乘与多 HVX 线程交接竞态并给出单行修复，同时开源兼容闭源运行时的代理检测工具 NDGuard。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40881",
+            "https://github.com/Shub-amG-upta/ndguard"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-b1-d6ab8746",
+      "canonical_title": "verl 修复 Megatron 融合权重增量同步静默丢权缺陷",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "verl 修复了 Megatron 增量权重导出中融合投影层静默丢失同步的高危缺陷。通过按转换依赖对参数分组并保留元素级传输稀疏性，解决了 MLA 与 DSA 场景下 Rollout 端权重陈旧却无任何报错的问题。",
+      "key_facts": [
+        "根因：MindSpeed-Bridge 多对一融合映射会暂存首个参数，导致增量导出漏传。",
+        "影响范围：覆盖 kv_b_proj（DSA 吸收）与 q_b_proj（MLA 拆分）权重。",
+        "修复后在保持稀疏传输效率的同时，彻底消除 Rollout 权重静默陈旧风险。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "高危静默正确性修复，使用 Megatron 配合 MindSpeed-Bridge 增量同步训练 MLA/DSA 模型时建议优先合入。",
+      "tech_tags": [
+        "verl",
+        "Megatron-LM",
+        "MindSpeed-Bridge",
+        "Delta Export",
+        "MLA",
+        "DSA"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9256"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "verl 修复 Megatron 融合权重增量同步静默丢权缺陷",
+          "summary": "verl 修复了 Megatron 增量权重导出中融合投影层静默丢失同步的高危缺陷。通过按转换依赖对参数分组并保留元素级传输稀疏性，解决了 MLA 与 DSA 场景下 Rollout 端权重陈旧却无任何报错的问题。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9256"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-a1-18a3c5fd",
+      "canonical_title": "SGLang 限制高并发 VLM 服务显存动态膨胀，阻断长稳运行逼近 OOM 风险",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "SGLang 修复高并发多轮 VLM 推理下的显存持续膨胀问题，定位并限制 ViT 变长批处理引发的 PyTorch 缓存分配器碎片及 cuda_ipc 接收端无界重建开销，防止长稳运行逼近 OOM。",
+      "key_facts": [
+        "96 并发 1080p 多轮实测（96G 卡）：cuda_ipc 路径显存激增 +9.29 GiB，仅余 23.7 MiB。",
+        "变长图像 ViT 批处理触发缓存分配器不可合并分段，将 1.95 GiB 峰值激活放大为 +6.17 GiB 永久预留。",
+        "cuda_ipc 路径此前缺失接收端显存预算控制（仅 cuda_vmm 生效），额外产生 +3.0 GiB 活跃显存占用。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "高质量生产级 VRAM 病灶归因修复，堵住变长 ViT 碎片与 cuda_ipc 预算遗漏两大通用陷阱，VLM 高并发线上集群建议跟进合入。",
+      "tech_tags": [
+        "SGLang",
+        "VLM",
+        "显存优化",
+        "OOM防护",
+        "cuda_ipc"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/pull/61148"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "SGLang 限制高并发 VLM 服务显存动态膨胀，阻断长稳运行逼近 OOM 风险",
+          "summary": "SGLang 修复高并发多轮 VLM 推理下的显存持续膨胀问题，定位并限制 ViT 变长批处理引发的 PyTorch 缓存分配器碎片及 cuda_ipc 接收端无界重建开销，防止长稳运行逼近 OOM。",
+          "urls": [
+            "https://github.com/sgl-project/sglang/pull/61148"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-c2-22afba37",
+      "canonical_title": "PlateauTree：面向昇腾 NPU 静态图的 Tile 对齐草稿树投机采样",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "华为团队在 vllm-ascend（Model Runner V2）推出免训练无损草稿树引擎 PlateauTree，零调度器改动解决静态图 Tile 悬崖与混合状态显存膨胀，显著降低 HBM 占用并提升端到端吞吐。",
+      "key_facts": [
+        "对齐 MatMulV3 Tile 平台设计置信度门控 Comb 树，结合只读 Split-KV 与单次 KV 提交消除无效拒绝分支写入。",
+        "将 Gated DeltaNet（GDN）不规则树验证完全置于片上 Unified Buffer，相比状态快照削减高达 63.8x HBM 占用。",
+        "Ascend 950DT 上较同期 RecoverSSM-Tree 快 1.16x–1.31x；较强线性投机基线，Muse Glimmer 1.5 30B 吞吐再提速最高 +15.7%（c=16 为 +14.9%），75%-GDN Qwen3.8-27B 提升达 +6.0%。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "静态图加速器（Ascend NPU）运行混合注意力与细粒度 MoE 模型的树状 Speculative Decoding 时，面临矩阵乘 Tile 悬崖、MoE 专家扇出激增（约 2.3x）、静态 Paged KV 写回冲突，以及 GDN 状态快照占用高达 72 GB HBM（B=64）等瓶颈。",
+        "core_method": "在 vllm-ascend（Model Runner V2）内实现免训练、无损的 PlateauTree 运行时且不改 vLLM 调度器：将树预算对齐硬件 Tile 平台（置信度门控 Comb 树），以只读 Split-KV 与单次 KV 提交消除拒绝分支写入，在片上 Unified Buffer 完成不规则 GDN 树验证，并将动态 Markov 树构建融合为单个 Triton Kernel。",
+        "key_metrics": "Ascend 950DT 实测：GDN 重放 HBM 占用较状态快照削减达 63.8x，较 RecoverSSM-Tree 快 1.16x–1.31x；在强线性投机基线上，Muse Glimmer 1.5 30B（c=1–16）端到端吞吐提升高达 +15.7%（c=16 为 +14.9%），75%-GDN Qwen3.8-27B 提升高达 +6.0%。",
+        "open_source": "物料未提供独立开源仓库链接（基于 vllm-ascend Model Runner V2 实现）。"
+      },
+      "l1_verdict": "静态图 NPU 跑混合注意力（GDN）+ MoE 投机采样的标杆级系统设计，Tile 对齐与片上状态回滚值得异构推理栈借鉴，但实测绑定 Ascend 950DT 且尚未披露独立开源仓库。",
+      "tech_tags": [
+        "Speculative Decoding",
+        "Ascend NPU",
+        "vllm-ascend",
+        "Gated DeltaNet",
+        "MoE"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.40521"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "PICK",
+          "headline": "PlateauTree：面向昇腾 NPU 静态图的 Tile 对齐草稿树投机采样",
+          "summary": "华为团队在 vllm-ascend（Model Runner V2）推出免训练无损草稿树引擎 PlateauTree，零调度器改动解决静态图 Tile 悬崖与混合状态显存膨胀，显著降低 HBM 占用并提升端到端吞吐。",
+          "urls": [
+            "https://arxiv.org/abs/2612.40521"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261225-b2-1b4d7f70",
+      "canonical_title": "SGLang 为在途多模态特征引入 /dev/shm 显式内存预算上限，高并发压测峰值降超 60%",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "IMPORTANT",
+      "score": 8.7,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-25",
+      "last_active_date": "2026-12-27",
+      "summary": "SGLang 新增多模态在途特征的 /dev/shm 显式内存预算控制（--mm-feature-shm-budget-mb），在 B300 与 RTX 5090 高并发 VLM 压测中将共享内存峰值压低超 60% 且零 OOM。",
+      "key_facts": [
+        "DeepSeek-V4.1-Flash（4×B300，c128）：设 4096 MiB 预算后 /dev/shm 增量峰值 11.37→3.63 GiB。",
+        "Qwen3-VL-8B（RTX 5090，c16）：设 256 MiB 预算后 /dev/shm 峰值 660→248 MiB，0 错误与残留分段。",
+        "默认预算为 /dev/shm 一半；当 /dev/shm < 1 GiB（如 Docker 默认 64 MiB）时自动回退原逻辑。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "与 PR #61148 的 GPU 显存治理互补，守住多轮多图高并发主机侧 /dev/shm 防线；容器部署需挂载 ≥1 GiB 的 /dev/shm 才能激活预算保护。",
+      "tech_tags": [
+        "SGLang",
+        "DeepSeek-V4.1",
+        "Multimodal",
+        "Preprocess Cache",
+        "CUDA IPC",
+        "多模态",
+        "共享内存",
+        "B300"
+      ],
+      "source_urls": [
+        "https://github.com/sgl-project/sglang/pull/58559",
+        "https://github.com/sgl-project/sglang/pull/58572"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-25",
+          "badge": "NEW",
+          "headline": "SGLang 为 DeepSeek-V4.1 接入多模态预处理缓存，CUA 场景吞吐提升 1.56x",
+          "summary": "SGLang 为 DeepSeek-V4.1 启用多模态预处理缓存，Agent 重发历史截图时跳过重复解码与图像分块，CPU 端经 /dev/shm 零拷贝共享并在 GPU 端按需解包，长程 CUA 任务吞吐提升 1.56x、TTFT P90 降低 46.5%。",
+          "urls": [
+            "https://github.com/sgl-project/sglang/pull/58559"
+          ]
+        },
+        {
+          "date": "2026-12-27",
+          "badge": "UPDATE",
+          "headline": "SGLang 为在途多模态特征引入 /dev/shm 显式内存预算上限，高并发压测峰值降超 60%",
+          "summary": "配套 PR #58559 补齐多模态 /dev/shm 在途特征显式内存预算上限，高并发压测共享内存峰值降超 60%。",
+          "urls": [
+            "https://github.com/sgl-project/sglang/pull/58572"
+          ]
+        }
+      ],
+      "created_at": "2026-12-25T01:14:45.861767+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-b1-5c313ac1",
+      "canonical_title": "verl 在 32 卡 Ascend 950DT 跑通 MiniMax M3.1-Flash 多模态 GRPO",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "verl 打通基于 VeOmni 训练后端与 vLLM Ascend Rollout 的 MiniMax M3 VL 多模态 GRPO 全流程，并在 32 卡 Ascend 950DT 集群完成 128 专家 MoE 模型的连续端到端验证。",
+      "key_facts": [
+        "实测规模：4×8 Ascend 950DT（144G HBM），连续稳定运行 79 步 GRPO。",
+        "关键机制：集成 R3 路由重放与 VeOmni 原生 SwapAdamW 优化器 CPU Offload。",
+        "局限：当前采用全量权重同步（依赖上游导出钩子），暂未开启增量或分片权重导出。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "国产算力上百专家多模态 MoE GRPO 的扎实端到端验证，落地时需留意当前仍为全量权重同步、通信开销高于增量导出。",
+      "tech_tags": [
+        "verl",
+        "VeOmni",
+        "GRPO",
+        "MoE",
+        "MiniMax-M3",
+        "Ascend",
+        "vLLM-Ascend"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9324"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "verl 在 32 卡 Ascend 950DT 跑通 MiniMax M3.1-Flash 多模态 GRPO",
+          "summary": "verl 打通基于 VeOmni 训练后端与 vLLM Ascend Rollout 的 MiniMax M3 VL 多模态 GRPO 全流程，并在 32 卡 Ascend 950DT 集群完成 128 专家 MoE 模型的连续端到端验证。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9324"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-b2-742ff06d",
+      "canonical_title": "vllm-ascend 修复 MXFP8 权重重载缺陷并新增 Qwen3.5 HCCL/NPU IPC 测试",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "vllm-ascend 修复 MXFP8 权重重载后未重置后处理标记、导致新权重滞留 checkpoint 布局的缺陷，支持未打包 FP8 张量沿原缓冲区按字节 HCCL 广播，并补齐 Qwen3.5 HCCL 与 NPU IPC 端到端测试。",
+      "key_facts": [
+        "对齐 vLLM 权重重载重置机制，重载复制前校验缓存 NPU 权重物理格式，并在手动恢复时裁剪奇数 scale group 填充。",
+        "未打包 FP8 张量在 HCCL broadcast 阶段直接复用原缓冲区按字节传输，保持 dtype 与内存地址不变（规约路径未改）。",
+        "支持 Qwen3.5 配置 MXFP8 量化模块并补齐 HCCL 与 NPU IPC 端到端测试；跨机传输校验拆分至后续关联草案。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直接打通昇腾 NPU 上 MXFP8 在线热重载与 FP8 HCCL 原址广播，对 RL 权重同步和多卡低精度推理稳定性价值明确，跨机校验待后续合入。",
+      "tech_tags": [
+        "Ascend",
+        "vllm-ascend",
+        "MXFP8",
+        "FP8",
+        "HCCL",
+        "NPU IPC",
+        "Qwen3.5"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/22941"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "vllm-ascend 修复 MXFP8 权重重载缺陷并新增 Qwen3.5 HCCL/NPU IPC 测试",
+          "summary": "vllm-ascend 修复 MXFP8 权重重载后未重置后处理标记、导致新权重滞留 checkpoint 布局的缺陷，支持未打包 FP8 张量沿原缓冲区按字节 HCCL 广播，并补齐 Qwen3.5 HCCL 与 NPU IPC 端到端测试。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/22941"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-c2-e759fd9e",
+      "canonical_title": "Good Readers Can Be Poor Writers：循环语言模型中的 KV Cache 读写耦合与复用",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "priority": "SELECTED",
+      "score": 7.8,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T2",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "揭示 Looped Transformer 中 KV Cache 读写通过隐藏状态耦合的评测陷阱，在 vLLM 实现按前缀等价类建键复用与只读终端复用（RTR-RO），大幅压缩 8K 服务耗时与多轮 Prefill 显存。",
+      "key_facts": [
+        "Ouro-1.4B（1,280 题 MMLU-Pro）显示半 KV 策略 1133 借用原生缓存领先 1222 4.4 分，改用自建缓存后反落后 8.0 分。",
+        "推导线性 Prefill 关键路径与 2R-3 个前缀等价类，在 vLLM 按类建键防止静默损坏并使 8K/8-token 服务耗时减半（256-token 为 1.04x）。",
+        "只读终端复用（RTR-RO）跨深度共享单份训练深度前缀，实现 2.97x Prefill 加速并将 12-pass 显存从 72 GiB 降至 24 GiB。"
+      ],
+      "paper_deep_dive": {
+        "pain_point": "Looped Transformer 每 token 循环执行 R 次共享层并写入 KV Cache，即使某次 pass 的 KV 被丢弃，其改变的隐藏状态仍会重塑后续 pass 的 KV 写入；直接复用原生前缀评测会导致策略排名反转及 vLLM 缓存静默污染。",
+        "core_method": "分离前缀写入者与读取者视角并追踪读取依赖，证明 2^R-R-1 种双槽策略对应 2R-3 个前缀等价类及线性 Prefill 关键路径；在 vLLM 中按等价类索引前缀避免静默损坏，并提出只读终端复用（RTR-RO）跨深度共享单份训练深度前缀。",
+        "key_metrics": "Ouro-1.4B（1,280 题 MMLU-Pro）上策略 1133 借用原生缓存领先 4.4 分、自建缓存反落后 8.0 分；vLLM 按类建键使 8K 上下文 8-token 回复服务耗时减半（256-token 为 1.04x）；RTR-RO 实现 2.97x Prefill 加速，12-pass 显存由 72 GiB 降至 24 GiB。",
+        "open_source": "已开源代码：https://github.com/ElementQi/looped-kv（含 vLLM 适配实现）。"
+      },
+      "l1_verdict": "探索测试时循环深度推理（如 Ouro）的团队必看：既有 KV Cache 读写耦合的静默污染排坑，也提供可直接复用的 vLLM 等价类前缀缓存开源实现，仅受限于架构适用面较窄。",
+      "tech_tags": [
+        "KV Cache",
+        "Looped Transformer",
+        "vLLM",
+        "Prefill Optimization",
+        "Prefix Caching"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2612.41143",
+        "https://github.com/ElementQi/looped-kv"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "PICK",
+          "headline": "Good Readers Can Be Poor Writers：循环语言模型中的 KV Cache 读写耦合与复用",
+          "summary": "揭示 Looped Transformer 中 KV Cache 读写通过隐藏状态耦合的评测陷阱，在 vLLM 实现按前缀等价类建键复用与只读终端复用（RTR-RO），大幅压缩 8K 服务耗时与多轮 Prefill 显存。",
+          "urls": [
+            "https://arxiv.org/abs/2612.41143",
+            "https://github.com/ElementQi/looped-kv"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-a2-d01cc187",
+      "canonical_title": "llama.cpp Vulkan 后端优化 UMA 内存回退策略，RTX Spark Decode 提速近 30%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.7,
+      "status": "ACTIVE",
+      "latest_badge": "PICK",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "llama.cpp 优化 Vulkan 后端在统一内存架构（UMA）设备上的内存分配策略，显存耗尽时回退至无主机一致性开销的 GPU 专用系统内存，在 RTX Spark 上 Decode 吞吐提升近 30%。",
+      "key_facts": [
+        "此前 UMA 设备默认偏好 HOST_COHERENT 导致 N1X 等平台带宽受限，现仅 CPU/GPU 共享缓冲区保留该属性。",
+        "RTX Spark 仅 3.99 GiB 专用显存，耗尽时精确匹配回退至无 HOST_VISIBLE/HOST_COHERENT 标志的系统内存。",
+        "Qwen3.8-27B Q4_K_M 实测：RTX Spark 上 pp512 提升 11.72%，tg64 提升 29.71%。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "零算法损耗消除 UMA/小显存设备多余缓存一致性开销，Decode 实测提速 29.71%，端侧 Vulkan 部署性价比极高。",
+      "tech_tags": [
+        "llama.cpp",
+        "Vulkan",
+        "UMA",
+        "RTX Spark",
+        "端侧推理"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/pull/35049"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "PICK",
+          "headline": "llama.cpp Vulkan 后端优化 UMA 内存回退策略，RTX Spark Decode 提速近 30%",
+          "summary": "llama.cpp 优化 Vulkan 后端在统一内存架构（UMA）设备上的内存分配策略，显存耗尽时回退至无主机一致性开销的 GPU 专用系统内存，在 RTX Spark 上 Decode 吞吐提升近 30%。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/pull/35049"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-a1-6e4a436d",
+      "canonical_title": "vLLM 为 ZMQ KV Events 新增状态快照端点，支持路由重启后无损追平缓存视图",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "vLLM 为 ZMQ KV Event 发布器新增可选状态快照端点，支持晚启动或重启的 KV Cache 感知路由（如 llm-d-router）拉取各 DP Rank 全量缓存并衔接实时事件流。",
+      "key_facts": [
+        "默认关闭；开启后每个事件批次末尾追加 publisher_id 字段，严格校验字段数的下游解码器需先同步升级。",
+        "各 DP Rank 独立提供包含缓存重建事件与最新序列号的全量快照，内存受 snapshot_max_blocks 上限控制。",
+        "独立记录线程构建快照时与主引擎共享 GIL，生成期间会短暂拖慢推理引擎吞吐。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "补齐分布式 KV Cache 路由容灾与扩缩容的冷启动状态对齐；开启前须先升级下游解码器并评估快照生成时的 GIL 抖动。",
+      "tech_tags": [
+        "vLLM",
+        "KV Cache",
+        "ZMQ",
+        "分布式路由",
+        "llm-d"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/pull/57789"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "vLLM 为 ZMQ KV Events 新增状态快照端点，支持路由重启后无损追平缓存视图",
+          "summary": "vLLM 为 ZMQ KV Event 发布器新增可选状态快照端点，支持晚启动或重启的 KV Cache 感知路由（如 llm-d-router）拉取各 DP Rank 全量缓存并衔接实时事件流。",
+          "urls": [
+            "https://github.com/vllm-project/vllm/pull/57789"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    },
+    {
+      "event_id": "evt-20261227-b1-67af8c2c",
+      "canonical_title": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.5,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-27",
+      "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
+      "key_facts": [
+        "并行增强：为 VeOmni 引擎扩展 DSA Context Parallel 与 Engram ExtraParallel 支持。",
+        "多模态链路：接入 DeepSeek-V4.1 图像/文本处理器与连续 Token 构建流程。",
+        "配套支持按模型家族配置 QAT 算子，并提供 Ascend 950 训练脚本。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "及时补齐 DeepSeek-V4.1 多模态 SFT、DSA/Engram 并行原语与 Ascend 950 QAT 入口，但 PR 未披露收敛与吞吐实测数据。",
+      "tech_tags": [
+        "verl",
+        "VeOmni",
+        "DeepSeek-V4.1",
+        "Context Parallel",
+        "QAT",
+        "Ascend"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9450"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
+          "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9450"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+    }
+  ],
+  "backup_items": [
+    {
+      "title": "llama.cpp Vulkan 合并 Gated Delta Net 子组归约，KDA Prefill 耗时降 41%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 7.4,
+      "published_at": "2026-12-26T18:55:49+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+      "one_liner": "Vulkan 合并 GDN 子组归约，RTX 5090 KDA Prefill 耗时降 40%–41%。"
+    },
+    {
+      "title": "Megatron-LM 打通 FP16 优化器动量与分块状态 Offload",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 7.3,
+      "published_at": "2026-12-26T16:17:13+00:00",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/10874",
+      "one_liner": "dev 分支打通 FP16 缩放动量与分块 Offload，缺吞吐基准。"
+    },
+    {
+      "title": "verl 新增基于 RL-Kernel 的 AMD MI308X 零偏差 DeepSeek-V4-Flash GRPO 方案",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 7.2,
+      "published_at": "2026-12-24T03:40:15+00:00",
+      "url": "https://github.com/verl-project/verl/pull/9461",
+      "one_liner": "基于 RL-Kernel 在 2×8 MI308X 实现 DeepSeek-V4-Flash 零偏差 GRPO。"
+    },
+    {
+      "title": "Godwit：单次生成过程中动态释放模型权重以换取 KV Cache 容量",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "score": 7.2,
+      "published_at": "2026-12-24T02:15:27+00:00",
+      "url": "https://arxiv.org/abs/2612.40182",
+      "one_liner": "生成期动态释放嵌套权重换 KV 显存，理论延长 36,864 tokens。"
+    },
+    {
+      "title": "SGLang 优化 AMD gfx950 架构 DSA 融合 Indexer 与 Top-K 算子",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "score": 7.1,
+      "published_at": "2026-12-27T00:21:17+00:00",
+      "url": "https://github.com/sgl-project/sglang/pull/47276",
+      "one_liner": "针对 ROCm 10 寄存器溢出回退优化 gfx950 DSA 融合算子。"
+    },
+    {
+      "title": "llama.cpp 新增 GLM-5.4 文本推理与 GGUF 转换支持",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 7.1,
+      "published_at": "2026-12-24T11:38:59+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35707",
+      "one_liner": "继 vLLM 后落地 GLM-5.4 循环解码 BF16 文本推理与 GGUF 转换。"
+    },
+    {
+      "title": "OpenCL 修复高通 Adreno 830 上 Q6_K Tiled GEMM 越界崩溃问题",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 7.0,
+      "published_at": "2026-12-24T04:20:49+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/31485",
+      "one_liner": "修复骁龙 8 Elite 上 OpenCL Q6_K 分块 GEMM 工作组越界崩溃。"
+    },
+    {
+      "title": "verl 修复 Score Centering 下参考策略 KL 惩罚的对数概率偏移缺陷",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 7.0,
+      "published_at": "2026-12-25T02:04:22+00:00",
+      "url": "https://github.com/verl-project/verl/pull/9364",
+      "one_liner": "修复 Score Centering 下同策略误生虚假 KL 惩罚的偏移缺陷。"
+    },
+    {
+      "title": "Measure, Then Decide：单卡 9B–12B 小参数 VLM 读图测量与规则代码解耦",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "score": 6.9,
+      "published_at": "2026-12-24T07:34:32+00:00",
+      "url": "https://arxiv.org/abs/2612.40490",
+      "one_liner": "9B–12B VLM 读图与规则解耦，单模型 F1 达 .78–.83（集成 .85）。"
+    },
+    {
+      "title": "SGLang 支持有界纯 top-p 采样掩码并对齐 PD 分离架构下 Prefill 行索引",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "score": 6.9,
+      "published_at": "2026-12-26T02:09:12+00:00",
+      "url": "https://github.com/sgl-project/sglang/pull/53405",
+      "one_liner": "支持有界纯 top-p 采样掩码并对齐 PD 分离 Prefill 行索引。"
+    },
+    {
+      "title": "verl 支持基于 CUDA 外部 Mooncake Store 的 vLLM KV Cache 卸载",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 6.8,
+      "published_at": "2026-12-25T07:28:06+00:00",
+      "url": "https://github.com/verl-project/verl/pull/8828",
+      "one_liner": "续 Mooncake 池（#8645），支持连外部 CUDA Store 卸载 KV Cache。"
+    },
+    {
+      "title": "OpenCL 修复程序缓存热命中失效与冗余 FlashAttention 编译，消除 1.13s 启动卡顿",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.8,
+      "published_at": "2026-12-24T04:21:35+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35699",
+      "one_liner": "修复 OpenCL 程序缓存热命中失效，消除 1.13s 启动 OOM 重试。"
+    },
+    {
+      "title": "GLUQuant：利用专家激活几何特性实现 2-Bit 扩散 MoE 量化",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "score": 6.7,
+      "published_at": "2026-12-24T05:02:20+00:00",
+      "url": "https://arxiv.org/abs/2612.40315",
+      "one_liner": "按 GLU 专家正交子空间做 2-Bit 扩散 MoE 量化，缺精度实测。"
+    },
+    {
+      "title": "From Flags to Fixes：Verifier 反馈粒度对 LLM Agent 数值纠错的影响",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "score": 6.7,
+      "published_at": "2026-12-24T07:48:44+00:00",
+      "url": "https://arxiv.org/abs/2612.40515",
+      "one_liner": "Verifier 返计算值+诊断纠错 35/35，文字建议 0/35（小样本）。"
+    },
+    {
+      "title": "SYCL 后端完成稠密模型在线反量化 XMX 适配（4/4）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.6,
+      "published_at": "2026-12-26T00:52:53+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32750",
+      "one_liner": "SYCL 后端补齐稠密模型在线反量化 XMX，与 oneDNN 对比待定。"
+    },
+    {
+      "title": "TensorRT-LLM 要求 VisualGen DeCo-Attention 强制传入逐模态采样标签（Breaking Change）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "score": 6.5,
+      "published_at": "2026-12-24T00:11:38+00:00",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24180",
+      "one_liner": "VisualGen DeCo-Attention 强制传逐模态标签（接口破坏变更）。"
+    },
+    {
+      "title": "ggml-cpu 实现 ARM NEON 与 SVE 间 Q4_K 点积比特级精度对齐",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.4,
+      "published_at": "2026-12-24T19:43:33+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33543",
+      "one_liner": "ggml-cpu 用显式 FMA 实现 ARM NEON/SVE Q4_K 比特级对齐。"
+    },
+    {
+      "title": "SubCubic-LLM：基于类 Strassen 亚立方矩阵乘的大模型训练与推理系统",
+      "primary_l1": "L1-C",
+      "primary_l2": "C2",
+      "score": 6.3,
+      "published_at": "2026-12-24T04:21:23+00:00",
+      "url": "https://arxiv.org/abs/2612.40290",
+      "one_liner": "类 Strassen 亚立方矩阵乘训练/推理系统，摘要截断缺基准。"
+    },
+    {
+      "title": "llama.cpp SYCL 集中适配 Intel 新核显 XMX ESIMD 与 Xe2 DPAS 指令（b13721/b13724）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.2,
+      "published_at": "2026-12-26T23:39:22+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13724",
+      "one_liner": "SYCL 适配 Intel 新核显 XMX ESIMD 与 Xe2 DPAS，暂缺基准。"
+    },
+    {
+      "title": "OpenCL 为高通 Adreno X2-90 新增 GMEM 加速 3D 卷积内核",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.0,
+      "published_at": "2026-12-25T05:09:36+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/32269",
+      "one_liner": "OpenCL 为 Adreno X2-90 新增 GMEM 加速 3D 卷积内核，缺数据。"
+    },
+    {
+      "title": "Claude Code v2.1.358 发布：优化 Windows Git Bash 复合删除命令的 Auto Mode 校验",
+      "primary_l1": "L1-A",
+      "primary_l2": "A3",
+      "score": 5.8,
+      "published_at": "2026-12-24T03:55:01+00:00",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "one_liner": "优化 Windows Git Bash 复合删除命令 Auto Mode 安全校验。"
+    }
+  ],
+  "proposals": []
+}

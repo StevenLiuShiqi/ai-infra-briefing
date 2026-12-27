@@ -123,33 +123,37 @@
     },
     {
       "event_id": "evt-20261225-b2-1b4d7f70",
-      "canonical_title": "SGLang 为 DeepSeek-V4.1 接入多模态预处理缓存，CUA 场景吞吐提升 1.56x",
+      "canonical_title": "SGLang 为在途多模态特征引入 /dev/shm 显式内存预算上限，高并发压测峰值降超 60%",
       "primary_l1": "L1-B",
       "primary_l2": "B2",
       "priority": "IMPORTANT",
       "score": 8.7,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-25",
-      "last_active_date": "2026-12-25",
-      "summary": "SGLang 为 DeepSeek-V4.1 启用多模态预处理缓存，Agent 重发历史截图时跳过重复解码与图像分块，CPU 端经 /dev/shm 零拷贝共享并在 GPU 端按需解包，长程 CUA 任务吞吐提升 1.56x、TTFT P90 降低 46.5%。",
+      "last_active_date": "2026-12-27",
+      "summary": "SGLang 新增多模态在途特征的 /dev/shm 显式内存预算控制（--mm-feature-shm-budget-mb），在 B300 与 RTX 5090 高并发 VLM 压测中将共享内存峰值压低超 60% 且零 OOM。",
       "key_facts": [
-        "4xB300 实测：200 步 CUA 吞吐升 1.56x（1.599 req/s），TTFT P90 降 46.5% 至 3.29s。",
-        "单张 1708x961 截图以 4.7 MiB uint8 缓存，仅送入 ViT 时经 256 项 BF16 查找表在 GPU 无损解包。",
-        "0% 命中无退化：RTX 5090 使用 cuda_ipc 时 TTFT P50 降至 314ms，Tokenizer 内存峰值从 6.6 GiB 降至 1.7 GiB。"
+        "DeepSeek-V4.1-Flash（4×B300，c128）：设 4096 MiB 预算后 /dev/shm 增量峰值 11.37→3.63 GiB。",
+        "Qwen3-VL-8B（RTX 5090，c16）：设 256 MiB 预算后 /dev/shm 峰值 660→248 MiB，0 错误与残留分段。",
+        "默认预算为 /dev/shm 一半；当 /dev/shm < 1 GiB（如 Docker 默认 64 MiB）时自动回退原逻辑。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "本部门今日唯一具备跨代实测基线（4xB300 与 RTX 5090）的高价值改动，多模态 CUA Agent 场景可直接评估启用，零命中下亦无延迟回退。",
+      "l1_verdict": "与 PR #61148 的 GPU 显存治理互补，守住多轮多图高并发主机侧 /dev/shm 防线；容器部署需挂载 ≥1 GiB 的 /dev/shm 才能激活预算保护。",
       "tech_tags": [
         "SGLang",
         "DeepSeek-V4.1",
         "Multimodal",
         "Preprocess Cache",
-        "CUDA IPC"
+        "CUDA IPC",
+        "多模态",
+        "共享内存",
+        "B300"
       ],
       "source_urls": [
-        "https://github.com/sgl-project/sglang/pull/58559"
+        "https://github.com/sgl-project/sglang/pull/58559",
+        "https://github.com/sgl-project/sglang/pull/58572"
       ],
       "timeline": [
         {
@@ -160,10 +164,19 @@
           "urls": [
             "https://github.com/sgl-project/sglang/pull/58559"
           ]
+        },
+        {
+          "date": "2026-12-27",
+          "badge": "UPDATE",
+          "headline": "SGLang 为在途多模态特征引入 /dev/shm 显式内存预算上限，高并发压测峰值降超 60%",
+          "summary": "配套 PR #58559 补齐多模态 /dev/shm 在途特征显式内存预算上限，高并发压测共享内存峰值降超 60%。",
+          "urls": [
+            "https://github.com/sgl-project/sglang/pull/58572"
+          ]
         }
       ],
       "created_at": "2026-12-25T01:14:45.861767+00:00",
-      "updated_at": "2026-12-25T01:14:45.861767+00:00"
+      "updated_at": "2026-12-27T01:11:05.055931+00:00"
     },
     {
       "event_id": "evt-20261225-c2-7723ffdc",
