@@ -1,0 +1,671 @@
+{
+  "edition_date": "2026-12-28",
+  "created_at": "2026-12-28T01:12:35.339061+00:00",
+  "top3_takeaways": [
+    "TorchTitan RL｜DP>1 独立读线程让 56 卡 GB300 生成吞吐增 61%。",
+    "vLLM 并行组重构｜统一按层 TP/PCP/DCP 配置，ShardQ 改为默认开启。",
+    "TRT-LLM 高危修复｜恢复 PD 分离多模态抢占并修复 M-RoPE 越界写。"
+  ],
+  "stats": {
+    "window_hours": 72,
+    "raw_fetched_count": 58,
+    "deep_read_prefetched": 1,
+    "fetch_error_count": 7,
+    "counts_by_l2": {
+      "A1": 4,
+      "A2": 16,
+      "A3": 11,
+      "B1": 23,
+      "B2": 3,
+      "C1": 1,
+      "C2": 0
+    },
+    "main_count": 12,
+    "p2_count": 9,
+    "archived_today_count": 12
+  },
+  "main_events": [
+    {
+      "event_id": "evt-20261228-b1-60efad02",
+      "canonical_title": "TorchTitan RL 引入 DP>1 独立读线程，Qwen3.5-397B 生成吞吐提升 61%",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "TorchTitan 为 RL 生成器在 DP>1 场景新增独立 peer 消息读取线程，消除 rank 0 单步排空滞后与负载陈旧导致的调度瓶颈；56 卡 GB300 实测 Qwen3.5-397B-A17B 生成吞吐提升 61%。",
+      "key_facts": [
+        "DP rank 0 新增独立线程异步读取 peer 完成消息，每步一次性排空并批量结算。",
+        "56 卡 GB300（DP=8, EP=8）实测 Qwen3.5-397B-A17B 生成吞吐从 265 升至 426 tok/s/GPU（+61%）。",
+        "保持 bitwise 一致性，且 DP=1 场景零额外开销。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直击大规模多机 RL Rollout 中 rank 0 排空瓶颈，零精度损失换取 61% 吞吐增益，跑 DP>1 异步生成的训练集群建议优先跟进合入。",
+      "tech_tags": [
+        "TorchTitan",
+        "RL",
+        "DP",
+        "EP",
+        "Rollout"
+      ],
+      "source_urls": [
+        "https://github.com/pytorch/torchtitan/pull/6808"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "TorchTitan RL 引入 DP>1 独立读线程，Qwen3.5-397B 生成吞吐提升 61%",
+          "summary": "TorchTitan 为 RL 生成器在 DP>1 场景新增独立 peer 消息读取线程，消除 rank 0 单步排空滞后与负载陈旧导致的调度瓶颈；56 卡 GB300 实测 Qwen3.5-397B-A17B 生成吞吐提升 61%。",
+          "urls": [
+            "https://github.com/pytorch/torchtitan/pull/6808"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a1-4f076959",
+      "canonical_title": "vLLM 引入按层并行组（Parallelism Groups），统一 per-layer TP/PCP/DCP 配置",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "vLLM 新增按层并行组机制，支持独立覆盖各层的 TP、PCP 与 DCP 并行度，将 ShardQ、Query 复制与纯 Indexer DCP 统一纳入同一配置体系，消除重复的拓扑逻辑。",
+      "key_facts": [
+        "支持 -dcp.indexer、-tp.q_proj、-pcp.attention 等分层参数覆盖（覆盖 Helix 与 ShardQ 等场景）。",
+        "ShardQ 改为默认开启，可用 -pcp.attention 1 关闭，并遵循 tp.attention × pcp.attention = tp 约束。",
+        "投机采样 Draft 默认不继承 Target 的分层覆盖，但启用 DCP 的 MLA Draft 会保留 -tp.q_proj。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "超长上下文与 MLA/MoE 混合并行的关键配置底座，升级时需重点核对 ShardQ 默认开启及投机采样 Draft 的继承边界。",
+      "tech_tags": [
+        "vLLM",
+        "TP/PCP/DCP",
+        "ShardQ",
+        "Helix",
+        "投机采样"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm/pull/71466"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "vLLM 引入按层并行组（Parallelism Groups），统一 per-layer TP/PCP/DCP 配置",
+          "summary": "vLLM 新增按层并行组机制，支持独立覆盖各层的 TP、PCP 与 DCP 并行度，将 ShardQ、Query 复制与纯 Indexer DCP 统一纳入同一配置体系，消除重复的拓扑逻辑。",
+          "urls": [
+            "https://github.com/vllm-project/vllm/pull/71466"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a1-7a96e465",
+      "canonical_title": "TensorRT-LLM 修复 PD 分离 GEN 节点多模态抢占失效与 M-RoPE 越界写缺陷",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "TensorRT-LLM 修复 PD 分离下 GEN 节点启用多模态调度包装器后抢占与调度钩子丢失的问题，并修正融合 M-RoPE 状态表按 Token 预算而非实际序列槽位分配导致的内存越界覆写缺陷。",
+      "key_facts": [
+        "多模态调度包装器透传全部 11 个共享调度钩子，恢复 KV Cache V2 下 GEN 节点抢占、准入与停顿控制。",
+        "Overlap 调度 + KV Cache V2 + PP=1 下，Qwen2/2.5/3-VL 及 Cosmos3 系列额外获得 1 批活跃槽位。",
+        "修复融合 M-RoPE 越界写：此前 256 预算可能对应 352 个真实槽位，写入 256+ 会覆写 0 号文本槽位。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "部署 PD 分离多模态服务与 KV Cache V2 的团队应尽快跟进合入，直接消除抢占失控与静默踩内存两类高危故障。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "PD 分离",
+        "KV Cache V2",
+        "M-RoPE",
+        "多模态推理"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/23048"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 修复 PD 分离 GEN 节点多模态抢占失效与 M-RoPE 越界写缺陷",
+          "summary": "TensorRT-LLM 修复 PD 分离下 GEN 节点启用多模态调度包装器后抢占与调度钩子丢失的问题，并修正融合 M-RoPE 状态表按 Token 预算而非实际序列槽位分配导致的内存越界覆写缺陷。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/23048"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-b2-bf687421",
+      "canonical_title": "vllm-ascend 加速 Qwen4/Qwen3.8 GDN Prefill，打通 NPU 融合算子与 Prefix Cache",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "针对 Qwen4/Qwen3.8 的 GDN 架构，vllm-ascend 解除 Prefix Cache 检查点对融合 NPU Prefill 算子的限制，在批处理前缀缓存复用的同时保持循环状态数值精度一致。",
+      "key_facts": [
+        "仅对需检查点的请求执行切分并批处理前缀/后缀，跨层复用分段元数据，并保留不可用时的 Triton 回退路径。",
+        "后缀恢复计算前按缓存精度对循环状态舍入，确保 Prefix Cache 命中时的数值精度一致。",
+        "仅在融合检查点路径关闭重计算，并同步修正历史导出视图及投机采样场景下的原始 key 缓存环形容量。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "补齐 GDN 混合架构开启 Prefix Cache 后的 NPU 融合 Prefill 短板，暂未附实测加速比，部署长上下文与多轮服务的昇腾集群应重点压测验证。",
+      "tech_tags": [
+        "vllm-ascend",
+        "GDN",
+        "Prefill",
+        "Prefix Cache",
+        "Qwen4",
+        "Qwen3.8"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/26460"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "vllm-ascend 加速 Qwen4/Qwen3.8 GDN Prefill，打通 NPU 融合算子与 Prefix Cache",
+          "summary": "针对 Qwen4/Qwen3.8 的 GDN 架构，vllm-ascend 解除 Prefix Cache 检查点对融合 NPU Prefill 算子的限制，在批处理前缀缓存复用的同时保持循环状态数值精度一致。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/26460"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-b2-34d77461",
+      "canonical_title": "vllm-ascend 支持 Amazon Ergo MXFP8 在 Ascend 950DT 上的原生 MoE 推理",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "vllm-ascend 新增 Ascend 950DT 对 Amazon Ergo MXFP8 模型的推理支持，基于 Model Runner V2 实现全量 Decode 图模式，并打通 EP 跨卡切分与原生 MXFP8 分组矩阵乘。",
+      "key_facts": [
+        "EP 并行按 rank 切分 E4M3 权重与 E8M0 缩放因子，路由专家直接调用昇腾原生 MXFP8 分组 GEMM 算子。",
+        "采用分段 all-gather 调度专家，复用融合后处理算子完成逐专家 RMSNorm 与 top-k 加权归约，免除逐路由 FP32 缓冲区。",
+        "复用上游 vLLM 的 Ergo 解码器与权重加载逻辑，后续计划进一步支持 MXFP4。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "原生打通 Ascend 950DT 的 E4M3/E8M0 微缩放 MoE 推理链路并消除逐路由 FP32 缓冲，暂缺端到端吞吐对比，适合关注新一代昇腾低比特算力的团队跟进。",
+      "tech_tags": [
+        "vllm-ascend",
+        "Ascend 950DT",
+        "MXFP8",
+        "MoE",
+        "EP"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/24867"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "vllm-ascend 支持 Amazon Ergo MXFP8 在 Ascend 950DT 上的原生 MoE 推理",
+          "summary": "vllm-ascend 新增 Ascend 950DT 对 Amazon Ergo MXFP8 模型的推理支持，基于 Model Runner V2 实现全量 Decode 图模式，并打通 EP 跨卡切分与原生 MXFP8 分组矩阵乘。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/24867"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-b1-67c6a1ba",
+      "canonical_title": "verl 修复 Ascend 增量分片权重引擎误注册导致的 CUDA 主机崩溃",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "verl 修复增量分片权重引擎的注册覆盖缺陷：此前昇腾 HCCL 实现无条件覆盖注册表导致 CUDA 环境报错崩溃，现改为按 torch_npu 可用性动态路由 NCCL 与 HCCL。",
+      "key_facts": [
+        "原缺陷导致导入权重引擎时 CUDA 主机初始化进程组报错，提示 torch 缺少 npu 属性。",
+        "改用平台门控动态注册，非 NPU 环境回退 NCCL 实现，NPU 环境保留 HCCL。",
+        "支持预装 torch_npu 的无卡纯 CPU Ray Driver 正确识别昇腾后端。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "高优先级跨硬件启动崩溃修复，多平台共用 verl 主干的 CUDA RL 集群应及时合入以规避增量权重同步路径回归。",
+      "tech_tags": [
+        "verl",
+        "RL",
+        "Checkpoint",
+        "Ascend NPU",
+        "NCCL"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9526"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "verl 修复 Ascend 增量分片权重引擎误注册导致的 CUDA 主机崩溃",
+          "summary": "verl 修复增量分片权重引擎的注册覆盖缺陷：此前昇腾 HCCL 实现无条件覆盖注册表导致 CUDA 环境报错崩溃，现改为按 torch_npu 可用性动态路由 NCCL 与 HCCL。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9526"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a2-16b83a64",
+      "canonical_title": "llama.cpp Vulkan 后端新增 IQ2/IQ3/IQ4_NL 整数点积 MMVQ，RTX 3090 Decode 提速 21–25%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "llama.cpp Vulkan 后端为 IQ2/IQ3 及 IQ4_NL 补齐整数点积 MMVQ Decode 算子，替代浮点反量化路径；在 RTX 3090 上实测 Qwen3.8-27B UD-IQ2 生成提速 21–25%。",
+      "key_facts": [
+        "将 32 权重块无分支解包为有符号 int8 并复用整数点积循环；NVIDIA 单 Token 且 k ≤ 4096 仍走旧路径。",
+        "RTX 3090 实测 Qwen3.8-27B UD-IQ2 Decode 提速 21–25%，Prefill 不变。",
+        "AMD RX 6800 XT 单 Token IQ2/IQ3 出现退化，因此 AMD 端限制仅批处理启用 MMVQ。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "极低比特 IQ 量化在跨平台 Vulkan 端侧推理上的高确定性 Decode 收益，且对 AMD 单 Token 退化做好了路径隔离。",
+      "tech_tags": [
+        "llama.cpp",
+        "Vulkan",
+        "Quantization",
+        "MMVQ"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+        "https://github.com/ggml-org/llama.cpp/pull/34121"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "llama.cpp Vulkan 后端新增 IQ2/IQ3/IQ4_NL 整数点积 MMVQ，RTX 3090 Decode 提速 21–25%",
+          "summary": "llama.cpp Vulkan 后端为 IQ2/IQ3 及 IQ4_NL 补齐整数点积 MMVQ Decode 算子，替代浮点反量化路径；在 RTX 3090 上实测 Qwen3.8-27B UD-IQ2 生成提速 21–25%。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13729",
+            "https://github.com/ggml-org/llama.cpp/pull/34121"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a2-544107e3",
+      "canonical_title": "llama.cpp Top-K 采样直读 Logits 快速路径落地，CPU 采样延迟最高降幅超 90%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "当 top-k 为首个激活采样器时，llama.cpp 跳过全词表格式转换与排序，直接从 logits 提取 top-k 候选，输出完全等价并使 CPU 大词表采样耗时下降 80%–90%。",
+      "key_facts": [
+        "保留 tied logits 走快速路径的兼容性，Token 选择结果与原路径完全一致。",
+        "AMD 5800X 实测（k=40）：gemma-3-270m 采样 2.48 → 0.22 ms/token；Qwen3-0.6B 1.04 → 0.19 ms。",
+        "F16 logits 舍入下 gemma-3-270m（k=40）单位置耗时从 486 us 降至 105 us。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "零输出差异砍掉 80%–90% 的 CPU 采样开销，对大词表端侧小模型低延迟生成属于几乎无代价的升级项。",
+      "tech_tags": [
+        "llama.cpp",
+        "Sampling",
+        "CPU",
+        "Edge Inference"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13735",
+        "https://github.com/ggml-org/llama.cpp/pull/32458"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "llama.cpp Top-K 采样直读 Logits 快速路径落地，CPU 采样延迟最高降幅超 90%",
+          "summary": "当 top-k 为首个激活采样器时，llama.cpp 跳过全词表格式转换与排序，直接从 logits 提取 top-k 候选，输出完全等价并使 CPU 大词表采样耗时下降 80%–90%。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13735",
+            "https://github.com/ggml-org/llama.cpp/pull/32458"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a2-4795bbf6",
+      "canonical_title": "llama.cpp CUDA 为 dim-3 广播 MUL_MAT 启用 Strided Batched GEMM，消除逐矩阵调用退化",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "llama.cpp CUDA 后端针对仅在 dim 3 广播的 MUL_MAT 改用按 dim-3 索引的 cublasGemmStridedBatchedEx，消除非对齐指针退化为逐矩阵 cuBLAS 调用的高开销。",
+      "key_facts": [
+        "此前批次指针未 16 字节对齐且含广播时，会退化为对每个矩阵单独发起一次 cublasGemmEx 调用。",
+        "qwen4exp PLE 卷积（8192 × n_seqs × 4）在 48 并发序列下，逐矩阵调用曾占 Prefill 耗时 43%。",
+        "重构后检查位于普通对齐指针路径之前，确保对齐与未对齐场景均能命中 Strided Batched GEMM。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "精准消除多并发 Prefill 下的 Host 发射与小矩阵调度瓶颈，直接利好含非对齐卷积/窄维度广播的 qwen4exp 类架构。",
+      "tech_tags": [
+        "llama.cpp",
+        "CUDA",
+        "cuBLAS",
+        "GEMM"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13731"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "llama.cpp CUDA 为 dim-3 广播 MUL_MAT 启用 Strided Batched GEMM，消除逐矩阵调用退化",
+          "summary": "llama.cpp CUDA 后端针对仅在 dim 3 广播的 MUL_MAT 改用按 dim-3 索引的 cublasGemmStridedBatchedEx，消除非对齐指针退化为逐矩阵 cuBLAS 调用的高开销。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13731"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a2-0ab8224d",
+      "canonical_title": "llama.cpp 新增 --act-type bf16 可选 BF16 激活路径与安全回退护栏",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.5,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "llama.cpp 引入实验性选项 --act-type bf16（默认仍为 f32），支持在算力 ≥ 8.0 的 CUDA 设备上以 BF16 执行残差流与矩阵乘输出，同时对数值敏感算子保留 F32 精度。",
+      "key_facts": [
+        "仅限白名单架构（llama、qwen35、qwen35moe、qwen4exp）且全层与 KV Cache 均在 CUDA 上时生效。",
+        "存在 Host 权重、tensor 并行、MoE Cache、LoRA、评估回调或训练时，创建上下文即回退 F32 并记录原因。",
+        "Logits、Embeddings、MoE 路由、GDN 状态/门控、QSA/PLE 及注意力前 Q 仍保持 F32 精度。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "为 CUDA 算力 ≥ 8.0 设备打通可控的混合精度激活流并兼顾数值稳健性，但目前默认关闭且尚无端到端吞吐实测数据。",
+      "tech_tags": [
+        "llama.cpp",
+        "BF16",
+        "CUDA",
+        "Quantization"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+        "https://github.com/ggml-org/llama.cpp/pull/33975"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "llama.cpp 新增 --act-type bf16 可选 BF16 激活路径与安全回退护栏",
+          "summary": "llama.cpp 引入实验性选项 --act-type bf16（默认仍为 f32），支持在算力 ≥ 8.0 的 CUDA 设备上以 BF16 执行残差流与矩阵乘输出，同时对数值敏感算子保留 F32 精度。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13733",
+            "https://github.com/ggml-org/llama.cpp/pull/33975"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261217-b2-581b6680",
+      "canonical_title": "vllm-ascend 完成上游 vLLM v0.36.0 版本适配与分支对齐",
+      "primary_l1": "L1-B",
+      "primary_l2": "B2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-17",
+      "last_active_date": "2026-12-28",
+      "summary": "vllm-ascend 将 release 分支基线从 vLLM v0.35.0 升级至 v0.36.0，在不改变昇腾侧对外接口的前提下，完成覆盖核心、算子与量化的 207 个文件双版本适配对齐。",
+      "key_facts": [
+        "Release 分支依赖由 vLLM v0.35.0 切换至 v0.36.0，main 分支 pin 保持不变，属无接口破坏的 tag-only 升级。",
+        "本次适配覆盖 207 个文件（83 个生产代码、112 个测试、12 个打包与文档），涉及核心、算子与量化模块。",
+        "改用显式版本分支条件区分 release 与 main 路径，移除属性探测与异常捕获式版本判断。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "昇腾推理插件紧跟上游 vLLM v0.36.0 节奏，显式版本分支降低了双线维护风险，升级时仍需核对配套算子与量化回归测试。",
+      "tech_tags": [
+        "vllm-ascend",
+        "vLLM v0.35.0",
+        "KV Cache",
+        "昇腾适配",
+        "Ascend",
+        "CANN 9.3",
+        "MXFP",
+        "FlashMLA",
+        "PD分离",
+        "vLLM",
+        "版本适配"
+      ],
+      "source_urls": [
+        "https://github.com/vllm-project/vllm-ascend/pull/24641",
+        "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1",
+        "https://github.com/vllm-project/vllm-ascend/pull/26556"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-17",
+          "badge": "PICK",
+          "headline": "vllm-ascend 升级基线至 vLLM v0.35.0 并全面启用原生 KV Cache 分组",
+          "summary": "vllm-ascend 将上游 vLLM 发布基线从 v0.34.0 升级至 v0.35.0，统一启用原生 KV Cache 分组并清理历史兼容分支，同时维持与验证版 main 分支的双版本同步，已通过双版本 CI 与 NPU 测试。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/24641"
+          ]
+        },
+        {
+          "date": "2026-12-23",
+          "badge": "UPDATE",
+          "headline": "vLLM-Ascend 发布 v0.35.0rc1：底座升至 PyTorch 2.13 与 CANN 9.3，重点优化 950DT 与 1M 上下文",
+          "summary": "继 12-17 合入 vLLM v0.35.0 基线升级后，正式发布 v0.35.0rc1，底座升至 PyTorch 2.13 + CANN 9.3 并聚焦昇腾 950DT 1M 上下文与 MXFP 优化。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1"
+          ]
+        },
+        {
+          "date": "2026-12-28",
+          "badge": "UPDATE",
+          "headline": "vllm-ascend 完成上游 vLLM v0.36.0 版本适配与分支对齐",
+          "summary": "release 分支上游基线由 vLLM v0.35.0 推进至 v0.36.0，完成 207 个文件显式双版本对齐。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/26556"
+          ]
+        }
+      ],
+      "created_at": "2026-12-17T08:06:31.273633+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    },
+    {
+      "event_id": "evt-20261228-a2-847e6cb7",
+      "canonical_title": "llama.cpp SYCL DPAS FlashAttention Decode 流水线重叠 K/V 访存，32K 上下文提速 27.1%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-28",
+      "last_active_date": "2026-12-28",
+      "summary": "针对 Intel GPU SYCL DPAS FlashAttention Decode 算子（q8_0 KV Cache），通过寄存器预取将 K/V 访存与 Q·K、P·V 计算重叠，32K 上下文 Decode 实测提速 27.1%。",
+      "key_facts": [
+        "V 加载重叠至 Q·K 计算期间，下一 Tile 的 K 加载重叠至 P·V 期间，再写入 SLM（限定 head_size=128）。",
+        "Arc Pro B60 实测 Llama-3.1-8B（q8_0 KV）8K 深度 53.7 → 62.2 t/s，32K 31.7 → 40.3 t/s。",
+        "Muse-Glimmer-30B 32K 深度 19.91 → 20.54 t/s；F16 KV Cache 路径不受影响。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "标准的软件流水线掩盖访存延迟范例，明显改善 Intel Arc 工作站卡在长上下文 q8_0 KV Cache 下的 Decode 吞吐。",
+      "tech_tags": [
+        "llama.cpp",
+        "SYCL",
+        "FlashAttention",
+        "Decode"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/pull/34832",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13730"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-28",
+          "badge": "NEW",
+          "headline": "llama.cpp SYCL DPAS FlashAttention Decode 流水线重叠 K/V 访存，32K 上下文提速 27.1%",
+          "summary": "针对 Intel GPU SYCL DPAS FlashAttention Decode 算子（q8_0 KV Cache），通过寄存器预取将 K/V 访存与 Q·K、P·V 计算重叠，32K 上下文 Decode 实测提速 27.1%。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/pull/34832",
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13730"
+          ]
+        }
+      ],
+      "created_at": "2026-12-28T01:12:35.339061+00:00",
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+    }
+  ],
+  "backup_items": [
+    {
+      "title": "llama.cpp 修复 Gemma 4 E4B 双 Hexagon NPU 切分内存膨胀，计算缓冲区锐减 1632 MiB",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 7.2,
+      "published_at": "2026-12-25T14:47:08+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/31793",
+      "one_liner": "提前连续化跨设备输入张量，双 Hexagon NPU 省 1632 MiB 缓冲。"
+    },
+    {
+      "title": "verl 精简 ShardedP2P 权重同步状态机并修复布局缓存泄漏",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 7.1,
+      "published_at": "2026-12-26T13:09:40+00:00",
+      "url": "https://github.com/verl-project/verl/pull/9541",
+      "one_liner": "移除冗余步内重试状态机，布局缓存改按摘要索引防重连泄漏。"
+    },
+    {
+      "title": "llama.cpp CUDA 新增窄高小矩阵专用 mul_mat 算子（gemv16 与 small-M）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 7.0,
+      "published_at": "2026-12-27T14:39:30+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13732",
+      "one_liner": "针对瘦高小矩阵提升 SM 占用率与带宽利用，暂无端到端实测。"
+    },
+    {
+      "title": "Megatron-LM 支持原生 cuDNN DSA Top-k 可配置平局裁决策略",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 6.9,
+      "published_at": "2026-12-27T07:14:28+00:00",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/7813",
+      "one_liner": "替代 CPU 偏置实现原生 cuDNN 索引平局裁决，向后兼容既有配置。"
+    },
+    {
+      "title": "llama.cpp SYCL 后端引入分块融合 GDN Prefill 算子，Qwen3.8/Qwen4 提速 2–8%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.8,
+      "published_at": "2026-12-28T00:49:47+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/35005",
+      "one_liner": "Intel GPU 块级融合 GDN Prefill 提速 2–8%，内部改用 F16。"
+    },
+    {
+      "title": "TensorRT-LLM 新增多轮多模态对话文本 Tokenization 边界前缀缓存（Opt-in）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "score": 6.5,
+      "published_at": "2026-12-28T01:05:38+00:00",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24484",
+      "one_liner": "默认关闭的单进程前缀分词复用，需粘性路由且缺 GPU 实测。"
+    },
+    {
+      "title": "llama.cpp 修复 nvcc ≤ 12.6 在 if constexpr 后 #pragma unroll 静默失效缺陷",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "score": 6.2,
+      "published_at": "2026-12-27T17:45:11+00:00",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13734",
+      "one_liner": "循环前插空语句规避旧版 CUDA 工具链静默丢弃循环展开。"
+    },
+    {
+      "title": "Megatron-LM 修复 YAML 配置在 SafeLoader 下环境变量未展开问题",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "score": 6.0,
+      "published_at": "2026-12-25T10:06:40+00:00",
+      "url": "https://github.com/NVIDIA/Megatron-LM/pull/10767",
+      "one_liner": "向 SafeLoader 补注册路径解析器，恢复环境变量展开与报错。"
+    },
+    {
+      "title": "Google DeepMind 为 Gemini（Carbon / Neon）上线密码分析专用安全护栏",
+      "primary_l1": "L1-C",
+      "primary_l2": "C1",
+      "score": 5.8,
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "one_liner": "拦截破解主流加密请求，未披露架构细节，双用途或误拒。"
+    }
+  ],
+  "proposals": []
+}

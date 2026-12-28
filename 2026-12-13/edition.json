@@ -32,7 +32,7 @@
       "primary_l2": "C2",
       "priority": "IMPORTANT",
       "score": 9.0,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -74,7 +74,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-b1-1fca04a7",
@@ -83,7 +83,7 @@
       "primary_l2": "B1",
       "priority": "IMPORTANT",
       "score": 8.8,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -118,7 +118,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-c2-230546b5",
@@ -127,7 +127,7 @@
       "primary_l2": "C2",
       "priority": "IMPORTANT",
       "score": 8.6,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T2",
       "first_seen_date": "2026-12-13",
@@ -167,7 +167,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-c2-8921d6cf",
@@ -176,7 +176,7 @@
       "primary_l2": "C2",
       "priority": "IMPORTANT",
       "score": 8.5,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T2",
       "first_seen_date": "2026-12-13",
@@ -216,7 +216,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-b2-48363ff3",
@@ -225,7 +225,7 @@
       "primary_l2": "B2",
       "priority": "SELECTED",
       "score": 8.4,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -261,7 +261,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-a2-23e820ef",
@@ -270,7 +270,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 8.3,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -306,7 +306,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-c2-8150aa23",
@@ -315,7 +315,7 @@
       "primary_l2": "C2",
       "priority": "SELECTED",
       "score": 8.2,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T2",
       "first_seen_date": "2026-12-13",
@@ -355,7 +355,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-b1-fb04f3e3",
@@ -364,7 +364,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 8.1,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -399,7 +399,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-c2-bcb87a8b",
@@ -408,7 +408,7 @@
       "primary_l2": "C2",
       "priority": "SELECTED",
       "score": 8.0,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T2",
       "first_seen_date": "2026-12-13",
@@ -448,7 +448,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-a2-68aef3e3",
@@ -457,7 +457,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 7.9,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -492,7 +492,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-b1-889e4fb4",
@@ -501,7 +501,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.8,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -542,7 +542,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     },
     {
       "event_id": "evt-20261213-b1-7316597b",
@@ -551,7 +551,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.7,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-13",
@@ -586,7 +586,7 @@
         }
       ],
       "created_at": "2026-12-13T05:02:26.362705+00:00",
-      "updated_at": "2026-12-13T05:02:26.362705+00:00"
+      "updated_at": "2026-12-28T01:12:35.342873+00:00"
     }
   ],
   "backup_items": [

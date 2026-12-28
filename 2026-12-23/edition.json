@@ -440,7 +440,7 @@
     },
     {
       "event_id": "evt-20261217-b2-581b6680",
-      "canonical_title": "vLLM-Ascend 发布 v0.35.0rc1：底座升至 PyTorch 2.13 与 CANN 9.3，重点优化 950DT 与 1M 上下文",
+      "canonical_title": "vllm-ascend 完成上游 vLLM v0.36.0 版本适配与分支对齐",
       "primary_l1": "L1-B",
       "primary_l2": "B2",
       "priority": "SELECTED",
@@ -449,15 +449,15 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-17",
-      "last_active_date": "2026-12-23",
-      "summary": "vLLM-Ascend v0.35.0rc1 对齐上游 v0.35.0，底座升级至 PyTorch 2.13 与 CANN 9.3，面向昇腾 950DT 及 A2/A3 优化 1M 长上下文、MXFP 量化与 PD 分离。",
+      "last_active_date": "2026-12-28",
+      "summary": "vllm-ascend 将 release 分支基线从 vLLM v0.35.0 升级至 v0.36.0，在不改变昇腾侧对外接口的前提下，完成覆盖核心、算子与量化的 207 个文件双版本适配对齐。",
       "key_facts": [
-        "底座升级 PyTorch 2.13 与 CANN 9.3，950DT 聚焦 DeepSeek-V4.1-Flash 优化。",
-        "支持 MXFP 权重、原生 FlashMLA、跨 DP HBM/主机卸载、1M 上下文与 PD 分离。",
-        "新增 Hy4-Flash 与 Qwen4-35B-A3B（A2/A3 支持 W4A8，950DT 支持 W4A8-MXFP）及稀疏注意力。"
+        "Release 分支依赖由 vLLM v0.35.0 切换至 v0.36.0，main 分支 pin 保持不变，属无接口破坏的 tag-only 升级。",
+        "本次适配覆盖 207 个文件（83 个生产代码、112 个测试、12 个打包与文档），涉及核心、算子与量化模块。",
+        "改用显式版本分支条件区分 release 与 main 路径，移除属性探测与异常捕获式版本判断。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "国产算力开源推理栈的关键大版本升级，在 950DT 上集齐 MXFP、FlashMLA、1M 上下文与 PD 分离；因当前为 rc1 且未附实测吞吐指标，建议先在测试集群验证再等待正式版切换。",
+      "l1_verdict": "昇腾推理插件紧跟上游 vLLM v0.36.0 节奏，显式版本分支降低了双线维护风险，升级时仍需核对配套算子与量化回归测试。",
       "tech_tags": [
         "vllm-ascend",
         "vLLM v0.35.0",
@@ -467,11 +467,14 @@
         "CANN 9.3",
         "MXFP",
         "FlashMLA",
-        "PD分离"
+        "PD分离",
+        "vLLM",
+        "版本适配"
       ],
       "source_urls": [
         "https://github.com/vllm-project/vllm-ascend/pull/24641",
-        "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1"
+        "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1",
+        "https://github.com/vllm-project/vllm-ascend/pull/26556"
       ],
       "timeline": [
         {
@@ -491,10 +494,19 @@
           "urls": [
             "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1"
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "badge": "UPDATE",
+          "headline": "vllm-ascend 完成上游 vLLM v0.36.0 版本适配与分支对齐",
+          "summary": "release 分支上游基线由 vLLM v0.35.0 推进至 v0.36.0，完成 207 个文件显式双版本对齐。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/pull/26556"
+          ]
         }
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
-      "updated_at": "2026-12-23T02:50:11.170514+00:00"
+      "updated_at": "2026-12-28T01:12:35.339061+00:00"
     },
     {
       "event_id": "evt-20261223-c2-f1c5a6bd",
