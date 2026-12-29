@@ -549,34 +549,38 @@
     },
     {
       "event_id": "evt-20261227-b1-67af8c2c",
-      "canonical_title": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
+      "canonical_title": "verl 打通 DeepSeek-V4.1 在昇腾 950DT 上的 VeOmni 到 vLLM-Ascend 同步与 R3 对齐",
       "primary_l1": "L1-B",
       "primary_l2": "B1",
       "priority": "SELECTED",
-      "score": 7.5,
+      "score": 8.2,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-27",
-      "last_active_date": "2026-12-27",
-      "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
+      "last_active_date": "2026-12-29",
+      "summary": "该 PR 实现了 DeepSeek-V4.1-Flash 在昇腾 950DT NPU 上从 VeOmni 训练到 vLLM-Ascend 推理的端到端权重同步、R3（Router Replay）对齐及同步多模态 RL 训练支持。",
       "key_facts": [
-        "并行增强：为 VeOmni 引擎扩展 DSA Context Parallel 与 Engram ExtraParallel 支持。",
-        "多模态链路：接入 DeepSeek-V4.1 图像/文本处理器与连续 Token 构建流程。",
-        "配套支持按模型家族配置 QAT 算子，并提供 Ascend 950 训练脚本。"
+        "支持昇腾 950DT 平台上的 MXFP8/MXFP4 逐层权重重载，以及主机侧卸载 Engram 权重的流式重载。",
+        "打通多 DP 下的 R3（Router Replay）捕获与 log-prob 对齐，保障训练与推理侧路由一致性。",
+        "配套 VeOmni 上游改动，在 verl 体系内补齐 DeepSeek-V4.1 多模态 RL 闭环。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "及时补齐 DeepSeek-V4.1 多模态 SFT、DSA/Engram 并行原语与 Ascend 950 QAT 入口，但 PR 未披露收敛与吞吐实测数据。",
+      "l1_verdict": "国产昇腾 950DT 上稀疏多模态模型 RL 闭环的关键里程碑，覆盖 MXFP8/MXFP4 重载与 R3 路由对齐，落地时需同步锁定配套的 VeOmni 上游版本。",
       "tech_tags": [
         "verl",
         "VeOmni",
         "DeepSeek-V4.1",
         "Context Parallel",
         "QAT",
-        "Ascend"
+        "Ascend",
+        "vLLM-Ascend",
+        "MXFP8/MXFP4",
+        "Router Replay"
       ],
       "source_urls": [
-        "https://github.com/verl-project/verl/pull/9450"
+        "https://github.com/verl-project/verl/pull/9450",
+        "https://github.com/verl-project/verl/pull/9513"
       ],
       "timeline": [
         {
@@ -587,10 +591,19 @@
           "urls": [
             "https://github.com/verl-project/verl/pull/9450"
           ]
+        },
+        {
+          "date": "2026-12-29",
+          "badge": "UPDATE",
+          "headline": "verl 打通 DeepSeek-V4.1 在昇腾 950DT 上的 VeOmni 到 vLLM-Ascend 同步与 R3 对齐",
+          "summary": "继前日接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT 后，进一步打通昇腾 950DT 上 VeOmni→vLLM-Ascend 的 MXFP8/MXFP4 权重同步、R3 对齐与同步多模态 RL 训练。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9513"
+          ]
         }
       ],
       "created_at": "2026-12-27T01:11:05.055931+00:00",
-      "updated_at": "2026-12-27T01:11:05.055931+00:00"
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
     }
   ],
   "backup_items": [

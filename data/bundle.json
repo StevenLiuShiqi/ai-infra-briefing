@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:12:44.592825+00:00",
+  "generated_at": "2026-12-29T01:12:39.501197+00:00",
   "org": {
     "company_name": "AI 工业情报局",
     "company_id": "ai-intel-agency",
@@ -112,6 +112,221 @@
     ]
   },
   "editions": [
+    {
+      "edition_date": "2026-12-29",
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "top3_takeaways": [
+        "Rubin 算子落地｜TRT-LLM 合入 SM107 双Die HBM4 与 NVFP4/FP8 算子。",
+        "Offload 存盘优化｜Megatron-LM 主机内存峰值降 99.96%，耗时缩 23%–28%。",
+        "CUTLASS 4.9.1｜紧急修复 Hopper/SM100 寄存器溢出回退，完善 SM107 共享内存寻址。"
+      ],
+      "main_event_ids": [
+        "evt-20261229-a1-e831a0de",
+        "evt-20261229-b1-cc22183a",
+        "evt-20261229-a2-af2f90ff",
+        "evt-20261229-b1-5f8387ed",
+        "evt-20261229-a2-29317633",
+        "evt-20261227-b1-67af8c2c",
+        "evt-20261229-a2-db5a3980",
+        "evt-20261229-b1-d1e34b41",
+        "evt-20261229-b1-beae45fa",
+        "evt-20261229-a1-bcba49ac",
+        "evt-20261229-a2-9fbcf404",
+        "evt-20261229-a1-000c799f"
+      ],
+      "p2_items": [
+        {
+          "title": "TensorRT-LLM 重构模块化注意力元数据，适配 DeepSeek-V4/Kimi K3 等新架构",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.5,
+          "published_at": "2026-12-28T06:05:38+00:00",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/22520",
+          "one_liner": "模块化拆分注意力元数据，支持 V4/Kimi K3 等多模型。"
+        },
+        {
+          "title": "llama.cpp b13789：修复 KV-Shift 过程中重复乘算 RoPE 幅值缩放因子导致 YaRN 精度崩坏的问题",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.4,
+          "published_at": "2026-12-28T23:32:09+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13789",
+          "one_liner": "改用纯旋转因子消除指数幅值漂移，246 项测试全过。"
+        },
+        {
+          "title": "prime-rl 串行化并发评测记录编码并启用零拷贝，峰值内存降 84.5%",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 7.4,
+          "published_at": "2026-12-28T23:24:16+00:00",
+          "url": "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev64",
+          "one_liner": "串行 msgpack 零拷贝编码，突发首包延迟快 10.3×。"
+        },
+        {
+          "title": "llama.cpp 为 MoE 专家缓存引入主机内存分级层（GGUF → Host Cache → Device Cache）",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.3,
+          "published_at": "2026-12-28T14:36:37+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33248",
+          "one_liner": "新增 Host LRU 分级缓存，支持超内存 MoE 读盘分流。"
+        },
+        {
+          "title": "vllm-ascend 为 GLM-5.3-Flash 短序列 Decode 合入 KeyPool 与缓存写回 Triton 融合算子",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.3,
+          "published_at": "2026-12-28T06:13:35+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23803",
+          "one_liner": "合并 LN/池化/写回并适配 A2/A3/A5，边界回退 CANN。"
+        },
+        {
+          "title": "vLLM Ascend 插件化架构演进：从厂商 Fork 走向原生硬件插件",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.2,
+          "published_at": "2026-12-28T00:00:00+00:00",
+          "url": "https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin",
+          "one_liner": "复盘两年 Hook/定制算子解耦实践与跨仓库 CI 方案。"
+        },
+        {
+          "title": "vllm-ascend 为 DeepSeek V4.1 Flash 合入跨边界 mHC 与 RMSNorm 融合算子",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.2,
+          "published_at": "2026-12-28T06:25:55+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23403",
+          "one_liner": "合并 mHC 与 RMSNorm 降访存，仅共部署模式默认启用。"
+        },
+        {
+          "title": "llama.cpp CANN 后端新增 AscendC 编译支持并实现 Gated Delta Net 算子",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.1,
+          "published_at": "2026-12-28T22:14:24+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34803",
+          "one_liner": "910B/310P 原生 GDN 算子，含动态 FP32 溢出回退。"
+        },
+        {
+          "title": "vllm-ascend 为 GLM-5.4 合入本地 HiSparse 稀疏注意力适配",
+          "primary_l1": "L1-B",
+          "primary_l2": "B2",
+          "score": 7.1,
+          "published_at": "2026-12-28T15:15:44+00:00",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28358",
+          "one_liner": "适配 A5 FP8 Decode 与索引加载，暂不含 MTP。"
+        },
+        {
+          "title": "FlashInfer 为 SM100/SM103 小批量 Decode（9–32 Tokens）移植单 CTA MiniMax2 MoE 路由",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 7.0,
+          "published_at": "2026-12-28T09:08:32+00:00",
+          "url": "https://github.com/flashinfer-ai/flashinfer/pull/11233",
+          "one_liner": "9–32 Tokens 单 CTA 路由，省去跨 CTA 同步。"
+        },
+        {
+          "title": "TensorRT-LLM 新增 GB300 1P1D PD 分离参考配置：Qwen4-35B-A3B NVFP4",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 7.0,
+          "published_at": "2026-12-28T08:49:38+00:00",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24394",
+          "one_liner": "256K PD 分离模板，含 NIXL 与 720G Host 层。"
+        },
+        {
+          "title": "Megatron-LM 缓存 MFSDP 全局布局分片均一性与 Peer 范围元数据",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 6.9,
+          "published_at": "2026-12-28T09:10:47+00:00",
+          "url": "https://github.com/NVIDIA/Megatron-LM/pull/9921",
+          "one_liner": "消除海量元数据重复计算，256 卡单步耗时降约 1.9%。"
+        },
+        {
+          "title": "TensorRT-LLM 新增本地共享 Triton 编译缓存播种与单次发布机制",
+          "primary_l1": "L1-A",
+          "primary_l2": "A1",
+          "score": 6.8,
+          "published_at": "2026-12-28T09:25:37+00:00",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/pull/24436",
+          "one_liner": "硬链接零拷贝复用并加配额保护，防多机缓存竞争爆盘。"
+        },
+        {
+          "title": "llama.cpp b13761：CUDA 后端为 FP8（F8_E4M3）MoE 矩阵乘新增 Few-Row MMQ 核函数",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.6,
+          "published_at": "2026-12-28T18:39:08+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13761",
+          "one_liner": "补齐 F8_E4M3 MoE 小行数 MMQ 核，尚无实测收益。"
+        },
+        {
+          "title": "TorchTitan 为 Inkling 2 接入 Attention Gym 高速短因果卷积核",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 6.5,
+          "published_at": "2026-12-28T23:50:29+00:00",
+          "url": "https://github.com/pytorch/torchtitan/pull/6748",
+          "one_liner": "接入 CuTeDSL/Triton 卷积，双 GB200 已对齐。"
+        },
+        {
+          "title": "llama.cpp b13762：新增 MiniCPM-o 5.5 多模态（文本与视觉）端侧转换与推理支持",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.3,
+          "published_at": "2026-12-28T22:06:19+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+          "one_liner": "合入 GGUF 多模态管线，支持免 remote code 加载。"
+        },
+        {
+          "title": "llama.cpp b13791：修复 --swa-full 模式下 Slot 保存/恢复无法复用窗口外前缀的缺陷",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 6.2,
+          "published_at": "2026-12-29T00:01:10+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13791",
+          "one_liner": "禁止回收/跳过窗口外 KV，恢复 Slot 切换前缀复用。"
+        },
+        {
+          "title": "Megatron-LM 将梯度缩放融合进 MFSDP 已归约梯度累积路径",
+          "primary_l1": "L1-B",
+          "primary_l2": "B1",
+          "score": 6.2,
+          "published_at": "2026-12-28T10:24:21+00:00",
+          "url": "https://github.com/NVIDIA/Megatron-LM/pull/10270",
+          "one_liner": "原地累加融合梯度缩放；剔除不稳定 Stream 优先级改动。"
+        },
+        {
+          "title": "llama.cpp ggml-cpu 为 PowerPC MMA 架构新增 FP16×FP32 矩阵乘路径，实测提速 2–25 倍",
+          "primary_l1": "L1-A",
+          "primary_l2": "A2",
+          "score": 5.9,
+          "published_at": "2026-12-28T22:05:56+00:00",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35522",
+          "one_liner": "寄存器拓宽 FP16 复用 MMA，端到端提速 2–25×。"
+        }
+      ],
+      "proposals": [],
+      "stats": {
+        "window_hours": 72,
+        "raw_fetched_count": 69,
+        "deep_read_prefetched": 0,
+        "fetch_error_count": 0,
+        "counts_by_l2": {
+          "A1": 10,
+          "A2": 17,
+          "A3": 11,
+          "B1": 28,
+          "B2": 3,
+          "C1": 0,
+          "C2": 0
+        },
+        "main_count": 12,
+        "p2_count": 19,
+        "archived_today_count": 12
+      }
+    },
     {
       "edition_date": "2026-12-28",
       "created_at": "2026-12-28T01:12:35.339061+00:00",
@@ -5174,6 +5389,555 @@
     }
   ],
   "events_by_id": {
+    "evt-20261229-a1-000c799f": {
+      "event_id": "evt-20261229-a1-000c799f",
+      "canonical_title": "TensorRT-LLM 收紧多模态 Embedding 请求校验与行为变更预警",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "TensorRT-LLM 将多模态 Embedding 校验统一前移至预处理层，拒绝 FP64、非有限值、越界值及非连续视图张量，并在 trtllm-serve 提前拦截 Embedding 与原始媒体混传请求，构成 API 行为变更。",
+      "key_facts": [
+        "Breaking Change：LLM API 拒绝 FP64、±1024 越界、NaN/Inf 与非连续视图张量，调用方须改为连续 FP32 拷贝。",
+        "trtllm-serve 在媒体加载前直接拦截 Embedding 与原始媒体混传请求并关闭挂起加载，移除模型层冗余校验。",
+        "底层存储大于逻辑大小时强制拷贝（会引入额外开销）；该 PR 尚未跑通完整 GPU CI。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "线上多模态 Embedding 业务升级前必查项：需先确认输入为连续 FP32 且未混传原始媒体，并留意潜在拷贝开销与未全量通过的 GPU CI。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Breaking Change",
+        "Multimodal",
+        "trtllm-serve"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/23346"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 收紧多模态 Embedding 请求校验与行为变更预警",
+          "summary": "TensorRT-LLM 将多模态 Embedding 校验统一前移至预处理层，拒绝 FP64、非有限值、越界值及非连续视图张量，并在 trtllm-serve 提前拦截 Embedding 与原始媒体混传请求，构成 API 行为变更。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/23346"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a2-9fbcf404": {
+      "event_id": "evt-20261229-a2-9fbcf404",
+      "canonical_title": "llama.cpp b13773：Vulkan 后端小行数 ARGMAX 改走 TOP_K 归约，200K 词表端到端解码提速 30.6%",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 7.7,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "llama.cpp Vulkan 后端在行数不超过着色器核心数时，将 ARGMAX 切换为多 Workgroup 并行的 TOP_K（k=1）锦标赛归约，消除大词表投机采样场景下的 GPU 闲置并修复负数 Logit 与越界问题。",
+      "key_facts": [
+        "200000×1 词表 ARGMAX 延迟：RTX 5090 从 877us 降至 2.97us，RTX 4070 从 191us 降至 4.93us。",
+        "Inkling 2 Mini（200K 词表、7 draft tokens 投机采样）在 RTX 5090 上从 125.0 提速至 163.3 t/s。",
+        "修复单赢家 argsort 着色器全负 Logit 比较错误，超出 X 维调度上限时安全回退逐行 ARGMAX。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "以极小改动打掉大词表投机采样的单 Workgroup ARGMAX 瓶颈，RTX 5090 实测端到端解码提速 30.6%，Vulkan 用户建议直接升级。",
+      "tech_tags": [
+        "llama.cpp",
+        "Vulkan",
+        "ARGMAX",
+        "Speculative Decoding",
+        "端侧推理"
+      ],
+      "source_urls": [
+        "https://github.com/ggml-org/llama.cpp/releases/tag/b13773"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "llama.cpp b13773：Vulkan 后端小行数 ARGMAX 改走 TOP_K 归约，200K 词表端到端解码提速 30.6%",
+          "summary": "llama.cpp Vulkan 后端在行数不超过着色器核心数时，将 ARGMAX 切换为多 Workgroup 并行的 TOP_K（k=1）锦标赛归约，消除大词表投机采样场景下的 GPU 闲置并修复负数 Logit 与越界问题。",
+          "urls": [
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b13773"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a1-bcba49ac": {
+      "event_id": "evt-20261229-a1-bcba49ac",
+      "canonical_title": "vLLM-Omni 实现开源最大 MoE 扩散模型 MAGI-2 Day-0 支持",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "SELECTED",
+      "score": 7.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "vLLM 官方通过 vLLM-Omni 为开源最大规模 MoE 扩散模型 MAGI-2 提供 Day-0 推理支持，并系统评测专家精度、Sparse Attention 及 Weight Prefetching 对显存占用与生成时延的影响。",
+      "key_facts": [
+        "vLLM-Omni 率先完成 MAGI-2 Day-0 适配，将 vLLM 服务化能力扩展至超大规模 MoE Diffusion 场景。",
+        "工程调优围绕专家精度、Sparse Attention 与 Weight Prefetching 在显存与生成时延间的权衡展开。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "标志着 vLLM-Omni 正式承接超大规模 MoE 扩散生成负载，虽摘要未附具体延迟数字，但权重预取与专家精度方案值得跟进原文。",
+      "tech_tags": [
+        "vLLM",
+        "vLLM-Omni",
+        "MoE",
+        "Diffusion",
+        "Day-0",
+        "Sparse Attention"
+      ],
+      "source_urls": [
+        "https://vllm.ai/blog/2026-12-29-magi2-day0"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "vLLM-Omni 实现开源最大 MoE 扩散模型 MAGI-2 Day-0 支持",
+          "summary": "vLLM 官方通过 vLLM-Omni 为开源最大规模 MoE 扩散模型 MAGI-2 提供 Day-0 推理支持，并系统评测专家精度、Sparse Attention 及 Weight Prefetching 对显存占用与生成时延的影响。",
+          "urls": [
+            "https://vllm.ai/blog/2026-12-29-magi2-day0"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-b1-beae45fa": {
+      "event_id": "evt-20261229-b1-beae45fa",
+      "canonical_title": "prime-rl 引入 Rust 路由组件 prl-router 统一取代三套推理路由器",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 7.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "prime-rl 引入轻量级 Rust 路由器 prl-router（基于 hyper/tokio）作为编排器对接全部 vLLM 引擎的唯一入口，同时支持聚合模式与 PD 分离转发，并移除了原有三套路由器胶水代码。",
+      "key_facts": [
+        "按 x-session-id 实现会话粘性路由，新会话自动调度至当前负载最低的 vLLM 引擎，支持 PD 分离链路。",
+        "统一扇出权重更新、LoRA 加载及启停等管理请求，返回逐引擎执行状态与超时控制，并聚合 /metrics。",
+        "完全取代此前并存的 vllm-router、llm-d 与 Dynamo 三套适配逻辑，简化启动器与编排层架构。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "把异步 RL 多引擎控制面与 PD 分离转发收口至单一 Rust 服务，显著降低运维碎片化；目前仍属 dev 预发布阶段，生产接入前应压测超时与粘性恢复逻辑。",
+      "tech_tags": [
+        "prime-rl",
+        "Rust",
+        "vLLM",
+        "PD 分离",
+        "RL Orchestrator"
+      ],
+      "source_urls": [
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev62"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "prime-rl 引入 Rust 路由组件 prl-router 统一取代三套推理路由器",
+          "summary": "prime-rl 引入轻量级 Rust 路由器 prl-router（基于 hyper/tokio）作为编排器对接全部 vLLM 引擎的唯一入口，同时支持聚合模式与 PD 分离转发，并移除了原有三套路由器胶水代码。",
+          "urls": [
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev62"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-b1-d1e34b41": {
+      "event_id": "evt-20261229-b1-d1e34b41",
+      "canonical_title": "Megatron-LM MFSDP v2 为非填充与 TensorAtomic 布局增加 64 元素对齐",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.0,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "Megatron-LM 修复了 MFSDP v2 非填充（RowAtomic/BlockAtomic）及 TensorAtomic 布局因紧邻小张量导致的矩阵起始地址未对齐问题，消除了 cuBLAS GEMM 访存崩溃。",
+      "key_facts": [
+        "所有张量起始偏移强制按 64 元素对齐，单张量开销低于 64 元素且不破坏 MXFP8 的 1024 元素对齐。",
+        "修复 mHC 等包含 1D 标量增益/偏置的参数组在前后向或 Muon 优化器步中触发的 cuBLAS 执行失败。",
+        "保障非填充布局可用性：在 256 DP Rank 下可避免 DeepSeek-V4 注意力组因填充带来的 8.5× 显存与通信膨胀。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "低成本高收益的正确性必补修复，直接解锁 DeepSeek-V4 在 256 DP 下避免 8.5× 显存/通信膨胀的非填充 MFSDP v2 路径，使用 mHC/Muon 的团队应立即同步。",
+      "tech_tags": [
+        "Megatron-LM",
+        "MFSDP v2",
+        "cuBLAS",
+        "DeepSeek-V4",
+        "Muon"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/10958",
+        "https://github.com/NVIDIA/Megatron-LM/pull/9920"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "Megatron-LM MFSDP v2 为非填充与 TensorAtomic 布局增加 64 元素对齐",
+          "summary": "Megatron-LM 修复了 MFSDP v2 非填充（RowAtomic/BlockAtomic）及 TensorAtomic 布局因紧邻小张量导致的矩阵起始地址未对齐问题，消除了 cuBLAS GEMM 访存崩溃。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/10958",
+            "https://github.com/NVIDIA/Megatron-LM/pull/9920"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a2-db5a3980": {
+      "event_id": "evt-20261229-a2-db5a3980",
+      "canonical_title": "FlashInfer Cake NVFP4 稀疏注意力（SDSA）新增 NVIDIA SM107（Rubin）架构支持",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.1,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "FlashInfer 为 Cake NVFP4 稀疏注意力（SDSA）Prefill 与 Decode 核函数新增 SM107（Rubin）编译目标与调度路由，针对 sm_107a 指令集差异改写符号位提取逻辑，SM100/103 路径保持不变。",
+      "key_facts": [
+        "sm_107a 缺失 FP4×FP8 混合乘指令，大规格核函数改用位运算指令提取符号位。",
+        "SM107 Decode 统一路由至单一主核函数（不设小规模专用核），支持共享 Block Table、LSE 与 CUDA Graph。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直接揭露 Rubin (sm_107a) 相对 SM103 的 FP4×FP8 指令集与 Decode 调度差异，编写混合精度注意力核函数的团队需提前避坑。",
+      "tech_tags": [
+        "FlashInfer",
+        "NVFP4",
+        "Sparse Attention",
+        "SM107",
+        "Rubin",
+        "CUDA Graph"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/11059"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "FlashInfer Cake NVFP4 稀疏注意力（SDSA）新增 NVIDIA SM107（Rubin）架构支持",
+          "summary": "FlashInfer 为 Cake NVFP4 稀疏注意力（SDSA）Prefill 与 Decode 核函数新增 SM107（Rubin）编译目标与调度路由，针对 sm_107a 指令集差异改写符号位提取逻辑，SM100/103 路径保持不变。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11059"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a2-29317633": {
+      "event_id": "evt-20261229-a2-29317633",
+      "canonical_title": "FlashInfer 为 D512/I2048 多头 Latent MoE 新增多精度量化路径（覆盖 SM90 至 SM120）",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "SELECTED",
+      "score": 8.3,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "FlashInfer 扩展 D512/I2048 规格的多头 Latent MoE 算子（默认 BF16），为 Hopper 与 Blackwell 四代架构补全 FP8、MXFP8 与 NVFP4 量化计算路径，并在 112 组同精度基准中取得 102 胜。",
+      "key_facts": [
+        "量化路径面向 2 个本地头、每头 256 专家及 Top-8 路由；SM90 支持 FP8 E4M3 与软件块缩放 MXFP8。",
+        "SM100/103 采用双 CTA 调度支持 BF16/FP8 与硬件块缩放 MXFP8/NVFP4；SM120 针对性缩小 Tile 与流水级数。",
+        "112 组同格式微基准中 102 组几何平均加速占优；RTX 5090 NVFP4 在 6 个最长序列测试点仍略逊于此前基线。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "横跨 SM90–SM120 的 Latent MoE 多精度实测交付质量扎实，且明确标出 RTX 5090 长序列 NVFP4 边界，可直接用于选型评估。",
+      "tech_tags": [
+        "FlashInfer",
+        "MoE",
+        "FP8",
+        "MXFP8",
+        "NVFP4",
+        "Blackwell",
+        "Hopper"
+      ],
+      "source_urls": [
+        "https://github.com/flashinfer-ai/flashinfer/pull/11433"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "FlashInfer 为 D512/I2048 多头 Latent MoE 新增多精度量化路径（覆盖 SM90 至 SM120）",
+          "summary": "FlashInfer 扩展 D512/I2048 规格的多头 Latent MoE 算子（默认 BF16），为 Hopper 与 Blackwell 四代架构补全 FP8、MXFP8 与 NVFP4 量化计算路径，并在 112 组同精度基准中取得 102 胜。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11433"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-b1-5f8387ed": {
+      "event_id": "evt-20261229-b1-5f8387ed",
+      "canonical_title": "verl 为 vLLM 实现直连式 Server 驱动 ShardedP2P 权重同步",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.4,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "verl 将 ShardedP2P 权重接收引擎直接嵌入持有模型权重的 vLLM Worker 进程，统一兼容 Colocated 混布与独立分离部署的 Rollout，彻底移除额外的同步中间 Worker 与转发适配器跳数。",
+      "key_facts": [
+        "统一混布与分离式 vLLM 权重同步路径，省去独立 Checkpoint Worker 与转发适配器中间层。",
+        "基于桶同步的 P2P 环形槽位保护机制，确保权重拷贝与设备算子同步完成后再向 Trainer 返回 ACK。",
+        "新增显式状态回包信封排空全部 Worker RPC 队列并暴露单卡报错堆栈，原生适配 vLLM 逐层重载。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "直击 RL 后训练最脆弱的权重同步链路，架构瘦身与单卡错误透传价值突出；升级时需在自有拓扑实测同步端到端耗时（本 PR 未附吞吐基准）。",
+      "tech_tags": [
+        "verl",
+        "vLLM",
+        "RL",
+        "Weight Sync",
+        "P2P"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9560"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "verl 为 vLLM 实现直连式 Server 驱动 ShardedP2P 权重同步",
+          "summary": "verl 将 ShardedP2P 权重接收引擎直接嵌入持有模型权重的 vLLM Worker 进程，统一兼容 Colocated 混布与独立分离部署的 Rollout，彻底移除额外的同步中间 Worker 与转发适配器跳数。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9560"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a2-af2f90ff": {
+      "event_id": "evt-20261229-a2-af2f90ff",
+      "canonical_title": "NVIDIA CUTLASS 4.9.1 发布：修复 Hopper/SM100 寄存器溢出回退并完善 SM107 共享内存寻址",
+      "primary_l1": "L1-A",
+      "primary_l2": "A2",
+      "priority": "IMPORTANT",
+      "score": 8.6,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "CUTLASS 4.9.1 紧急修复 4.9.0 在 CuTe DSL 中引入的两项严重寄存器溢出性能回退（覆盖 Hopper SDPA 反向传播与 SM100 Warp 特化核函数），并修正 tcgen05 UMMA 共享内存描述符编码以用满 SM107 容量。",
+      "key_facts": [
+        "修复 CuTe DSL 中 FP32 转 BF16 向量转换引发的寄存器溢出，消除 Hopper SDPA 反向传播性能回退。",
+        "修复快速除模参数加载下沉越过 setmaxnreg 的问题，消除 SM100 Warp 特化核函数寄存器溢出。",
+        "tcgen05 UMMA 共享内存描述符统一采用 v2 编码，使 sm_100f/sm_103f 编译产物可完整寻址 SM107 共享内存。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "属于必须立即升级的回归修复版本：凡已上线 CUTLASS 4.9.0 或需构建跨 SM100/103/107 二进制的算子团队应直接切至 4.9.1。",
+      "tech_tags": [
+        "CUTLASS",
+        "CuTe DSL",
+        "Blackwell",
+        "SM107",
+        "Hopper",
+        "SDPA"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/cutlass/releases/tag/v4.9.1"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "NVIDIA CUTLASS 4.9.1 发布：修复 Hopper/SM100 寄存器溢出回退并完善 SM107 共享内存寻址",
+          "summary": "CUTLASS 4.9.1 紧急修复 4.9.0 在 CuTe DSL 中引入的两项严重寄存器溢出性能回退（覆盖 Hopper SDPA 反向传播与 SM100 Warp 特化核函数），并修正 tcgen05 UMMA 共享内存描述符编码以用满 SM107 容量。",
+          "urls": [
+            "https://github.com/NVIDIA/cutlass/releases/tag/v4.9.1"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-b1-cc22183a": {
+      "event_id": "evt-20261229-b1-cc22183a",
+      "canonical_title": "Megatron-LM 优化精度感知 Offload 宿主机内存与 Checkpoint 保存峰值",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "IMPORTANT",
+      "score": 8.8,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "针对大尺寸非 2 的幂 MoE 模型开启精度感知优化器状态 Offload 的场景，该 PR 通过保存期逐分片延迟反缩放与页粒度 pinned 内存分配，将保存期宿主机内存峰值骤降 99.96%，总保存耗时缩短 23%–28%。",
+      "key_facts": [
+        "torch_dist 保存期逐分片反缩放，消除全量 FP32 CPU 副本，宿主机内存峰值降 99.96%，保存耗时缩短 23%–28%。",
+        "大张量改用页粒度 pinned 内存绕过 2 的幂对齐膨胀，Offload RSS 降 25%（1.336×→1.003×）。",
+        "磁盘上的 dp_reshardable FP32 Checkpoint 格式保持不变，重载结果逐比特一致。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "以零磁盘格式破坏换取保存期主机内存峰值近乎清零与 23%–28% 耗时收益，建议非 2 的幂大 MoE 训练集群优先合入以防保存期 OOM。",
+      "tech_tags": [
+        "Megatron-LM",
+        "Optimizer Offload",
+        "Checkpoint",
+        "MoE",
+        "Host Memory"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/Megatron-LM/pull/10934"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "Megatron-LM 优化精度感知 Offload 宿主机内存与 Checkpoint 保存峰值",
+          "summary": "针对大尺寸非 2 的幂 MoE 模型开启精度感知优化器状态 Offload 的场景，该 PR 通过保存期逐分片延迟反缩放与页粒度 pinned 内存分配，将保存期宿主机内存峰值骤降 99.96%，总保存耗时缩短 23%–28%。",
+          "urls": [
+            "https://github.com/NVIDIA/Megatron-LM/pull/10934"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261229-a1-e831a0de": {
+      "event_id": "evt-20261229-a1-e831a0de",
+      "canonical_title": "TensorRT-LLM 落地 Rubin (SM107) NVFP4/FP8 算子与双 Die HBM4 优化",
+      "primary_l1": "L1-A",
+      "primary_l2": "A1",
+      "priority": "IMPORTANT",
+      "score": 8.9,
+      "status": "ACTIVE",
+      "latest_badge": "NEW",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-29",
+      "last_active_date": "2026-12-29",
+      "summary": "TensorRT-LLM 为 NVIDIA Rubin (SM107) 架构合入两项核心算子 PR，面向 Nemotron Shortcut 模型落地 NVFP4/FP8 矩阵算子、稀疏注意力索引评分、双 Die HBM4 亲和放置及 NVLink 集合通信支持。",
+      "key_facts": [
+        "SM107 扩展 K=128 NVFP4 与 K=64 FP8 tcgen05 MMA 算子，经 8 KB 共享内存转置实现 128-bit 合并写入（最大绝对误差为 0）。",
+        "支持 212-SM split-K 稀疏 GQA 归并、融合上下文打包及 CuTe Prefill conv1d，并启用 2 MiB 交替双 Die HBM4 内存布局。",
+        "引入 FlashInfer cuDNN 与 CuTe DSL 双后端 NVFP4 GEMM 调度，并新增自清理 NVLink 集合通信支持。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "Rubin (SM107) 在主流推理引擎中的首个系统性算子栈落地，2 MiB 双 Die HBM4 亲和布局与 212-SM 稀疏 GQA 是预判下一代推理硬件性能拐点的关键一手信号。",
+      "tech_tags": [
+        "TensorRT-LLM",
+        "Rubin SM107",
+        "NVFP4",
+        "Sparse Attention",
+        "HBM4",
+        "NVLink"
+      ],
+      "source_urls": [
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/24565",
+        "https://github.com/NVIDIA/TensorRT-LLM/pull/24564"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-29",
+          "badge": "NEW",
+          "headline": "TensorRT-LLM 落地 Rubin (SM107) NVFP4/FP8 算子与双 Die HBM4 优化",
+          "summary": "TensorRT-LLM 为 NVIDIA Rubin (SM107) 架构合入两项核心算子 PR，面向 Nemotron Shortcut 模型落地 NVFP4/FP8 矩阵算子、稀疏注意力索引评分、双 Die HBM4 亲和放置及 NVLink 集合通信支持。",
+          "urls": [
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/24565",
+            "https://github.com/NVIDIA/TensorRT-LLM/pull/24564"
+          ]
+        }
+      ],
+      "created_at": "2026-12-29T01:12:35.391241+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
+    "evt-20261227-b1-67af8c2c": {
+      "event_id": "evt-20261227-b1-67af8c2c",
+      "canonical_title": "verl 打通 DeepSeek-V4.1 在昇腾 950DT 上的 VeOmni 到 vLLM-Ascend 同步与 R3 对齐",
+      "primary_l1": "L1-B",
+      "primary_l2": "B1",
+      "priority": "SELECTED",
+      "score": 8.2,
+      "status": "ACTIVE",
+      "latest_badge": "UPDATE",
+      "source_tier": "T1",
+      "first_seen_date": "2026-12-27",
+      "last_active_date": "2026-12-29",
+      "summary": "该 PR 实现了 DeepSeek-V4.1-Flash 在昇腾 950DT NPU 上从 VeOmni 训练到 vLLM-Ascend 推理的端到端权重同步、R3（Router Replay）对齐及同步多模态 RL 训练支持。",
+      "key_facts": [
+        "支持昇腾 950DT 平台上的 MXFP8/MXFP4 逐层权重重载，以及主机侧卸载 Engram 权重的流式重载。",
+        "打通多 DP 下的 R3（Router Replay）捕获与 log-prob 对齐，保障训练与推理侧路由一致性。",
+        "配套 VeOmni 上游改动，在 verl 体系内补齐 DeepSeek-V4.1 多模态 RL 闭环。"
+      ],
+      "paper_deep_dive": null,
+      "l1_verdict": "国产昇腾 950DT 上稀疏多模态模型 RL 闭环的关键里程碑，覆盖 MXFP8/MXFP4 重载与 R3 路由对齐，落地时需同步锁定配套的 VeOmni 上游版本。",
+      "tech_tags": [
+        "verl",
+        "VeOmni",
+        "DeepSeek-V4.1",
+        "Context Parallel",
+        "QAT",
+        "Ascend",
+        "vLLM-Ascend",
+        "MXFP8/MXFP4",
+        "Router Replay"
+      ],
+      "source_urls": [
+        "https://github.com/verl-project/verl/pull/9450",
+        "https://github.com/verl-project/verl/pull/9513"
+      ],
+      "timeline": [
+        {
+          "date": "2026-12-27",
+          "badge": "NEW",
+          "headline": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
+          "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9450"
+          ]
+        },
+        {
+          "date": "2026-12-29",
+          "badge": "UPDATE",
+          "headline": "verl 打通 DeepSeek-V4.1 在昇腾 950DT 上的 VeOmni 到 vLLM-Ascend 同步与 R3 对齐",
+          "summary": "继前日接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT 后，进一步打通昇腾 950DT 上 VeOmni→vLLM-Ascend 的 MXFP8/MXFP4 权重同步、R3 对齐与同步多模态 RL 训练。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9513"
+          ]
+        }
+      ],
+      "created_at": "2026-12-27T01:11:05.055931+00:00",
+      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+    },
     "evt-20261228-a2-847e6cb7": {
       "event_id": "evt-20261228-a2-847e6cb7",
       "canonical_title": "llama.cpp SYCL DPAS FlashAttention Decode 流水线重叠 K/V 访存，32K 上下文提速 27.1%",
@@ -5731,51 +6495,6 @@
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
       "updated_at": "2026-12-28T01:12:35.339061+00:00"
-    },
-    "evt-20261227-b1-67af8c2c": {
-      "event_id": "evt-20261227-b1-67af8c2c",
-      "canonical_title": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
-      "primary_l1": "L1-B",
-      "primary_l2": "B1",
-      "priority": "SELECTED",
-      "score": 7.5,
-      "status": "ACTIVE",
-      "latest_badge": "NEW",
-      "source_tier": "T1",
-      "first_seen_date": "2026-12-27",
-      "last_active_date": "2026-12-27",
-      "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
-      "key_facts": [
-        "并行增强：为 VeOmni 引擎扩展 DSA Context Parallel 与 Engram ExtraParallel 支持。",
-        "多模态链路：接入 DeepSeek-V4.1 图像/文本处理器与连续 Token 构建流程。",
-        "配套支持按模型家族配置 QAT 算子，并提供 Ascend 950 训练脚本。"
-      ],
-      "paper_deep_dive": null,
-      "l1_verdict": "及时补齐 DeepSeek-V4.1 多模态 SFT、DSA/Engram 并行原语与 Ascend 950 QAT 入口，但 PR 未披露收敛与吞吐实测数据。",
-      "tech_tags": [
-        "verl",
-        "VeOmni",
-        "DeepSeek-V4.1",
-        "Context Parallel",
-        "QAT",
-        "Ascend"
-      ],
-      "source_urls": [
-        "https://github.com/verl-project/verl/pull/9450"
-      ],
-      "timeline": [
-        {
-          "date": "2026-12-27",
-          "badge": "NEW",
-          "headline": "verl 基于 VeOmni 接入 DeepSeek-V4.1 多模态 SFT 与 Ascend QAT",
-          "summary": "verl 基于 VeOmni 引擎合并了 DeepSeek-V4.1 端到端多模态 SFT 支持，并打通按模型家族配置的 QAT 算子及 Ascend 950 启动脚本，补齐新架构在分布式多模态微调与量化感知训练的工程链路。",
-          "urls": [
-            "https://github.com/verl-project/verl/pull/9450"
-          ]
-        }
-      ],
-      "created_at": "2026-12-27T01:11:05.055931+00:00",
-      "updated_at": "2026-12-27T01:11:05.055931+00:00"
     },
     "evt-20261227-a1-6e4a436d": {
       "event_id": "evt-20261227-a1-6e4a436d",
@@ -11427,7 +12146,7 @@
       "primary_l2": "A1",
       "priority": "SELECTED",
       "score": 7.1,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11461,7 +12180,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-b1-70c5d4c9": {
       "event_id": "evt-20261214-b1-70c5d4c9",
@@ -11470,7 +12189,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.2,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11505,7 +12224,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a1-b39f685c": {
       "event_id": "evt-20261214-a1-b39f685c",
@@ -11514,7 +12233,7 @@
       "primary_l2": "A1",
       "priority": "SELECTED",
       "score": 7.3,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11549,7 +12268,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-b1-3a4b2c96": {
       "event_id": "evt-20261214-b1-3a4b2c96",
@@ -11558,7 +12277,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.4,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11593,7 +12312,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a1-334cf774": {
       "event_id": "evt-20261214-a1-334cf774",
@@ -11602,7 +12321,7 @@
       "primary_l2": "A1",
       "priority": "SELECTED",
       "score": 7.5,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11637,7 +12356,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a2-90049f33": {
       "event_id": "evt-20261214-a2-90049f33",
@@ -11646,7 +12365,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 7.6,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11680,7 +12399,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-b1-b7aab0af": {
       "event_id": "evt-20261214-b1-b7aab0af",
@@ -11689,7 +12408,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 7.8,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11723,7 +12442,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a2-a8ee0e35": {
       "event_id": "evt-20261214-a2-a8ee0e35",
@@ -11732,7 +12451,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 7.9,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11766,7 +12485,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-b1-72db7f98": {
       "event_id": "evt-20261214-b1-72db7f98",
@@ -11775,7 +12494,7 @@
       "primary_l2": "B1",
       "priority": "SELECTED",
       "score": 8.0,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11809,7 +12528,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a2-d89a5231": {
       "event_id": "evt-20261214-a2-d89a5231",
@@ -11818,7 +12537,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 8.2,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11853,7 +12572,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-a2-2245f9d7": {
       "event_id": "evt-20261214-a2-2245f9d7",
@@ -11862,7 +12581,7 @@
       "primary_l2": "A2",
       "priority": "SELECTED",
       "score": 8.4,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "PICK",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11897,7 +12616,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261214-b1-4e612eb1": {
       "event_id": "evt-20261214-b1-4e612eb1",
@@ -11906,7 +12625,7 @@
       "primary_l2": "B1",
       "priority": "IMPORTANT",
       "score": 8.6,
-      "status": "ACTIVE",
+      "status": "ARCHIVED",
       "latest_badge": "NEW",
       "source_tier": "T1",
       "first_seen_date": "2026-12-14",
@@ -11941,7 +12660,7 @@
         }
       ],
       "created_at": "2026-12-14T02:55:58.007370+00:00",
-      "updated_at": "2026-12-14T02:55:58.007370+00:00"
+      "updated_at": "2026-12-29T01:12:35.394623+00:00"
     },
     "evt-20261213-b1-7316597b": {
       "event_id": "evt-20261213-b1-7316597b",
@@ -13460,7 +14179,7 @@
     }
   },
   "meta": {
-    "total_editions": 16,
-    "total_events": 176
+    "total_editions": 17,
+    "total_events": 187
   }
 }
