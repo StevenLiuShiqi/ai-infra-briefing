@@ -163,33 +163,39 @@
     },
     {
       "event_id": "evt-20261229-b1-5f8387ed",
-      "canonical_title": "verl 为 vLLM 实现直连式 Server 驱动 ShardedP2P 权重同步",
+      "canonical_title": "verl 统一分片权重导出并引入分片块量化，RL 权重同步通信与 HBM 开销降 1.94×–3.76×",
       "primary_l1": "L1-B",
       "primary_l2": "B1",
-      "priority": "SELECTED",
-      "score": 8.4,
+      "priority": "IMPORTANT",
+      "score": 8.9,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-29",
-      "last_active_date": "2026-12-29",
-      "summary": "verl 将 ShardedP2P 权重接收引擎直接嵌入持有模型权重的 vLLM Worker 进程，统一兼容 Colocated 混布与独立分离部署的 Rollout，彻底移除额外的同步中间 Worker 与转发适配器跳数。",
+      "last_active_date": "2026-12-31",
+      "summary": "verl 统一 FSDP2、VeOmni 与 Megatron 的分片权重导出接口，并在 P2P 权重同步引擎中直接支持分片块量化，无需训练端先做 BF16 all_gather，将网络传输载荷与暂存 HBM 降低约 1.94×–3.76×。",
       "key_facts": [
-        "统一混布与分离式 vLLM 权重同步路径，省去独立 Checkpoint Worker 与转发适配器中间层。",
-        "基于桶同步的 P2P 环形槽位保护机制，确保权重拷贝与设备算子同步完成后再向 Trainer 返回 ACK。",
-        "新增显式状态回包信封排空全部 Worker RPC 队列并暴露单卡报错堆栈，原生适配 vLLM 逐层重载。"
+        "支持 MXFP8/MXFP4（1×32）、FP8_BLOCK（128×128）及 DeepSeek-V4/V4.1 混合 FP8/FP4 格式。",
+        "本地分片对齐块边界时采用 rank-local 零集合通信量化，直接消除训练端 BF16 all_gather。",
+        "构建于直连 P2P 权重引擎之上，并配套 VeOmni 多后端统一适配。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "直击 RL 后训练最脆弱的权重同步链路，架构瘦身与单卡错误透传价值突出；升级时需在自有拓扑实测同步端到端耗时（本 PR 未附吞吐基准）。",
+      "l1_verdict": "直击千亿级 MoE RL 训练-Rollout 同步的核心带宽与显存瓶颈，且原生对齐 DeepSeek-V4 混合低精度规格，建议 RL 基础设施团队优先评估合入。",
       "tech_tags": [
         "verl",
         "vLLM",
         "RL",
         "Weight Sync",
-        "P2P"
+        "P2P",
+        "RL 权重同步",
+        "分片块量化",
+        "MXFP8/MXFP4",
+        "DeepSeek-V4",
+        "FSDP2/Megatron"
       ],
       "source_urls": [
-        "https://github.com/verl-project/verl/pull/9560"
+        "https://github.com/verl-project/verl/pull/9560",
+        "https://github.com/verl-project/verl/pull/9598"
       ],
       "timeline": [
         {
@@ -200,31 +206,40 @@
           "urls": [
             "https://github.com/verl-project/verl/pull/9560"
           ]
+        },
+        {
+          "date": "2026-12-31",
+          "badge": "UPDATE",
+          "headline": "verl 统一分片权重导出并引入分片块量化，RL 权重同步通信与 HBM 开销降 1.94×–3.76×",
+          "summary": "继昨日落地直连 ShardedP2P 引擎后，进一步统一 FSDP2/VeOmni/Megatron 分片导出并新增 rank-local 块量化，同步载荷与暂存 HBM 降 1.94×–3.76×。",
+          "urls": [
+            "https://github.com/verl-project/verl/pull/9598"
+          ]
         }
       ],
       "created_at": "2026-12-29T01:12:35.391241+00:00",
-      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+      "updated_at": "2026-12-31T01:10:16.531407+00:00"
     },
     {
       "event_id": "evt-20261229-a2-29317633",
-      "canonical_title": "FlashInfer 为 D512/I2048 多头 Latent MoE 新增多精度量化路径（覆盖 SM90 至 SM120）",
+      "canonical_title": "FlashInfer 优化多头潜在 MoE 算子：消除 Hopper 寄存器溢出并实现确定性加速",
       "primary_l1": "L1-A",
       "primary_l2": "A2",
-      "priority": "SELECTED",
-      "score": 8.3,
+      "priority": "IMPORTANT",
+      "score": 8.6,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-29",
-      "last_active_date": "2026-12-29",
-      "summary": "FlashInfer 扩展 D512/I2048 规格的多头 Latent MoE 算子（默认 BF16），为 Hopper 与 Blackwell 四代架构补全 FP8、MXFP8 与 NVFP4 量化计算路径，并在 112 组同精度基准中取得 102 胜。",
+      "last_active_date": "2026-12-31",
+      "summary": "FlashInfer 对多头潜在 MoE 的 CuTe DSL 后端在 SM90/SM100/SM120 完成深度调优，在保持逐比特确定性、批不变性与 CUDA Graph 兼容的同时显著压低路由延迟与寄存器压力。",
       "key_facts": [
-        "量化路径面向 2 个本地头、每头 256 专家及 Top-8 路由；SM90 支持 FP8 E4M3 与软件块缩放 MXFP8。",
-        "SM100/103 采用双 CTA 调度支持 BF16/FP8 与硬件块缩放 MXFP8/NVFP4；SM120 针对性缩小 Tile 与流水级数。",
-        "112 组同格式微基准中 102 组几何平均加速占优；RTX 5090 NVFP4 在 6 个最长序列测试点仍略逊于此前基线。"
+        "SM90 路由算子由 mma.sync 切换为持久化 TMA + wgmma（top_k <= 16），消除 344 MB 局部寄存器溢出。",
+        "SM90 路由实测提速 1.27×–1.45×（P90 达 1.32×–1.47×），并结合 2-CTA TMA 组播减少访存。",
+        "SM90 融合 Flash-MLP 按负载自适应选择 64/128 分块大小，平衡 warpgroup 同步与并发度。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "横跨 SM90–SM120 的 Latent MoE 多精度实测交付质量扎实，且明确标出 RTX 5090 长序列 NVFP4 边界，可直接用于选型评估。",
+      "l1_verdict": "硬核算子收益明确：在不牺牲批不变性与 CUDA Graph 的前提下消除 344 MB 寄存器溢出并提速路由 1.27×–1.45×，对线上 MoE 尾延迟控制价值高。",
       "tech_tags": [
         "FlashInfer",
         "MoE",
@@ -232,10 +247,14 @@
         "MXFP8",
         "NVFP4",
         "Blackwell",
-        "Hopper"
+        "Hopper",
+        "CuTe DSL",
+        "SM90",
+        "CUDA Graph"
       ],
       "source_urls": [
-        "https://github.com/flashinfer-ai/flashinfer/pull/11433"
+        "https://github.com/flashinfer-ai/flashinfer/pull/11433",
+        "https://github.com/flashinfer-ai/flashinfer/pull/11259"
       ],
       "timeline": [
         {
@@ -246,10 +265,19 @@
           "urls": [
             "https://github.com/flashinfer-ai/flashinfer/pull/11433"
           ]
+        },
+        {
+          "date": "2026-12-31",
+          "badge": "UPDATE",
+          "headline": "FlashInfer 优化多头潜在 MoE 算子：消除 Hopper 寄存器溢出并实现确定性加速",
+          "summary": "继昨日补全 D512/I2048 多精度量化路径后，今日合入 CuTe DSL 后端路由调优，SM90 消除 344 MB 寄存器溢出并提速 1.27×–1.45×。",
+          "urls": [
+            "https://github.com/flashinfer-ai/flashinfer/pull/11259"
+          ]
         }
       ],
       "created_at": "2026-12-29T01:12:35.391241+00:00",
-      "updated_at": "2026-12-29T01:12:35.391241+00:00"
+      "updated_at": "2026-12-31T01:10:16.531407+00:00"
     },
     {
       "event_id": "evt-20261227-b1-67af8c2c",

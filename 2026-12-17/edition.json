@@ -449,7 +449,7 @@
     },
     {
       "event_id": "evt-20261217-b2-581b6680",
-      "canonical_title": "vllm-ascend 完成上游 vLLM v0.36.0 版本适配与分支对齐",
+      "canonical_title": "vllm-ascend 发布 v0.35.0rc2，对齐 vLLM v0.35.0 并锁定 CANN 算子库版本修复内存泄漏",
       "primary_l1": "L1-B",
       "primary_l2": "B2",
       "priority": "SELECTED",
@@ -458,15 +458,15 @@
       "latest_badge": "UPDATE",
       "source_tier": "T1",
       "first_seen_date": "2026-12-17",
-      "last_active_date": "2026-12-28",
-      "summary": "vllm-ascend 将 release 分支基线从 vLLM v0.35.0 升级至 v0.36.0，在不改变昇腾侧对外接口的前提下，完成覆盖核心、算子与量化的 207 个文件双版本适配对齐。",
+      "last_active_date": "2026-12-31",
+      "summary": "vllm-ascend 发布与上游 vLLM v0.35.0 对齐的缺陷修复版本 v0.35.0rc2，未新增模型支持，重点改进推理稳定性、内存占用、专家负载均衡（EPLB）与算子兼容性，并明确 CANN 组件版本锁定要求。",
       "key_facts": [
-        "Release 分支依赖由 vLLM v0.35.0 切换至 v0.36.0，main 分支 pin 保持不变，属无接口破坏的 tag-only 升级。",
-        "本次适配覆盖 207 个文件（83 个生产代码、112 个测试、12 个打包与文档），涉及核心、算子与量化模块。",
-        "改用显式版本分支条件区分 release 与 main 路径，移除属性探测与异常捕获式版本判断。"
+        "对齐上游 vLLM v0.35.0，基础镜像升至 CANN 9.3.0（12 月 22 日构建），搭配 torch_npu 2.13.0 与 Triton Ascend 3.6.0。",
+        "为修复特定内存泄漏问题，ops-transformer 9.3.0 强制锁定 12 月 17 日构建版本，官方提示严禁混用算子包。",
+        "同步更新 Mooncake NPU、memfabric-hybrid 及昇腾 A5 架构深度构建算子包与 JIT 缓存。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "昇腾推理插件紧跟上游 vLLM v0.36.0 节奏，显式版本分支降低了双线维护风险，升级时仍需核对配套算子与量化回归测试。",
+      "l1_verdict": "昇腾生产集群对齐 vLLM v0.35.0 的必读版本，升级时务必按官方要求跨日期锁定 ops-transformer 构建包以免触发内存泄漏。",
       "tech_tags": [
         "vllm-ascend",
         "vLLM v0.35.0",
@@ -478,12 +478,16 @@
         "FlashMLA",
         "PD分离",
         "vLLM",
-        "版本适配"
+        "版本适配",
+        "CANN",
+        "Memory Leak",
+        "EPLB"
       ],
       "source_urls": [
         "https://github.com/vllm-project/vllm-ascend/pull/24641",
         "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc1",
-        "https://github.com/vllm-project/vllm-ascend/pull/26556"
+        "https://github.com/vllm-project/vllm-ascend/pull/26556",
+        "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2"
       ],
       "timeline": [
         {
@@ -512,10 +516,19 @@
           "urls": [
             "https://github.com/vllm-project/vllm-ascend/pull/26556"
           ]
+        },
+        {
+          "date": "2026-12-31",
+          "badge": "UPDATE",
+          "headline": "vllm-ascend 发布 v0.35.0rc2，对齐 vLLM v0.35.0 并锁定 CANN 算子库版本修复内存泄漏",
+          "summary": "发布 v0.35.0rc2 稳定补丁并对齐 vLLM v0.35.0，强制锁定 CANN ops-transformer 构建日期以修复内存泄漏。",
+          "urls": [
+            "https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2"
+          ]
         }
       ],
       "created_at": "2026-12-17T08:06:31.273633+00:00",
-      "updated_at": "2026-12-28T01:12:35.339061+00:00"
+      "updated_at": "2026-12-31T01:10:16.531407+00:00"
     },
     {
       "event_id": "evt-20261217-c2-20e31b1c",
