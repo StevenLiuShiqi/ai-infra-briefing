@@ -218,34 +218,42 @@
     },
     {
       "event_id": "evt-20261230-b1-a4bdec98",
-      "canonical_title": "prime-rl 解耦 Trainer-Inference 共享 NCCL 组，改用 ModelExpress 按分片拉取权重",
+      "canonical_title": "prime-rl 基于 ModelExpress 实现稀疏权重热更新，覆盖 BF16、MXFP8 与分块 FP8 引擎",
       "primary_l1": "L1-B",
       "primary_l2": "B1",
       "priority": "IMPORTANT",
-      "score": 8.5,
+      "score": 8.9,
       "status": "ACTIVE",
-      "latest_badge": "NEW",
+      "latest_badge": "UPDATE",
       "source_tier": "T2",
       "first_seen_date": "2026-12-30",
-      "last_active_date": "2026-12-30",
-      "summary": "prime-rl 在 RL 权重更新中移除 Trainer 与推理引擎间的共享 NCCL 进程组耦合，默认切换为 ModelExpress（MX）按分片按需拉取，并配合整块 QKV 读取、先切分后重排与布局缓存优化，大幅压缩权重同步阻塞时间。",
+      "last_active_date": "2027-01-01",
+      "summary": "prime-rl 基于 ModelExpress 实现 RL 稀疏权重热更新，覆盖 BF16、MXFP8 与分块 FP8 推理引擎。训练侧仅记录变更权重并通过 RDMA 传输，推理侧校验和一致后即刻生效，大幅压缩权重同步停顿。",
       "key_facts": [
-        "Trainer 发布分片、推理 Worker 按自身 TP/DP/EP 布局拉取切片，更新结果与冷加载逐比特一致",
-        "Inkling-2-Mini 权重更新耗时由 116s 降至 0.95s，Qwen4-35B-A3B 由 43s 降至 4.32s",
-        "Qwen3-32B 融合 QKV 单块读取使 Trainer 阻塞由 7.83s 降至 2.66s；LoRA 权重仍默认走文件系统"
+        "B200 三节点实测：单节点读取从 672 GB 降至 1.3 GB，推理停顿由 5.70 s 缩至 0.23 s。",
+        "支持 MXFP8 与 BF16 引擎混跑，Trainer 仅按引擎实际持有的量化格式发送变更字节，避免冗余传输。",
+        "适配 H200 分块 FP8，DeepGEMM 须关闭 E8M0 二次取整以防校验拒载；BF16 稀疏更新需 2.2B/权重主机内存。"
       ],
       "paper_deep_dive": null,
-      "l1_verdict": "用 pull 式分片拉取解耦 Trainer 与推理引擎的 NCCL 拓扑是异步 RL 的关键演进，但当前仍属 dev 版本且 LoRA 权重仍默认走文件系统。",
+      "l1_verdict": "RL 全参微调权重同步的硬核实测突破（B200 停顿压至 0.23 s），落地 H200 分块 FP8 时须关闭 DeepGEMM 的 E8M0 二次取整并预留主机内存。",
       "tech_tags": [
         "prime-rl",
         "ModelExpress",
         "NCCL",
         "Weight Sync",
-        "RL"
+        "RL",
+        "RL 后训练",
+        "权重同步",
+        "FP8/MXFP8",
+        "RDMA"
       ],
       "source_urls": [
         "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev66",
-        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev68"
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev68",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev93",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev90",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev88",
+        "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev86"
       ],
       "timeline": [
         {
@@ -257,10 +265,22 @@
             "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev66",
             "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev68"
           ]
+        },
+        {
+          "date": "2027-01-01",
+          "badge": "UPDATE",
+          "headline": "prime-rl 基于 ModelExpress 实现稀疏权重热更新，覆盖 BF16、MXFP8 与分块 FP8 引擎",
+          "summary": "在 dev66–dev68 切换 ModelExpress 按分片拉取基础上，dev86–dev93 进一步落地跨 BF16/MXFP8/分块 FP8 的 RDMA 稀疏权重热更新，B200 实测推理停顿由 5.70 s 降至 0.23 s。",
+          "urls": [
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev93",
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev90",
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev88",
+            "https://github.com/PrimeIntellect-ai/prime-rl/releases/tag/v0.13.1.dev86"
+          ]
         }
       ],
       "created_at": "2026-12-30T01:08:32.149753+00:00",
-      "updated_at": "2026-12-30T01:08:32.149753+00:00"
+      "updated_at": "2027-01-01T01:09:59.451848+00:00"
     },
     {
       "event_id": "evt-20261230-c2-b0923d48",
